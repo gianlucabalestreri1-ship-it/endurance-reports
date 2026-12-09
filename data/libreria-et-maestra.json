@@ -5,9 +5,9 @@
   "fecha_inicio": "2026-11-19",
   "nota_proyecto": "Proyecto a ir controlando. Fuente de verdad de cómo queda la librería de ET. Cada vez que se carga/renombra/agrega algo en la app de ET, se refleja acá. La librería de ET NO es editable por API (solo lectura) → esto es el plano; el coach lo ejecuta en la app. Render: generator/libreria-maestra-html.js → report/Libreria-ET-maestra.html (paso a paso).",
   "convencion": {
-    "regla": "CARPETA = ZONA - MODELO. SESIÓN = MODELO - ZONA - OBJETIVO - DOSIS. Separador ' - ' en TODOS los campos. Ordena por ZONA y, dentro, por MODELO. Escalable: se suman modelos/autores sin romper el orden.",
+    "regla": "CARPETA = ZONA - MODELO. SESIÓN = ZONA - MODELO - OBJETIVO - DOSIS. Separador ' - ' en TODOS los campos. Ordena por ZONA y, dentro, por MODELO. Escalable: se suman modelos/autores sin romper el orden.",
     "carpeta": "[ZONA] - [MODELO]. ZONA = Z1..Z8 o clave transversal (Long Run, Específico, Test, Fuerza). MODELO = NOR/CAN/JDC/MAG/FIX... Ej.: 'Z2 - NOR', 'Z4 - NOR', 'Z3 - CAN', 'Long Run - FIX'.",
-    "sesion": "[MODELO] - [ZONA] - [OBJETIVO] - [DOSIS: duración/reps + intensidad dentro del rango]. Ej.: \"NOR - Z2 - Mantenimiento - 40-70' (piso a mitad)\", \"NOR - Z6 - Cuestas - 40/15 × 16-30\", \"NOR - 10K - Ritmo carrera - 6-8×1000\".",
+    "sesion": "[ZONA] - [MODELO] - [OBJETIVO] - [DOSIS: duración/reps + intensidad dentro del rango]. Ej.: \"Z2 - NOR - Mantenimiento - 40-70' (piso a mitad)\", \"Z6 - NOR - Cuestas - 40/15 × 16-30\", \"10K - NOR - Ritmo carrera - 6-8×1000\".",
     "config_ET": "Cada bloque se configura por ZONA del modelo base (Z1-Z8) → ET calcula el ritmo desde las zonas del atleta. El target de lactato / la nota de ejecución van en la nota del bloque (viajan con la sesión).",
     "escalabilidad": "Otro método en una zona → 'Z3 - CAN'. Tipo por autor → 'Long Run - FIX'. Fase específica → 'Específico - NOR'. Templates CANÓNICOS con rango: la dosis exacta se ajusta al soltar en ET."
   },
@@ -32,7 +32,7 @@
           "carpeta": "Z1 - NOR",
           "nota": "Recuperación · <2 mmol · <70% FCmáx · regenerativo, conversable. Dosis = duración.",
           "sesiones": [
-            "NOR - Z1 - Regenerativo - 30-50' (muy suave)"
+            "Z1 - NOR - Regenerativo - 30-50' (muy suave)"
           ],
           "indicaciones": {
             "Regenerativo": "Muy suave, regenerativo: más lento incluso que tu trote de calentamiento. Conversación completa, respiración 100% cómoda. El objetivo es RECUPERAR y bajar el tono muscular, no entrenar. Si dudás, andá más lento. RPE 1-2."
@@ -43,9 +43,9 @@
           "carpeta": "Z2 - NOR",
           "nota": "Endurance/base · 0.7-2 mmol · 62-82% FCmáx · fácil conversable.",
           "sesiones": [
-            "NOR - Z2 - Mantenimiento - 40-70' (piso a mitad)",
-            "NOR - Z2 - Desarrollo - 70-90' (piso a mitad/techo)",
-            "NOR - Z2 - Long prog - Z2 + 10-20' Z3 (dentro del largo)"
+            "Z2 - NOR - Mantenimiento - 40-70' (piso a mitad)",
+            "Z2 - NOR - Desarrollo - 70-90' (piso a mitad/techo)",
+            "Z2 - NOR - Long prog - Z2 + 10-20' Z3 (dentro del largo)"
           ],
           "indicaciones": {
             "Mantenimiento": "Ritmo fácil y conversable (podrías decir una frase entera sin cortarte). Corré del PISO a la MITAD de la zona, NUNCA al techo. Respiración controlada, esfuerzo bajo (RPE 2-3). Priorizá la SENSACIÓN por encima del ritmo y terminá con sensación de frescura, como si pudieras seguir. Es la base: la mayor parte de tu volumen va acá.",
@@ -58,8 +58,8 @@
           "carpeta": "Z3 - NOR",
           "nota": "Tempo/sub-umbral · ~2-2.5 mmol · ritmo maratón (largo) / media (medio). @2.5 mmol.",
           "sesiones": [
-            "NOR - Z3 - Largo - 3-4×8-12' / 2' (piso, ritmo 42K)",
-            "NOR - Z3 - Medio - 5-6×5-6' / 1-2' (ritmo 21K)"
+            "Z3 - NOR - Largo - 3-4×8-12' / 2' (piso, ritmo 42K)",
+            "Z3 - NOR - Medio - 5-6×5-6' / 1-2' (ritmo 21K)"
           ],
           "indicaciones": {
             "Largo": "Ritmo 'cómodamente duro': movido pero DOMINADO, nunca al ahogo (ritmo de maratón, sub-umbral). RPE 4-5. Controlá la cabeza: no es un sprint, es SOSTENER. Las pausas son cortas a propósito (no recuperás del todo): después de la pausa la próxima rep tiene que salir FÁCIL. Si cada rep te cuesta más o te agitás de más, bajá un poco. Terminá con control, sin fatiga excesiva.",
@@ -71,8 +71,8 @@
           "carpeta": "Z4 - NOR",
           "nota": "Umbral · ~3.5 mmol · ritmo 10K/21K. @3.5 mmol, reps cortas pausa corta.",
           "sesiones": [
-            "NOR - Z4 - Corto - 6-10×3' / 1'",
-            "NOR - Z4 - Corto - 15-25×1'-1'10\" / 30-50\" (inic. 8-10 · avanz. 2-3×10-12)"
+            "Z4 - NOR - Corto - 6-10×3' / 1'",
+            "Z4 - NOR - Corto - 15-25×1'-1'10\" / 30-50\" (inic. 8-10 · avanz. 2-3×10-12)"
           ],
           "indicaciones": {
             "Corto": "Ritmo de UMBRAL: 'confortablemente duro', el que podrías sostener ~1 hora en carrera (ritmo 10-21K). RPE 5-6, respiración presente pero controlada, NUNCA al ahogo. Reps cortas con pausa corta: la clave es la DENSIDAD, no la dureza. Si te pasás de ritmo en las primeras acumulás fatiga y no sostenés: mejor quedarte un toque por debajo. Simétrico de punta a punta."
@@ -83,8 +83,8 @@
           "carpeta": "Z5 - NOR",
           "nota": "Supraumbral · 4.5-7 mmol · ritmo 3-5K. ×factor = progresar reps/densidad.",
           "sesiones": [
-            "NOR - Z5 - Corto - 30/30 × 8-30 (inic. 8-10 · avanz. 20-30)",
-            "NOR - Z5 - Corto - 30/15 × 12-20"
+            "Z5 - NOR - Corto - 30/30 × 8-30 (inic. 8-10 · avanz. 20-30)",
+            "Z5 - NOR - Corto - 30/15 × 12-20"
           ],
           "indicaciones": {
             "Corto": "Intervalos cortos y fuertes con poca pausa (ritmo ~3-5K). Alta velocidad pero CONTROLADA: tenés que poder sostener la MISMA velocidad en todas las reps. Si en las últimas perdés velocidad, es que te excediste en las primeras → arrancá prudente. 'Movido y fluido', no rígido. La pausa es trote suave."
@@ -95,10 +95,10 @@
           "carpeta": "Z6 - NOR",
           "nota": "VO2máx/cuestas · ritmo 1500/test 5'. Cuestas ~8 mmol, RPE 7-9, técnica y soltura. Dosis por TIEMPO, no distancia.",
           "sesiones": [
-            "NOR - Z6 - Cuestas - 30\" × 12-20 (RPE 7-8; ó 3×10-12)",
-            "NOR - Z6 - Cuestas - 40/15 × 16-30",
-            "NOR - Z6 - Cuestas - 50/10 × 16-30",
-            "NOR - Z6 - Cuestas - 20×35-40\" / 70\" (Sesión X Ingebrigtsen)"
+            "Z6 - NOR - Cuestas - 30\" × 12-20 (RPE 7-8; ó 3×10-12)",
+            "Z6 - NOR - Cuestas - 40/15 × 16-30",
+            "Z6 - NOR - Cuestas - 50/10 × 16-30",
+            "Z6 - NOR - Cuestas - 20×35-40\" / 70\" (Sesión X Ingebrigtsen)"
           ],
           "indicaciones": {
             "Cuestas": "En cuesta (pendiente ~7-8%). Esfuerzo alto pero CONTROLADO (RPE 7-9), que puedas sostener TODAS las reps sin fundirte en las primeras. Técnica y SOLTURA, no rigidez: pisá liviano con el metatarso, 'rebotando', hombros y cuello sueltos. No es un sprint al 100%, es una aceleración potente y dominada. El trote de vuelta es la recuperación. Si venís con dolores musculares o de tendones, NO la hagas."
@@ -109,10 +109,10 @@
           "carpeta": "Específico - NOR",
           "nota": "FASE ESPECÍFICA (ritmo de carrera). Entra en período competitivo: se sacan los umbrales LGTIT y entra ritmo de carrera. Complemento a la fase general.",
           "sesiones": [
-            "NOR - 5K - Ritmo carrera - 5-6×1000",
-            "NOR - 10K - Ritmo carrera - 6-8×1000 ó 3-4×2000",
-            "NOR - 21K - Ritmo carrera - 4-5×2000",
-            "NOR - 42K - Ritmo carrera - 2-3×6-8K"
+            "5K - NOR - Ritmo carrera - 5-6×1000",
+            "10K - NOR - Ritmo carrera - 6-8×1000 ó 3-4×2000",
+            "21K - NOR - Ritmo carrera - 4-5×2000",
+            "42K - NOR - Ritmo carrera - 2-3×6-8K"
           ],
           "indicaciones": {
             "Específico": "A RITMO DE TU CARRERA objetivo (el de la distancia que preparás). Controlá los primeros (no salgas pasado), mantené el ritmo PAREJO y simétrico, y sentí el rigor de los km acumulados sin irte al ahogo antes de tiempo. Es ensayo de carrera: ritmo y cabeza."
@@ -127,28 +127,28 @@
       "autor": "CAN",
       "que": "Canova — específicos por % del ritmo objetivo (alternancias 400/400, bloques % MP).",
       "ejemplo_carpeta": "Z4 - CAN",
-      "ejemplo_sesion": "CAN - Z4 - Alternado - 8×400/400 (por confirmar)",
+      "ejemplo_sesion": "Z4 - CAN - Alternado - 8×400/400 (por confirmar)",
       "estado": "por decidir"
     },
     {
       "autor": "JDC",
       "que": "Juan del Campo — race pace / VAM por distancia.",
       "ejemplo_carpeta": "Específico - JDC",
-      "ejemplo_sesion": "JDC - 21K - Ritmo carrera - 4×2000 / 2' (por confirmar)",
+      "ejemplo_sesion": "21K - JDC - Ritmo carrera - 4×2000 / 2' (por confirmar)",
       "estado": "por decidir"
     },
     {
       "autor": "JD",
       "que": "Jack Daniels — I/T/R-pace, progresión por volumen semanal.",
       "ejemplo_carpeta": "Z5 - JD",
-      "ejemplo_sesion": "JD - Z5 - I pace - 5×1000 / 3' (por confirmar)",
+      "ejemplo_sesion": "Z5 - JD - I pace - 5×1000 / 3' (por confirmar)",
       "estado": "por decidir"
     },
     {
       "autor": "FIX",
       "que": "Fixinger — ejemplo de long run de otro autor (transversal).",
       "ejemplo_carpeta": "Long Run - FIX",
-      "ejemplo_sesion": "FIX - LR - Progresivo - 90' (por confirmar)",
+      "ejemplo_sesion": "Long Run - FIX - Progresivo - 90' (por confirmar)",
       "estado": "por decidir"
     }
   ],
