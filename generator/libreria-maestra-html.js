@@ -20,6 +20,12 @@ const folderCard = f => {
   paso++;
   const col = zColor(f.carpeta);
   const ses = f.sesiones.map(s => `<li><label><input type="checkbox"> <code>${esc(s)}</code></label></li>`).join("");
+  const nc = f.nota_coach;
+  const LBL = {para_que:"Para qué", dato_1:"Dato #1 a mirar", rpe:"RPE esperado", sensaciones:"Sensaciones a reportar", fc:"FC", decision:"Decisión → próxima"};
+  const coach = nc ? `<div style="margin:8px 14px 2px;background:#fff8ec;border:1px solid #f0dcb8;border-radius:7px;padding:9px 12px">
+        <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#8a6a2a;font-weight:800;margin-bottom:5px">Nota del coach (lectura / decisión)</div>
+        ${Object.keys(LBL).filter(k=>nc[k]).map(k=>`<div style="margin:4px 0;font-size:12.3px;color:#4a3f2a"><b style="color:#5a4a1a">${LBL[k]}:</b> ${esc(nc[k])}</div>`).join("")}
+      </div>` : "";
   const ind = (f.indicaciones && Object.keys(f.indicaciones).length)
     ? `<div style="margin:8px 14px 12px;background:#f6f8fb;border:1px solid #e6ebf1;border-radius:7px;padding:9px 12px">
         <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#5a6673;font-weight:800;margin-bottom:5px">Indicación al atleta (va en la descripción del bloque)</div>
@@ -34,6 +40,7 @@ const folderCard = f => {
     <div class="snote">${esc(f.nota)}</div>
     <div class="scount">${f.sesiones.length} sesiones:</div>
     <ul class="ses">${ses}</ul>
+    ${coach}
     ${ind}
   </section>`;
 };

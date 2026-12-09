@@ -36,6 +36,14 @@
           ],
           "indicaciones": {
             "Regenerativo": "Muy suave, regenerativo: más lento incluso que tu trote de calentamiento. Conversación completa, respiración 100% cómoda. El objetivo es RECUPERAR y bajar el tono muscular, no entrenar. Si dudás, andá más lento. RPE 1-2."
+          },
+          "nota_coach": {
+            "para_que": "Recuperación/regenerativo. Termómetro de recuperación del atleta.",
+            "dato_1": "Que la haya hecho + FC bien baja + comentario de frescura.",
+            "rpe": "Muy bajo, sRPE 1-2.",
+            "sensaciones": "Charlable, piernas sueltas, baja el tono. Si le pesa un regenerativo = fatiga.",
+            "fc": "<70% FCmáx.",
+            "decision": "Si un regenerativo le cuesta → recortar la carga de los días duros. No es sesión de 'entrenar'."
           }
         },
         {
@@ -50,6 +58,14 @@
             "Mantenimiento": "Ritmo fácil y conversable (podrías decir una frase entera sin cortarte). Corré del PISO a la MITAD de la zona, NUNCA al techo. Respiración controlada, esfuerzo bajo (RPE 2-3). Priorizá la SENSACIÓN por encima del ritmo y terminá con sensación de frescura, como si pudieras seguir. Es la base: la mayor parte de tu volumen va acá.",
             "Desarrollo": "Igual que el mantenimiento pero más largo. Arrancá muy cómodo (piso de zona) y podés subir de a poco hacia la mitad/techo en la parte final, siempre controlado. Si el ritmo te cuesta la respiración, bajá. Terminás cansado pero sin vaciarte.",
             "Long prog": "Largo con bloques de ritmo adentro. Arrancá MUY controlado, en el piso de la zona: los primeros km tienen que sentirse extremadamente fáciles. Cuando entren los minutos de Z3, pasá a un ritmo 'movido pero dominado' (ritmo de maratón, RPE 4-5), sin irte al ahogo, y volvé al fácil. Metés calidad SIN romper el largo."
+          },
+          "nota_coach": {
+            "para_que": "Base aeróbica (~75-80% del volumen). Es el TERMÓMETRO de recuperación.",
+            "dato_1": "Que la haya hecho (dur/dist real) + FC media BAJA (<82% FCmáx) + comentario de frescura.",
+            "rpe": "Muy bajo, sRPE 2-3 (Borg 9-12). Conversable.",
+            "sensaciones": "Charlable (frases completas), piernas sueltas, termina fresco. Cansancio/pesadez en un fácil → bandera roja de fatiga.",
+            "fc": "Estable y baja (62-82% FCmáx). Si se va arriba al ritmo fácil de siempre = fatiga/estrés/calor/poca recuperación.",
+            "decision": "Si el fácil le cuesta (FC/RPE altos) → BAJAR la carga de los días duros (el fácil delata el estado). Siempre fresco + FC baja → se puede subir el volumen."
           }
         },
         {
@@ -62,6 +78,14 @@
           "indicaciones": {
             "Largo": "Ritmo 'cómodamente duro': movido pero DOMINADO, nunca al ahogo (ritmo de maratón, sub-umbral). RPE 4-5. Controlá la cabeza: no es un sprint, es SOSTENER. Las pausas son cortas a propósito (no recuperás del todo): después de la pausa la próxima rep tiene que salir FÁCIL. Si cada rep te cuesta más o te agitás de más, bajá un poco. Terminá con control, sin fatiga excesiva.",
             "Medio": "Mismo criterio que el largo pero a ritmo de media maratón y reps un poco más cortas. Movido y sostenible, RPE 4-5, sin ahogo. Ritmo PAREJO en todas las reps (la primera igual que la última). Pausa corta."
+          },
+          "nota_coach": {
+            "para_que": "Ritmo maratón, piso del umbral (sub-umbral controlado). @2.5 mmol.",
+            "dato_1": "Ritmo real por lap vs objetivo Z3 + comentario ('salió fácil') + sRPE.",
+            "rpe": "Moderado, sRPE 4-5 (Borg 12-14).",
+            "sensaciones": "Sostenible, frases cortas, SIN ahogo, 'podría haber hecho más'. Si terminó exigido → fue por encima del piso.",
+            "fc": "82-87% FCmáx, ESTABLE. No debe derivar hacia arriba a ritmo constante; si deriva = fue rápido o poca recuperación.",
+            "decision": "Fácil y FC/ritmo controlados → progresar la DOSIS (duración/reps). Se agitó o la FC trepó → repetir más suave o revisar recuperación. NO acelerar."
           }
         },
         {
@@ -73,6 +97,14 @@
           ],
           "indicaciones": {
             "Corto": "Ritmo de UMBRAL: 'confortablemente duro', el que podrías sostener ~1 hora en carrera (ritmo 10-21K). RPE 5-6, respiración presente pero controlada, NUNCA al ahogo. Reps cortas con pausa corta: la clave es la DENSIDAD, no la dureza. Si te pasás de ritmo en las primeras acumulás fatiga y no sostenés: mejor quedarte un toque por debajo. Simétrico de punta a punta."
+          },
+          "nota_coach": {
+            "para_que": "Ritmo 10K/medio, el estímulo central (umbral). @3.5 mmol, reps cortas pausa corta.",
+            "dato_1": "FC y ritmo por lap — que NO DERIVEN rep a rep (constancia) + comentario + sRPE.",
+            "rpe": "Controlado-exigente, sRPE 5-6 (Borg 14-16). NO all-out.",
+            "sensaciones": "'Podría haber hecho más', controlado, ritmo parejo, sin forzar el final. Si terminó vaciado → se pasó del piso.",
+            "fc": "87-92% FCmáx. CLAVE: estable rep a rep. Escalada de FC a ritmo constante = corrió por encima del umbral (o venía cansado).",
+            "decision": "FC subió rep a rep o quedó vaciado → bajar piso/ritmo o densidad. Estable y 'podía más' → progresar por MÁS reps / MENOS pausa (densidad), no más rápido."
           }
         },
         {
@@ -84,6 +116,14 @@
           ],
           "indicaciones": {
             "Corto": "Intervalos cortos y fuertes con poca pausa (ritmo ~3-5K). Alta velocidad pero CONTROLADA: tenés que poder sostener la MISMA velocidad en todas las reps. Si en las últimas perdés velocidad, es que te excediste en las primeras → arrancá prudente. 'Movido y fluido', no rígido. La pausa es trote suave."
+          },
+          "nota_coach": {
+            "para_que": "Ritmo ~5000, aclaramiento de lactato a ritmos altos, puente al específico (incluye 45/15).",
+            "dato_1": "Ritmo por lap (constancia) + que la ÚLTIMA rep sea tan buena como la primera + sRPE.",
+            "rpe": "Exigente, sRPE 7 (Borg 16-18).",
+            "sensaciones": "Exigente pero controlable, técnica limpia. Si la última rep se desmorona → demasiadas reps o muy rápido.",
+            "fc": "92-95% FCmáx. Alta pero no máxima.",
+            "decision": "Colapsó el final → recortar reps / bajar ritmo. 45/15: respetar la intro gradual (máx 20-30 reps)."
           }
         },
         {
@@ -97,6 +137,14 @@
           ],
           "indicaciones": {
             "Cuestas": "En cuesta (pendiente ~7-8%). Esfuerzo alto pero CONTROLADO (RPE 7-9), que puedas sostener TODAS las reps sin fundirte en las primeras. Técnica y SOLTURA, no rigidez: pisá liviano con el metatarso, 'rebotando', hombros y cuello sueltos. No es un sprint al 100%, es una aceleración potente y dominada. El trote de vuelta es la recuperación. Si venís con dolores musculares o de tendones, NO la hagas."
+          },
+          "nota_coach": {
+            "para_que": "Alta intensidad en cuesta (VO2/anaeróbico corto + fuerza y economía). ~8 mmol. En base, es la vía CONTROLADA del estímulo alto.",
+            "dato_1": "CALIDAD y soltura (no el ritmo medio) + comentario de MOLESTIAS osteo-tendinosas. Que sostenga todas las reps.",
+            "rpe": "Alto pero corto (sRPE 7-9); no fatiga si la bajada/pausa recupera.",
+            "sensaciones": "Velocidad con técnica y SOLTURA (no rígido), potente y dominada. Si hay dolor muscular/tendinoso → NO hacer el bloque.",
+            "fc": "Menos útil (reps cortas); mirar CALIDAD y MOLESTIA, no la FC.",
+            "decision": "Molestia osteo-articular → sacar el bloque. Al arrancar temporada: no subir el anaeróbico muy rápido (corre rápido enseguida pero no es sostenible)."
           }
         },
         {
@@ -110,6 +158,14 @@
           ],
           "indicaciones": {
             "Específico": "A RITMO DE TU CARRERA objetivo (el de la distancia que preparás). Controlá los primeros (no salgas pasado), mantené el ritmo PAREJO y simétrico, y sentí el rigor de los km acumulados sin irte al ahogo antes de tiempo. Es ensayo de carrera: ritmo y cabeza."
+          },
+          "nota_coach": {
+            "para_que": "Ritmo de carrera (período competitivo). ¿Está listo para el objetivo?",
+            "dato_1": "El RITMO real = ¿sostuvo el ritmo objetivo? + FC + sensación + comentario.",
+            "rpe": "Según distancia (5K alto, maratón moderado). Debe sostener el ritmo meta a un RPE razonable.",
+            "sensaciones": "Ritmo meta 'bajo control' en las primeras; que no se desmorone en las últimas.",
+            "fc": "La del ritmo de carrera; si deriva al final = el ritmo meta aún es alto.",
+            "decision": "Sostuvo cómodo → listo para competir/afinar. Se cayó al final → más trabajo específico o revisar el objetivo de marca."
           }
         }
       ]
