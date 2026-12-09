@@ -9,7 +9,8 @@
     "carpeta": "[ZONA] - [MODELO]. ZONA = Z1..Z8 o clave transversal (Long Run, Específico, Test, Fuerza). MODELO = NOR/CAN/JDC/MAG/FIX... Ej.: 'Z2 - NOR', 'Z4 - NOR', 'Z3 - CAN', 'Long Run - FIX'.",
     "sesion": "[ZONA] - [MODELO] - [OBJETIVO] - [DOSIS: duración/reps + intensidad dentro del rango]. Ej.: \"Z2 - NOR - Mantenimiento - 40-70' (piso a mitad)\", \"Z6 - NOR - Cuestas - 40/15 × 16-30\", \"10K - NOR - Ritmo carrera - 6-8×1000\".",
     "config_ET": "Cada bloque se configura por ZONA del modelo base (Z1-Z8) → ET calcula el ritmo desde las zonas del atleta. El target de lactato / la nota de ejecución van en la nota del bloque (viajan con la sesión).",
-    "escalabilidad": "Otro método en una zona → 'Z3 - CAN'. Tipo por autor → 'Long Run - FIX'. Fase específica → 'Específico - NOR'. Templates CANÓNICOS con rango: la dosis exacta se ajusta al soltar en ET."
+    "escalabilidad": "Otro método en una zona → 'Z3 - CAN'. Tipo por autor → 'Long Run - FIX'. Fase específica → 'Específico - NOR'. Templates CANÓNICOS con rango: la dosis exacta se ajusta al soltar en ET.",
+    "agregados_propios": "Para agregados que NO son de un método establecido, el 2º campo es el NOMBRE del tipo (sin token de método, sin NOR). Ej.: carpeta 'Long run - Progresivo' · sesión 'Long run - Progresivo - 50 Z2 + 10 Z3'. Se guardan en carpeta aparte para no mezclar con las sesiones puras de una zona."
   },
   "ordenes_de_zona": {
     "_nota": "Anclas por zona (del catálogo noruego, modelo base). Van en la DESCRIPCIÓN de la carpeta.",
@@ -44,8 +45,7 @@
           "nota": "Endurance/base · 0.7-2 mmol · 62-82% FCmáx · fácil conversable.",
           "sesiones": [
             "Z2 - NOR - Mantenimiento - 40-70' (piso a mitad)",
-            "Z2 - NOR - Desarrollo - 70-90' (piso a mitad/techo)",
-            "Z2 - NOR - Long prog - Z2 + 10-20' Z3 (dentro del largo)"
+            "Z2 - NOR - Desarrollo - 70-90' (piso a mitad/techo)"
           ],
           "indicaciones": {
             "Mantenimiento": "Ritmo fácil y conversable (podrías decir una frase entera sin cortarte). Corré del PISO a la MITAD de la zona, NUNCA al techo. Respiración controlada, esfuerzo bajo (RPE 2-3). Priorizá la SENSACIÓN por encima del ritmo y terminá con sensación de frescura, como si pudieras seguir. Es la base: la mayor parte de tu volumen va acá.",
@@ -104,6 +104,19 @@
             "Cuestas": "En cuesta (pendiente ~7-8%). Esfuerzo alto pero CONTROLADO (RPE 7-9), que puedas sostener TODAS las reps sin fundirte en las primeras. Técnica y SOLTURA, no rigidez: pisá liviano con el metatarso, 'rebotando', hombros y cuello sueltos. No es un sprint al 100%, es una aceleración potente y dominada. El trote de vuelta es la recuperación. Si venís con dolores musculares o de tendones, NO la hagas."
           },
           "nota_coach": "El techo, metido por cuesta para que sea seguro: mantenés/desarrollás VO2, potencia, fuerza y economía con menos impacto y menos riesgo que en llano. En base es tu 'elemento X' para no perder el extremo alto mientras el resto es sub-umbral, y la economía que ganás en la cuesta suele ser el mayor margen de mejora. Control: mirás calidad y SOLTURA, no el ritmo medio — reps cortas, técnica limpia, que las sostenga todas; si aparece molestia osteo-tendinosa se saca, el costo supera el beneficio. Uso: todo el año, ~1/sem; clave en base/invierno para mantener el techo sin romper la base aeróbica."
+        },
+        {
+          "carpeta": "Long run - Progresivo",
+          "nota": "Rodaje largo progresivo, idealmente para utilizar en período específico cuando comienzan a dejarse las sesiones semanales tipo tempo/umbral para integrar dosis dentro del long run.",
+          "sesiones": [
+            "Long run - Progresivo - 50-80 Z2 + 10 Z3",
+            "Long run - Progresivo - 45-75 Z2 + 15 Z3",
+            "Long run - Progresivo - 50-70 Z2 + 20 Z3"
+          ],
+          "nota_coach": "Largo PROGRESIVO: arranca y transcurre en Z2 y CIERRA con un bloque continuo a ritmo sub-umbral (Z3) — el entrenamiento TERMINA con ese bloque, no lo lleva en el medio. Mete calidad dentro del volumen del largo. Lo usás en fase específica, cuando empezás a sacar las calidades semanales sueltas (tempo/umbral) e integrás esa dosis dentro del long run: el atleta sostiene ritmo con fatiga acumulada (durabilidad) sin sumar una sesión aparte. Control: el grueso en Z2 va en el piso y controlado para llegar entero al cierre; el bloque de Z3 final tiene que salir dominado, no al ahogo — si llega reventado, el largo previo fue muy rápido o muy largo. Progresás los minutos de Z3 (10→15→20) a medida que avanza el período. Agregado propio, no es del esquema noruego.",
+          "indicaciones": {
+            "Progresivo": "Largo progresivo que CIERRA a ritmo. Mantené todo el grueso del rodaje MUY cómodo (piso de Z2); recién en el tramo FINAL metés los minutos a ritmo 'movido pero dominado' (Z3, ritmo de maratón) y terminás ahí, sin irte al ahogo. La idea es cerrar fuerte y con técnica, sintiendo el rigor de los km acumulados, no fundirte."
+          }
         },
         {
           "carpeta": "Específico - NOR",
