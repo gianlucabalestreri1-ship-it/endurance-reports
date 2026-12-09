@@ -20,6 +20,12 @@ const folderCard = f => {
   paso++;
   const col = zColor(f.carpeta);
   const ses = f.sesiones.map(s => `<li><label><input type="checkbox"> <code>${esc(s)}</code></label></li>`).join("");
+  const ind = (f.indicaciones && Object.keys(f.indicaciones).length)
+    ? `<div style="margin:8px 14px 12px;background:#f6f8fb;border:1px solid #e6ebf1;border-radius:7px;padding:9px 12px">
+        <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#5a6673;font-weight:800;margin-bottom:5px">Indicación al atleta (va en la descripción del bloque)</div>
+        ${Object.entries(f.indicaciones).map(([k,v]) => `<div style="margin:4px 0;font-size:12.3px;color:#2a3542"><b style="color:#13202e">${esc(k)}:</b> ${esc(v)}</div>`).join("")}
+      </div>`
+    : "";
   return `<section class="step">
     <div class="shead" style="border-left-color:${col}">
       <span class="pn">Paso ${paso}</span>
@@ -28,6 +34,7 @@ const folderCard = f => {
     <div class="snote">${esc(f.nota)}</div>
     <div class="scount">${f.sesiones.length} sesiones:</div>
     <ul class="ses">${ses}</ul>
+    ${ind}
   </section>`;
 };
 
