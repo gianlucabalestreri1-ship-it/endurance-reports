@@ -22,7 +22,7 @@ const folderCard = f => {
   const ses = f.sesiones.map(s => `<li><label><input type="checkbox"> <code>${esc(s)}</code></label></li>`).join("");
   const nc = f.nota_coach;
   const coach = nc ? `<div style="margin:8px 14px 2px;background:#fff8ec;border:1px solid #f0dcb8;border-radius:7px;padding:9px 12px">
-        <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#8a6a2a;font-weight:800;margin-bottom:5px">Nota del coach · fundamento</div>
+        <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#8a6a2a;font-weight:800;margin-bottom:5px">Nota del coach · utilidad, control y uso</div>
         <div style="font-size:12.3px;line-height:1.55;color:#4a3f2a">${esc(nc)}</div>
       </div>` : "";
   const ind = (f.indicaciones && Object.keys(f.indicaciones).length)

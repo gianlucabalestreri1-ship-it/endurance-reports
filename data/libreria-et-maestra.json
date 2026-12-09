@@ -37,7 +37,7 @@
           "indicaciones": {
             "Regenerativo": "Muy suave, regenerativo: más lento incluso que tu trote de calentamiento. Conversación completa, respiración 100% cómoda. El objetivo es RECUPERAR y bajar el tono muscular, no entrenar. Si dudás, andá más lento. RPE 1-2."
           },
-          "nota_coach": "Recuperación activa: acelera el aclaramiento y el flujo sin sumar carga, y baja el TONO muscular (Bakken: el tono pasivo es un marcador de fatiga que normaliza en 3-4 días). No construye fitness; su función es que las sesiones clave caigan en un cuerpo recuperado. Correrla de más le roba recuperación a los días que importan."
+          "nota_coach": "No es entrenamiento, es gestión de carga: la usás para acelerar la recuperación entre sesiones clave y sostener la frecuencia de días sin agregar estrés. En el micro va entre dos días duros, el día después de una sesión exigente, o en semanas de descarga. Control: tiene que ir por debajo de todo — si el atleta la termina con FC o sensación elevadas, no es la sesión, viene fatigado (ajustás lo de arriba, no esto). El error típico es correrla 'normal': si suma algo, dejó de ser recuperación."
         },
         {
           "carpeta": "Z2 - NOR",
@@ -52,7 +52,7 @@
             "Desarrollo": "Igual que el mantenimiento pero más largo. Arrancá muy cómodo (piso de zona) y podés subir de a poco hacia la mitad/techo en la parte final, siempre controlado. Si el ritmo te cuesta la respiración, bajá. Terminás cansado pero sin vaciarte.",
             "Long prog": "Largo con bloques de ritmo adentro. Arrancá MUY controlado, en el piso de la zona: los primeros km tienen que sentirse extremadamente fáciles. Cuando entren los minutos de Z3, pasá a un ritmo 'movido pero dominado' (ritmo de maratón, RPE 4-5), sin irte al ahogo, y volvé al fácil. Metés calidad SIN romper el largo."
           },
-          "nota_coach": "El motor del sistema. El VOLUMEN total es el predictor #1 del rendimiento y los rodajes fáciles son ~2/3 de ese volumen (Casado 2019): desarrollan mitocondrias, capilares, oxidación de grasas y economía — la base que sostiene todo lo demás. Clave noruega: mantenerlo genuinamente fácil (por debajo de LT1) para acumular MUCHO volumen sin fatiga; en zona gris no recupera ni construye base y encima contamina la calidad. Por eso el fácil tiene que ser fácil de verdad."
+          "nota_coach": "Es el grueso del plan y lo que sostiene todo lo demás: acá construís el chasis aeróbico sobre el que después apoya la calidad. Si lo que buscás es volumen, base o recuperar sin perder adaptación, es esta carpeta. Control: lo único que importa es que sea genuinamente fácil — conversable, FC bien por debajo del primer umbral; si se va a la zona gris de siempre, ni construís base ni recuperás, y le robás frescura a los días de calidad. Uso: todos los períodos, 75-80% del volumen; en base, casi todo es esto."
         },
         {
           "carpeta": "Z3 - NOR",
@@ -65,7 +65,7 @@
             "Largo": "Ritmo 'cómodamente duro': movido pero DOMINADO, nunca al ahogo (ritmo de maratón, sub-umbral). RPE 4-5. Controlá la cabeza: no es un sprint, es SOSTENER. Las pausas son cortas a propósito (no recuperás del todo): después de la pausa la próxima rep tiene que salir FÁCIL. Si cada rep te cuesta más o te agitás de más, bajá un poco. Terminá con control, sin fatiga excesiva.",
             "Medio": "Mismo criterio que el largo pero a ritmo de media maratón y reps un poco más cortas. Movido y sostenible, RPE 4-5, sin ahogo. Ritmo PAREJO en todas las reps (la primera igual que la última). Pausa corta."
           },
-          "nota_coach": "El corazón del método: trabajo GUIADO POR LACTATO (LGTIT, Casado/Bakken 2023) ligeramente por DEBAJO del umbral. Fundamento (Burnley): justo bajo el LT2 se acumula mucho tiempo de calidad con 3-5× menos fatiga que apenas por encima → se puede repetir día a día. No se entrena un ritmo, se entrenan los PROCESOS (aclaramiento de lactato, enzimas aeróbicas) a carga interna controlada. Progresa corriendo MÁS RÁPIDO a igual lactato, no más fuerte."
+          "nota_coach": "El caballito de batalla del sistema: trabajás justo por debajo del umbral, controlado, para acumular MUCHO tiempo de calidad sin la fatiga de pasarte. Es donde ganás capacidad de sostener ritmo sin romperte, y por eso es repetible varias veces por semana. Control: está bien hecha si el atleta termina pudiendo hacer más; si la cerró exigido o la FC derivó a ritmo constante, se fue por encima del piso. No se progresa corriendo más fuerte sino más rápido a la misma carga interna. Uso: núcleo de la fase general, 2-3/sem; es la sesión 'AM' del doble umbral."
         },
         {
           "carpeta": "Z4 - NOR",
@@ -77,7 +77,7 @@
           "indicaciones": {
             "Corto": "Ritmo de UMBRAL: 'confortablemente duro', el que podrías sostener ~1 hora en carrera (ritmo 10-21K). RPE 5-6, respiración presente pero controlada, NUNCA al ahogo. Reps cortas con pausa corta: la clave es la DENSIDAD, no la dureza. Si te pasás de ritmo en las primeras acumulás fatiga y no sostenés: mejor quedarte un toque por debajo. Simétrico de punta a punta."
           },
-          "nota_coach": "Umbral estricto (LT2): la capacidad de sostener ritmo. En el doble umbral es la sesión 'corta' — la DENSIDAD (reps cortas, pausa corta) permite acumular volumen a velocidad de umbral con lactato controlado (fraccionar = velocidad absoluta alta a igual carga interna). El arte es quedarse clavado en el PISO del umbral: apenas por encima la fatiga se dispara (3-5×). Mueve la velocidad sostenible sin pagar el costo de la alta intensidad."
+          "nota_coach": "Para subir el techo de ritmo sostenible al umbral estricto, pero por DENSIDAD (reps cortas, pausa corta) y no por dureza: velocidad de umbral con lactato controlado. Si querés tocar el LT2 sin pagar el costo de ir por arriba, es esta. Control: FC y ritmo tienen que ir parejos rep a rep — si escalan a ritmo constante, corrió por encima del umbral o venía cansado; termina controlado, nunca vaciado. Progresás sumando reps o recortando pausa, no acelerando. Uso: fase general y precompetitiva; es la sesión 'corta/PM' del doble umbral."
         },
         {
           "carpeta": "Z5 - NOR",
@@ -89,7 +89,7 @@
           "indicaciones": {
             "Corto": "Intervalos cortos y fuertes con poca pausa (ritmo ~3-5K). Alta velocidad pero CONTROLADA: tenés que poder sostener la MISMA velocidad en todas las reps. Si en las últimas perdés velocidad, es que te excediste en las primeras → arrancá prudente. 'Movido y fluido', no rígido. La pausa es trote suave."
           },
-          "nota_coach": "Puente entre el umbral y la velocidad específica (ritmo ~5K). Desarrolla el aclaramiento y la tolerancia al lactato a ritmos altos, preparando el pasaje al período competitivo sin el desgaste del VO2 puro. El fraccionado (incluido el 45/15) acumula tiempo a intensidad alta manteniendo la calidad; la simetría manda: si la última rep se cae, el estímulo dejó de ser el buscado y se sumó fatiga de más."
+          "nota_coach": "El puente hacia lo específico: empezás a correr más rápido que el umbral (ritmo ~5K) para que el sistema aprenda a aclarar lactato a velocidades altas, sin meterte todavía en VO2 puro. Si venís de la base y querés acercarte al ritmo de carrera, esta carpeta prepara el pasaje. Control: la clave es la simetría — la última rep vale lo mismo que la primera; si se desarma al final, fueron muchas reps o arrancó demasiado rápido. Uso: transición de fase general a específica; el 45/15 va acá, con intro gradual (no más de 20-30 reps de entrada)."
         },
         {
           "carpeta": "Z6 - NOR",
@@ -103,7 +103,7 @@
           "indicaciones": {
             "Cuestas": "En cuesta (pendiente ~7-8%). Esfuerzo alto pero CONTROLADO (RPE 7-9), que puedas sostener TODAS las reps sin fundirte en las primeras. Técnica y SOLTURA, no rigidez: pisá liviano con el metatarso, 'rebotando', hombros y cuello sueltos. No es un sprint al 100%, es una aceleración potente y dominada. El trote de vuelta es la recuperación. Si venís con dolores musculares o de tendones, NO la hagas."
           },
-          "nota_coach": "El techo, por la vía CONTROLADA. La cuesta mete el estímulo alto (VO2 + anaeróbico + fuerza + economía) con menos impacto y menos velocidad: baja el riesgo de lesión y sube el reclutamiento y la fuerza. En la base es el 'elemento X' que mantiene el techo neuromuscular/anaeróbico sin romper lo aeróbico. Fundamento de economía: vVO2 = VO2máx × economía, y el trabajo de fuerza/soltura en cuesta mejora la economía, que suele ser el mayor margen de mejora. Manda la calidad (técnica, soltura), no el ritmo medio; con molestia osteo-tendinosa el costo supera el beneficio."
+          "nota_coach": "El techo, metido por cuesta para que sea seguro: mantenés/desarrollás VO2, potencia, fuerza y economía con menos impacto y menos riesgo que en llano. En base es tu 'elemento X' para no perder el extremo alto mientras el resto es sub-umbral, y la economía que ganás en la cuesta suele ser el mayor margen de mejora. Control: mirás calidad y SOLTURA, no el ritmo medio — reps cortas, técnica limpia, que las sostenga todas; si aparece molestia osteo-tendinosa se saca, el costo supera el beneficio. Uso: todo el año, ~1/sem; clave en base/invierno para mantener el techo sin romper la base aeróbica."
         },
         {
           "carpeta": "Específico - NOR",
@@ -117,7 +117,7 @@
           "indicaciones": {
             "Específico": "A RITMO DE TU CARRERA objetivo (el de la distancia que preparás). Controlá los primeros (no salgas pasado), mantené el ritmo PAREJO y simétrico, y sentí el rigor de los km acumulados sin irte al ahogo antes de tiempo. Es ensayo de carrera: ritmo y cabeza."
           },
-          "nota_coach": "Transferencia. En período competitivo se deja el trabajo guiado por lactato y se entrena a RITMO DE CARRERA, para que las adaptaciones construidas se expresen a la velocidad, la economía y la cabeza específicas de la prueba, y para calibrar el objetivo de marca. Competir no construye fitness (Casado); el trabajo específico ancla el fitness ya construido a la demanda real de la distancia."
+          "nota_coach": "Para transferir lo construido a la demanda real de la prueba: dejás el trabajo guiado por lactato y corrés al ritmo de la distancia objetivo, para que las adaptaciones se expresen a esa velocidad y economía y para calibrar cuán realista es la marca. Control: ¿sostiene el ritmo meta bajo control y parejo? Si se cae en las últimas o la FC deriva, el objetivo todavía está alto o falta trabajo específico. Uso: SOLO en período competitivo — acá salen los umbrales guiados por lactato y entra esto."
         }
       ]
     }
