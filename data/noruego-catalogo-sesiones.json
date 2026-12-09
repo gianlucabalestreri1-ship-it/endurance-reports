@@ -1,7 +1,7 @@
 {
   "id": "noruego_catalogo_sesiones",
   "titulo": "Catálogo de sesiones noruegas por zona para la librería de ET (SOLO running) — v2 refinada académicamente",
-  "version": "2 (2026-11-12). Rehecha tras releer todo el corpus noruego. Agrega: anclas de lactato/%FCmáx/%vVO2máx por zona, targets de lactato por sesión, principio de progresión (más velocidad a igual lactato), ciencia de fatiga del LT2, periodización piramidal→polarizada, intro gradual del 45/15 y monitoreo de tono muscular.",
+  "version": "2 (2026-11-12). Rehecha tras releer todo el corpus noruego. Agrega: anclas de lactato/%FCmáx/%vVO2máx por zona, targets de lactato por sesión, principio de progresión (más velocidad a igual lactato), ciencia de fatiga del LT2, periodización piramidal→polarizada, intro gradual del 45/15 y monitoreo de tono muscular. · v2.2 (2026-12-09): + Sesión X de cuestas 20×35-40\"/70\" (Ingebrigtsen) en formato TIEMPO — la unidad del estímulo es el tiempo, NO la distancia; mismo tiempo para todos los niveles.",
   "fuentes": [
     "noruego-lgtit-casado (Casado/Foster/Bakken/Tjelta 2023) — define LGTIT, escala 6 zonas con %vVO2máx, fatiga LT2, progresión, microciclo de Bakken con targets de lactato",
     "noruego-enoksen-distribucion (Enoksen/Tjelta/Tjelta 2011) — escala 7 zonas, ancla umbral 80-88% vVO2máx, distribución",
@@ -132,7 +132,8 @@
       "sesiones": [
         {"nombre": "NOR Z7 Velocidad · 5×35-40\"/3-5'", "bloques": "Zona 7 × (5 de 35-40\") · pausa 3-5' Z1 completa (≈300m)"},
         {"nombre": "NOR Z7 Velocidad · 10-12×25-30\"/30-60\"", "bloques": "Zona 7 × (10-12 de 25-30\") · pausa 30-60\" (≈200m)"},
-        {"nombre": "NOR Z7 Cuestas · 8-10×60-75\" cuesta/bajada trote (sesión X 5K)", "bloques": "Zona 7 × (8-10 de 60-75\" subida) · bajada trote ~60\"", "target": "cuestas @~8 mmol"}
+        {"nombre": "NOR Z7 Cuestas · 8-10×60-75\" cuesta/bajada trote (sesión X 5K)", "bloques": "Zona 7 × (8-10 de 60-75\" subida) · bajada trote ~60\"", "target": "cuestas @~8 mmol"},
+        {"nombre": "NOR Z7 Cuestas · 20×35-40\" cuesta/70\" trote (Sesión X Ingebrigtsen @8 mmol)", "bloques": "Zona 7 × (20 de 35-40\" subida, pendiente ~7-8%) · trote de vuelta ~70\" · opcional 2×10 (pausa + larga entre series)", "target": "cuestas @~8 mmol · RPE 8-9 (controlada: que puedas las 20, sin fundirte en las primeras)", "criterio_tiempo": "LA UNIDAD DEL ESTÍMULO ES EL TIEMPO (~35-40\"), NO la distancia (se saca el '200m'). Mismo tiempo para TODOS los niveles: el elite cubre ~200m, el amateur menos (~120-160m), pero los dos hacen el MISMO esfuerzo por el MISMO tiempo. NO alargar el tiempo para 'cubrir 200m': estirar la duración cambia el carácter (rep más larga = más fatiga, otro estímulo). Misma lógica que prescribir VO2 por tiempo en perfiles lentos.", "fuente": "Formato Ingebrigtsen/Bakken, Casado 2023 (20×200m cuesta @8 mmol, 70\" trote). El tiempo por rep NO está publicado (se gobierna por lactato/esfuerzo); 35-40\" es extrapolación del 200m en cuesta (criterio del coach, 2026-12-09)."}
       ],
       "ejec_comun": "Alta velocidad con técnica y SOLTURA (no rígido). Pausa larga/completa (calidad, no fatiga). Si hay dolores musculares/tendinosos, NO hacer el bloque. CUIDADO al arrancar la temporada: si el anaeróbico sube muy rápido, corrés rápido enseguida pero no es sostenible."
     }
