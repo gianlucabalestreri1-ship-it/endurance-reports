@@ -25,28 +25,46 @@ function esKey(x){ return (x.types||[]).some(t=>/key_/.test(t)); }
 function esFondo(x){ return FONDO_RE.test((x.sessionType||'')+' '+(x.session||'')); }
 function painActive(x){ return x.painClass==='active'; }
 
-// ¿merece feedback (especifico a controlar) o es base?
+// sRPE elevado respecto a lo esperado para la intensidad (se fue de zona / muy duro)
+function srpeAlto(x){
+  const c=x.intensity&&x.intensity.cat; const r=x.rpe||0;
+  if(c==='LIT') return r>=6;   // facil: 6+ ya es alto
+  if(c==='ThT') return r>=7;   // tempo/umbral esperado 5-6
+  if(c==='HIT') return r>=9;   // VO2/supra esperado 7-8
+  return false;
+}
+function desvio(x){ return Array.isArray(x.blocks) && x.blocks.some(b=>/no ejecutad/i.test(b.text)); }
+
+// CRITERIO B: la calidad ejecutada limpia y en zona pasa a Base.
+// Merece feedback (especifico a controlar) solo si hay algo para mirar.
 function merece(x){
   const cat = x.intensity && x.intensity.cat;
-  const rpe = x.rpe||0;
-  if (esQuality(x)) return true;            // ThT / HIT / Test = calidad
-  if (esKey(x)) return true;                // sesion clave
-  if (esFondo(x)) return true;              // fondo / tirada larga
-  if (painActive(x)) return true;           // dolor activo -> siempre
-  if (cat==='LIT' && rpe>=6) return true;   // esfuerzo alto en facil = descalibracion / se fue de zona
-  if (Array.isArray(x.blocks) && x.blocks.some(b=>/no ejecutad/i.test(b.text))) return true; // desvio
-  return false;                             // LIT mantenimiento / fuerza en zona -> base
+  if (esKey(x)) return true;        // sesion clave -> se controla
+  if (cat==='TEST') return true;    // resultado de test
+  if (painActive(x)) return true;   // dolor activo
+  if (desvio(x)) return true;       // bloque no ejecutado / desvio
+  if (srpeAlto(x)) return true;     // esfuerzo mayor al esperado para la zona
+  return false;                     // resto (incl. calidad limpia en zona) -> base
 }
 
-// motivo de prioridad dentro de especificos (lo urgente primero, §0)
+// alerta ROJA (prioridad, §0 lo urgente primero): algo salio distinto
 function alerta(x){
-  const cat=x.intensity&&x.intensity.cat; const rpe=x.rpe||0;
+  const cat=x.intensity&&x.intensity.cat;
   if (painActive(x)) return 'Dolor activo';
-  if (Array.isArray(x.blocks) && x.blocks.some(b=>/no ejecutad/i.test(b.text))) return 'Bloque no ejecutado';
-  if (cat==='ThT' && rpe>=8) return 'sRPE alto en umbral — ¿se fue de zona?';
-  if (cat==='HIT' && rpe>=9) return 'sRPE muy alto';
-  if (cat==='LIT' && rpe>=6) return 'Esfuerzo alto en sesión fácil';
-  if (cat==='TEST') return 'Resultado de test';
+  if (desvio(x)) return 'Bloque no ejecutado';
+  if (srpeAlto(x)){
+    if(cat==='LIT') return 'Esfuerzo alto en sesión fácil (se fue de zona)';
+    if(cat==='ThT') return 'sRPE alto en umbral — ¿se fue de zona?';
+    if(cat==='HIT') return 'sRPE muy alto';
+    return 'sRPE alto';
+  }
+  return null; // key/test entran a especificos pero no son alerta roja
+}
+// etiqueta del card de especificos (roja si alerta; azul para test/clave)
+function motivo(x){
+  const a=alerta(x); if(a) return {t:a,red:true};
+  if((x.intensity&&x.intensity.cat)==='TEST') return {t:'Resultado de test',red:false};
+  if(esKey(x)) return {t:'Sesión clave ★',red:false};
   return null;
 }
 
@@ -80,10 +98,9 @@ function blocksHtml(x){
 function comment(x){ const c=(x.comment||'').trim(); return c?`<div class="cm">${esc(c)}</div>`:''; }
 
 function cardEspec(x){
-  const al=alerta(x);
-  const tag = al?`<span class="warn">⚠ ${esc(al)}</span>`:'';
-  const fit = x.hasFit?` · <span class="fit">FIT ${esc(x.fitDistance||'')} ${esc(x.fitDuration||'')}</span>`:'';
-  return `<div class="card${al?' alert':''}">
+  const m=motivo(x);
+  const tag = m?`<span class="${m.red?'warn':'tagb'}">${m.red?'⚠ ':''}${esc(m.t)}</span>`:'';
+  return `<div class="card${m&&m.red?' alert':''}">
     <div class="hd">${pill(x.intensity&&x.intensity.cat)}${bike(x)} <b>${esc(x.session||x.sessionType||'—')}</b>
       <span class="meta">${esc(x.date)}${x.moment?' '+esc(x.moment):''} · ${esc(x.sport||'')}</span> ${srpe(x)} ${tag}</div>
     ${blocksHtml(x)}${comment(x)}</div>`;
@@ -92,7 +109,7 @@ function cardBase(x){
   return `<div class="row">${pill(x.intensity&&x.intensity.cat)}${bike(x)} <b>${esc(x.session||x.sessionType||'—')}</b>
     <span class="meta">${esc(x.date)}${x.moment?' '+esc(x.moment):''}</span>
     ${x.duration?`<span class="meta">${esc(x.duration)}</span>`:''} ${srpe(x)}
-    <span class="ok">✓ en zona</span></div>`;
+    <span class="ok">✓ sin novedad</span></div>`;
 }
 function cardDolor(x){
   return `<div class="card alert">
@@ -144,8 +161,8 @@ const CRIT = `
 <div class="crit">
   <div class="critt">Criterio de clasificación</div>
   <div class="critg">
-    <div><b>Merece feedback (Específicos a controlar):</b> calidad (ThT tempo/umbral · HIT VO2/supra/glucolítico/velocidad) · Test/valoración · sesión clave · fondo/tirada larga · <i>o cualquier anomalía</i>: dolor activo, sRPE ≥6 en sesión fácil (se fue de zona), o desvío/bloque no ejecutado.</div>
-    <div><b>Base (sin devolución):</b> rodaje LIT de mantenimiento/regenerativo o fuerza, ejecutado en zona, sRPE ≤5, sin dolor, sin desvío, no clave. Solo confirma que entrenó.</div>
+    <div><b>Merece feedback (Específicos a controlar):</b> solo las sesiones con <i>algo para decidir</i> → sesión clave · test/valoración · dolor activo · desvío (bloque no ejecutado) · <b>sRPE por encima de lo esperado para la zona</b> (fácil ≥6 · umbral ≥7 · VO2/supra ≥9 = se fue de zona / muy duro).</div>
+    <div><b>Base (sin devolución):</b> todo lo ejecutado <i>limpio y en zona</i> — incluida la calidad (tempo/umbral/VO2) cuando el sRPE fue acorde, sin desvío ni dolor y no es clave. Solo confirma que entrenó bien; no requiere tu decisión.</div>
     <div><b>Dolores:</b> toda molestia <i>activa</i> (va a su pestaña aunque la sesión sea base). Las "Mejora 🟣" son progresión buena de una molestia.</div>
     <div><b>Competencias:</b> feedback de carrera + cuentas regresivas (prioridad A).</div>
   </div>
@@ -183,6 +200,7 @@ h1{font-size:20px;margin:0 0 2px}
 .srpe.hi{background:#f6e0dd;color:#8c2d22;font-weight:700}
 .warn{background:#c0392b;color:#fff;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700}
 .warn2{color:#c0392b;font-weight:700}
+.tagb{background:#2f6fb0;color:#fff;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700}
 .mej{background:#8e44ad;color:#fff;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700}
 .ok{color:#2e7d4f;font-size:11px;font-weight:700}
 .fit{color:#2f6fb0;font-size:11px}
@@ -212,7 +230,7 @@ ${CRIT}
   <button class="tab" data-p="dol">🩹 Dolores <span class="n">${dolores.length}</span></button>
 </div>
 <div class="panel active" id="base">
-  <p class="sub">Entrenamientos de base ejecutados en zona, sin desvío ni molestia: solo confirman adherencia, no requieren devolución.</p>
+  <p class="sub">Ejecutado limpio y en zona (base aeróbica, fuerza y también calidad con sRPE acorde): confirman adherencia, no requieren devolución.</p>
   ${section(base, cardBase, false)}
 </div>
 <div class="panel" id="espec">
