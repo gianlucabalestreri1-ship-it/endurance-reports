@@ -98,17 +98,19 @@
         },
         {
           "carpeta": "Z6 - NOR",
-          "nota": "VO2máx/cuestas · ritmo 1500/test 5'. Cuestas ~8 mmol, RPE 7-9, técnica y soltura. Dosis por TIEMPO, no distancia.",
+          "nota": "VO2máx/cuestas · 4×4'/3' en llano (90-95% FCmáx, ritmo 3-5K) · cuestas ~8 mmol. Dosis por TIEMPO, no distancia.",
           "sesiones": [
+            "Z6 - NOR - VO2máx - 4×4' / 3' trote (90-95% FCmáx)",
             "Z6 - NOR - Cuestas - 30\" × 12-20 (RPE 7-8; ó 3×10-12)",
             "Z6 - NOR - Cuestas - 40/15 × 16-30",
             "Z6 - NOR - Cuestas - 50/10 × 16-30",
             "Z6 - NOR - Cuestas - 20×35-40\" / 70\" (Sesión X Ingebrigtsen)"
           ],
           "indicaciones": {
-            "Cuestas": "En cuesta (pendiente ~7-8%). Esfuerzo alto pero CONTROLADO (RPE 7-9), que puedas sostener TODAS las reps sin fundirte en las primeras. Técnica y SOLTURA, no rigidez: pisá liviano con el metatarso, 'rebotando', hombros y cuello sueltos. No es un sprint al 100%, es una aceleración potente y dominada. El trote de vuelta es la recuperación. Si venís con dolores musculares o de tendones, NO la hagas."
+            "Cuestas": "En cuesta (pendiente ~7-8%). Esfuerzo alto pero CONTROLADO (RPE 7-9), que puedas sostener TODAS las reps sin fundirte en las primeras. Técnica y SOLTURA, no rigidez: pisá liviano con el metatarso, 'rebotando', hombros y cuello sueltos. No es un sprint al 100%, es una aceleración potente y dominada. El trote de vuelta es la recuperación. Si venís con dolores musculares o de tendones, NO la hagas.",
+            "VO2máx": "4 bloques de 4 minutos FUERTE (ritmo ~3-5K, al 90-95% de tu FC máx) con 3' de trote suave entre cada uno. NO arranques esprintando: entrá a un ritmo que puedas sostener los 4' enteros — la FC sube sola y recién llega a la zona en el 2º minuto. Cada rep se termina \"al límite pero no reventado\", y tenés que poder hacer las 4 igual de fuertes; si la última se te cae, arrancaste demasiado rápido. Es muy exigente: 1 vez por semana como máximo y no en período de base."
           },
-          "nota_coach": "El techo, metido por cuesta para que sea seguro: mantenés/desarrollás VO2, potencia, fuerza y economía con menos impacto y menos riesgo que en llano. En base es tu 'elemento X' para no perder el extremo alto mientras el resto es sub-umbral, y la economía que ganás en la cuesta suele ser el mayor margen de mejora. Control: mirás calidad y SOLTURA, no el ritmo medio — reps cortas, técnica limpia, que las sostenga todas; si aparece molestia osteo-tendinosa se saca, el costo supera el beneficio. Uso: todo el año, ~1/sem; clave en base/invierno para mantener el techo sin romper la base aeróbica."
+          "nota_coach": "El techo aeróbico, por dos vías. Por CUESTA (la más segura: mantenés/desarrollás VO2, potencia, fuerza y economía con menos impacto; es tu \"elemento X\" en base para no perder el extremo alto). Y en LLANO con el 4×4 clásico (4×4'/3'), el desarrollador de VO2máx más estudiado (NTNU, Helgerud-Hoff). OJO con el 4×4: es VO2 puro, caro y fatigante — en el método sub-umbral va con cuentagotas (0-1/sem) y NO en base, sino en bloque específico o cerca de competencia cuando querés subir el techo; el grueso sigue siendo sub-umbral. Control: en cuesta mirás soltura y que sostenga todas las reps; en el 4×4, la FC llega a 90-95% recién a los ~2' (no arranques esprintando) y la última rep tiene que valer lo mismo que la primera — si la 4ª se desarma, empezó muy rápido. Si hay molestia osteo-tendinosa, se saca."
         },
         {
           "carpeta": "Long run - Progresivo",
