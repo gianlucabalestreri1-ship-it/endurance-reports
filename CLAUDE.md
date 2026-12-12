@@ -629,6 +629,15 @@ Reyes `1PU3bQ_t75m5gjOZ3AdGZa_TSgVFhwzT8`, Martin Sueta `1RFdIHPn1L5OXrXiT65FAaE
   histórico Lydiard/Peters/Clarke · CV · alternancias de Canova), **PUSH vs PULL** y el **diagnóstico de estancamiento**
   (si abusó de push→pasar a pull y viceversa; aplica al caso 'estancada' tipo Bárbara), programación por distancia y
   el framework de decisión del entrenador).
+  **`koens-metodo`** (método de **Grete Koens**, entrenadora neerlandesa de pista/medio fondo — de su web `gretekoens.nl/de-methode/`,
+  cargado 2026-12-12: NO es paper, es su VISIÓN. Umbral = factor más prestacional (1500m-maratón) → (sub)umbral **2x/sem TODO
+  el año**, bien dosificado y ESPACIADO (martes/sábado, por glucógeno) — umbral SIMPLE, no doble (se diferencia del noruego).
+  **Evita la ZONA GRIS** (Z2-Z3 tempo medio: mucha fatiga, poco rendimiento) y el **hype del HIIT/VO2máx** (intervalos EXTENSIVOS,
+  no intensivos). **Velocidad de carrera TODO el año y extensiva**: reps cortas 100-400m a ritmo de carrera (400≈10K/Z4-Z5 ·
+  300≈5-3K/Z5 · 200≈3-2K/Z6) con pausa ≤1' (15-45\") + sprint semanal (Z7-Z8). Específico ENTRA TARDE y gradual (intensificar
+  corto 2-3 sem → 1 intervalo largo tipo 5-6x1000@5K, 10-14 días pre-carrera); competir = estímulo intenso. Individualización
+  total ('la método Grete no existe'). Mapeado al modelo base. Útil para pista/medio fondo y el caso 'polarizar sin zona gris'
+  tipo Bárbara; para recreacionales bajar frecuencias (cruzar con magness-amateur + microciclos-recreativos)).
   **`noruego-bakken-ama`** (AMA de Reddit del PROPIO **Marius Bakken** — fuente autoritativa, solo sus respuestas,
   cargada 2026-10-31: los **6 pilares** del sistema, consejo central para aficionados (entrenás los PROCESOS internos,
   no el ritmo), sub-umbral + Golden Zone conservadora (ante dudas ajustar A LA BAJA), **45/15** (20-30 reps, cómo

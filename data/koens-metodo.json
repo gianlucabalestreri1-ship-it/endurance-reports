@@ -1,0 +1,87 @@
+{
+  "titulo": "El método de Grete Koens — umbral como factor prestacional + velocidad de carrera extensiva todo el año (en el modelo base Z1-Z8)",
+  "fuente": "Grete Koens — 'De methode' (https://gretekoens.nl/de-methode/). Entrenadora neerlandesa de corredores de medio fondo/fondo. Página de su propia web describiendo su visión de entrenamiento. Cargado 2026-12-12.",
+  "autor": "Grete Koens (entrenadora). Nota del coach + traducción/mapeo al modelo base por el asistente.",
+  "tipo": "MÉTODO/VISIÓN de una entrenadora (blog propio, NO un paper ni fuente de evidencia). Útil como marco de aplicación práctica: cómo una coach de élite dosifica umbral + ritmo de carrera, por qué evita la zona gris y el 'hype' del HIIT, y en qué se diferencia del doble umbral noruego. Expresar siempre en el modelo base; los ritmos están en TEMPO DE CARRERA por distancia.",
+  "idea_central": "No existe una 'método Grete': trabaja desde una VISIÓN individual. Dos pilares: (1) construir un fundamento aeróbico fuerte, y (2) correr fácil y eficiente a alta velocidad. El umbral es, para ella, el factor MÁS prestacional en las pruebas de duración (1500 m a maratón), así que lo quiere lo más alto posible — pero bien dosificado (NO al ahogo) y con suficiente recuperación.",
+  "filosofia": [
+    "Polarización PARCIAL dentro de lo aeróbico: los rodajes (duurlopen) van bien FÁCILES, y encima de eso bastante trabajo de (sub)umbral. La ZONA GRIS entre ritmo de rodaje tranquilo y ritmo de umbral casi no la toca: 'te deja bastante cansado y rinde relativamente poco'. Prefiere una buena porción de umbral BIEN dosificado con días de recuperación en el medio, en vez de un rodaje/ bloque un poco más rápido.",
+    "NO se considera adepta estricta de ninguna etiqueta (ni 'polarized' ni 'método noruego'): 'si hay un método, es el método individual'. No hay one-size-fits-all.",
+    "Camino de largo aliento: el umbral tarda en dar saltos, pero a largo plazo lleva a un nivel MÁS ALTO y MÁS DURADERO que el efecto de corto plazo del HIIT, y con MENOS estrés sobre el cuerpo."
+  ],
+  "sobre_hiit_vo2max": {
+    "postura": "Por encima del umbral entrena MUY dosificada. No entra en el 'hype' del HIIT. Los trabajos de VO2máx REALES rara vez están en el programa.",
+    "intervalos": "Su trabajo de intervalos es más EXTENSIVO que intensivo (reps a ritmo de carrera, cortas, con pausas cortas; no intervalos exhaustivos de VO2).",
+    "razon": "El HIIT da un éxito rápido a corto plazo; el umbral bien dosificado es mucho más efectivo a largo plazo y más sostenible, y carga menos el cuerpo.",
+    "mapeo_base": "Minimiza Z6 sostenido (VO2máx) y el 'HIIT largo'. Mantiene techo por velocidad de carrera (Z5-Z6 en reps cortas) y velocidad pura (Z7-Z8), no por series largas de VO2."
+  },
+  "velocidad_de_carrera_todo_el_ano": {
+    "principio": "'Correr fácil y eficiente a alta velocidad' es un pilar. Los top entrenan su velocidad de carrera TODO EL AÑO en distancias de 100 a 400 m con pausa relativamente corta.",
+    "pausas": "Rara vez pausas > 1 minuto; suelen ser aún más cortas (45 → 30 → a veces solo 15 segundos). Reps cortas + pausa corta = la 'load' total queda manejable (= extensivo, NO exhaustivo).",
+    "ritmos_por_distancia_de_rep": {
+      "400 m": "alrededor de ritmo de carrera de 10 km",
+      "300 m": "ritmo de carrera de 5–3 km",
+      "200 m": "ritmo de carrera de 3–2 km"
+    },
+    "sprint_semanal": "Además, una sesión de SPRINT semanal forma parte del paquete total (lunes, para los top; se reemplaza por sprints cortos en cuesta si el clima no permite pista).",
+    "mapeo_base": "Reps de 100-400 m a ritmo 10K/5K/3K/2K = Z5 a Z6 según distancia (10K≈Z4-Z5, 5K≈Z5, 3-2K≈Z6); pausa corta y reps cortas lo mantienen aeróbico/alactácido. Sprint semanal = Z7-Z8 (velocidad pura / neuromuscular). Es economía + reserva de velocidad sostenida todo el año, no un bloque de VO2."
+  },
+  "umbral": {
+    "frecuencia": "2x por semana de (sub)umbral en los top, TODO EL AÑO (no cambia ni en temporada de competencia).",
+    "espaciado": "Prefiere MÁS tiempo entre días de umbral que los noruegos, para que las reservas de glucógeno se repongan óptimas. Semana normal: umbral MARTES y SÁBADO.",
+    "dosis": "Bien dosificado, 'seguro que no muy fuerte' (sub-umbral controlado). Bloques más largos a intensidad sub-umbral (estilo mañana noruega).",
+    "por_que": "Para ella el umbral es el factor MÁS prestacional en pruebas de duración (1500 m–maratón) → lo quiere lo más alto posible.",
+    "mapeo_base": "Su '(sub)threshold' = base Z3-Z4 (sub-umbral a umbral controlado), igual criterio que el corpus noruego (su 'threshold' no es Z4 estricto al ahogo)."
+  },
+  "entrenamientos_a_ritmo_de_carrera_vs_fuerte": "Programa trabajo a ritmo de carrera, pero eso NO es 'entrenar fuerte': mantiene las reps a ritmo de carrera cortas para que la carga total sea moderada. 'Entrenar fuerte' (intensivo largo) es excepcional y muy dosificado.",
+  "microciclo_normal_top": {
+    "lunes": "Sprint (o sprints cortos en cuesta si clima malo) — Z7-Z8",
+    "martes": "(Sub)umbral — Z3-Z4",
+    "miercoles": "Rodaje fácil (duurloop) — Z1-Z2 / descanso relativo",
+    "jueves": "Intervalo EXTENSIVO en pista (reps a ritmo de carrera, extensivo) — Z4-Z6 según distancia, dosis moderada",
+    "viernes": "Rodaje fácil — Z1-Z2",
+    "sabado": "(Sub)umbral — Z3-Z4",
+    "domingo": "Rodaje largo fácil (duurloop) — Z1-Z2",
+    "nota": "Reparto reconstruido de lo que describe (martes+sábado umbral fijos, jueves intervalo extensivo, lunes sprint, resto rodajes fáciles). Reps de velocidad de carrera 100-400 m se integran en la semana (p.ej. en el extensivo del jueves)."
+  },
+  "transicion_a_especifico_precompetencia": {
+    "regla": "La mayor parte del año el trabajo a ritmo de carrera es EXTENSIVO. En la antesala de las primeras competencias importantes, pasa a entrenar más wedstrijdspecifiek (específico de competencia), de forma GRADUAL — también para que el cerebro se acostumbre a seguir corriendo con dolor en las piernas.",
+    "pasos": [
+      "1) Primero, 1x/semana intensifica el intervalo CORTO: en vez de 'crucear' 200-300 m a ritmo de carrera, pasa a 400 m a ese ritmo.",
+      "2) Tras ~2-3 semanas de corto más intensivo → 10-14 días antes de la primera competencia importante, UNA sesión de intervalo LARGO intensivo. Ej. para un corredor de 5000 m: 5-6 x 1000 m (pausa 2') arrancando a ritmo de carrera 5K y la ÚLTIMA repetición un poco más fuerte.",
+      "3) Después de la competencia, vuelve al intervalo EXTENSIVO y usa las competencias como estímulo intenso el resto de la temporada — salvo que el cuerpo (en general la cabeza) necesite otra sesión dura.",
+      "4) Durante TODO esto, se mantienen las 2 sesiones de (sub)umbral por semana."
+    ],
+    "mapeo_base": "Mini-afinamiento: el estímulo específico entra tarde (10-14 días pre-competencia) y breve; competir = el estímulo intenso del período competitivo. Coincide con 'la competencia no construye fitness pero sí afila' (Casado) y con los mini-tapers de microciclos-recreativos/competición."
+  },
+  "diferencias_con_metodo_noruego": {
+    "coincide": "Fuerte orientación al umbral (2x/sem), sub-umbral controlado, aeróbico de base fuerte.",
+    "se_diferencia": [
+      "NO hace doble umbral: los noruegos ponen 2 días de DOBLE umbral (mañana bloques más largos sub-umbral + tarde intervalos algo más vivos), típicamente martes y jueves, con cuestas intensivas el sábado (reps 200-300 m). Ella hace umbral SIMPLE.",
+      "Espacia más los días de umbral (martes y sábado, no días seguidos ni dobles) para reponer glucógeno.",
+      "Entre umbrales, el JUEVES mete un intervalo EXTENSIVO en pista (los noruegos ahí tienen su segundo día de doble umbral).",
+      "La cuesta solo la usa cuando hace demasiado frío/húmedo para esprintar en pista (sustituto), no como 'sesión X' fija.",
+      "El lunes tiene sprint fijo (velocidad pura), que no es el foco del esquema noruego clásico.",
+      "Experimenta con doble umbral en pocos atletas (resultados no malos), pero varios de sus internacionales corrieron muy rápido con 1 umbral/día → lo trata como individual."
+    ]
+  },
+  "reglas_clave": [
+    "Umbral = factor más prestacional en 1500 m–maratón → mantenerlo lo más alto posible, 2x/semana todo el año.",
+    "Umbral bien dosificado (sub-umbral, NO al ahogo) con buena recuperación entre días (glucógeno).",
+    "Evitar la ZONA GRIS (entre rodaje fácil y umbral): poco rendimiento, mucha fatiga.",
+    "Velocidad de carrera y sprint TODO EL AÑO, pero EXTENSIVO: reps cortas (100-400 m), pausa corta (≤1', hasta 15-45\"), carga total baja.",
+    "HIIT/VO2máx muy dosificado y rara vez: prioriza umbral (más efectivo y duradero a largo plazo, menos estrés).",
+    "Específico de competencia entra tarde y gradual (intensificar corto 2-3 sem → 1 intervalo largo 10-14 días antes); competir como estímulo intenso.",
+    "Individualización: no one-size-fits-all; la 'método Grete' no existe."
+  ],
+  "como_aplicarlo": "Marco útil para corredores de pista/medio fondo y para el caso 'quiero polarizar sin sobre-entrenar en la zona gris': subir el umbral (Z3-Z4) 2x/semana sostenido todo el año + mantener reserva de velocidad con reps cortas a ritmo de carrera (Z5-Z6) y sprint (Z7-Z8), evitando el medio (Z2-Z3 tempo medio) y el abuso de VO2 (Z6 largo). Para el caso Bárbara (polarizar, subir vVO2máx, que corre los Z2 en Z3): encaja con sacar el 'tempo medio' y trabajar fácil-fácil + umbral bien separado + puntadas de velocidad; para distancias cortas (5-10K), la progresión específica tardía (corto→largo pre-carrera) es directamente trasladable. OJO: es método de pista/élite — para recreacionales, bajar frecuencias y respetar tolerancia tisular (cruzar con magness-amateur-volumen-limitado y microciclos-recreativos).",
+  "mapeo_modelo_base": {
+    "rodaje_facil_duurloop": "Z1-Z2",
+    "zona_gris_evitada": "Z2-Z3 (tempo medio) — la que NO toca",
+    "subumbral_umbral": "Z3-Z4 (su 'threshold')",
+    "ritmo_carrera_reps": "Z4-Z6 (400m≈10K/Z4-Z5 · 300m≈5-3K/Z5 · 200m≈3-2K/Z6)",
+    "sprint_velocidad_pura": "Z7-Z8",
+    "vo2max_largo": "Z6 sostenido — minimizado"
+  },
+  "documentado_vs_inferencia": "DOCUMENTADO (de la página): filosofía, evitar zona gris, umbral 2x/sem todo el año como factor más prestacional, espaciado martes/sábado, jueves intervalo extensivo, lunes sprint, cuesta como sustituto, ritmos por distancia de rep (400≈10K, 300≈5-3K, 200≈3-2K), pausas ≤1' (15-45\"), transición a específico (400m intensivo 2-3 sem → 5-6x1000m @5K 10-14 días antes), crítica al HIIT, experimento con doble umbral individual. INFERENCIA/MAPEO del asistente: la asignación exacta al modelo base Z1-Z8 y el reparto del microciclo día por día (la página da los elementos pero no una grilla cerrada lunes-domingo)."
+}
