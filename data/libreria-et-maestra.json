@@ -49,8 +49,7 @@
           ],
           "indicaciones": {
             "Mantenimiento": "Ritmo fácil y conversable (podrías decir una frase entera sin cortarte). Corré del PISO a la MITAD de la zona, NUNCA al techo. Respiración controlada, esfuerzo bajo (RPE 2-3). Priorizá la SENSACIÓN por encima del ritmo y terminá con sensación de frescura, como si pudieras seguir. Es la base: la mayor parte de tu volumen va acá.",
-            "Desarrollo": "Igual que el mantenimiento pero más largo. Arrancá muy cómodo (piso de zona) y podés subir de a poco hacia la mitad/techo en la parte final, siempre controlado. Si el ritmo te cuesta la respiración, bajá. Terminás cansado pero sin vaciarte.",
-            "Long prog": "Largo con bloques de ritmo adentro. Arrancá MUY controlado, en el piso de la zona: los primeros km tienen que sentirse extremadamente fáciles. Cuando entren los minutos de Z3, pasá a un ritmo 'movido pero dominado' (ritmo de maratón, RPE 4-5), sin irte al ahogo, y volvé al fácil. Metés calidad SIN romper el largo."
+            "Desarrollo": "Igual que el mantenimiento pero más largo. Arrancá muy cómodo (piso de zona) y podés subir de a poco hacia la mitad/techo en la parte final, siempre controlado. Si el ritmo te cuesta la respiración, bajá. Terminás cansado pero sin vaciarte."
           },
           "nota_coach": "Es el grueso del plan y lo que sostiene todo lo demás: acá construís el chasis aeróbico sobre el que después apoya la calidad. Si lo que buscás es volumen, base o recuperar sin perder adaptación, es esta carpeta. Control: lo único que importa es que sea genuinamente fácil — conversable, FC bien por debajo del primer umbral; si se va a la zona gris de siempre, ni construís base ni recuperás, y le robás frescura a los días de calidad. Uso: todos los períodos, 75-80% del volumen; en base, casi todo es esto."
         },
@@ -92,9 +91,10 @@
             "Z5 - NOR - Largo - 4-6×6' / 2' (≈2000m)"
           ],
           "indicaciones": {
-            "Corto": "Intervalos cortos y fuertes con poca pausa (ritmo ~3-5K). Alta velocidad pero CONTROLADA: tenés que poder sostener la MISMA velocidad en todas las reps. Si en las últimas perdés velocidad, es que te excediste en las primeras → arrancá prudente. 'Movido y fluido', no rígido. La pausa es trote suave."
+            "Corto": "Intervalos cortos y fuertes a ritmo ~3-5K con pausa breve. Alta velocidad pero CONTROLADA: la MISMA velocidad en todas las reps. En los micro-intervalos (45/15, 30/30, 1'/30\") la pausa es apenas un trote: NO los arranques a tope — van PROGRESIVOS, ganando un toque de velocidad hacia el final, y terminás pudiendo seguir. Si perdés velocidad en las últimas, te excediste al principio. El 45/15: máximo 20-30 reps; si es tu primera vez, hacelo 'casi demasiado fácil' para que las piernas aprendan el patrón.",
+            "Largo": "Reps más largas (3'-6') a ritmo ~5K, con pausa algo mayor (trote). Más exigentes que los micro: entrá firme pero sostenible y mantené el ritmo PAREJO rep a rep — la última vale lo mismo que la primera. Si el final se desarma, bajá una rep o aflojá un toque el ritmo. Terminás exigido pero NO vaciado."
           },
-          "nota_coach": "El puente hacia lo específico: empezás a correr más rápido que el umbral (ritmo ~5K) para que el sistema aprenda a aclarar lactato a velocidades altas, sin meterte todavía en VO2 puro. Si venís de la base y querés acercarte al ritmo de carrera, esta carpeta prepara el pasaje. Control: la clave es la simetría — la última rep vale lo mismo que la primera; si se desarma al final, fueron muchas reps o arrancó demasiado rápido. Uso: transición de fase general a específica; el 45/15 va acá, con intro gradual (no más de 20-30 reps de entrada)."
+          "nota_coach": "El puente hacia lo específico: empezás a correr más rápido que el umbral (ritmo ~5K) para que el sistema aprenda a aclarar lactato a velocidades altas, sin meterte todavía en VO2 puro. Si venís de la base y querés acercarte al ritmo de carrera, esta carpeta prepara el pasaje. Dos familias: micro-intervalos (45/15, 30/30, 1'/30\") que acumulan velocidad con la micro-pausa controlando el lactato, y reps largas (3'-6') más cerca del ritmo de carrera; elegí según cuánto quieras cargar el día. Control: la clave es la simetría — la última rep vale lo mismo que la primera; si se desarma al final, fueron muchas reps o arrancó demasiado rápido. Uso: transición de fase general a específica; el 45/15 va acá, con intro gradual (no más de 20-30 reps de entrada)."
         },
         {
           "carpeta": "Z6 - NOR",
