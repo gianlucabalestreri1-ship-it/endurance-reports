@@ -233,23 +233,44 @@ TAMBIÉN la cuenta de ciclismo (misma lógica que el reporte). Correr: `ET_EMAIL
   marca "⚠ revisar", nombre-de-pila solo en consulta multi-palabra NO matchea). → `report/renewal-<plan>-data.json`.
 - **★ ENTREGABLE OFICIAL (decisión coach 2026-11-26) = DISEÑO RUDIMENTARIO `generator/renovacion-simple.js`** →
   **`report/Renovacion-Simple.html`**. Reemplaza al `renewal-html.js` (que queda **LEGACY**: era "cachibachero", demasiados
-  chips/pills/barras/alertas de colores). El nuevo es **simple y claro**, por atleta SOLO 4 bloques:
-  1. **Nombre y apellido** (plano).
-  2. **Formulario** (respuestas clave en líneas `Campo: valor`, sin tarjetas).
-  3. **Ejecución del mes = TABLA semanas×días:** columnas = los días con sesión (Lu/Mi/Vi…, se omiten los días sin), filas =
-     microciclos (S1, S2… con fecha). Cada celda: `Título Zx (objetivo) = ritmos ejecutados` (reusa el mismo `blocks`
-     obj→ejec; si hay FIT sin alinear cae al ritmo medio; la fuerza se excluye de las columnas).
-  4. **Análisis y próximo paso** = lo **ESCRIBE EL ASISTENTE** (NO un motor de reglas), razonado y **CONTRASTADO contra `data/`**
-     (periodización noruega). Campos: objetivo/carreras (del form) · volumen histórico vs actual · el mes (correlacionado) ·
-     **próximo paso** (decidir subir **volumen** / **estabilizar** / **peak**) · estímulos · **microciclo típico** (si rota umbral
-     una sem y supra/específico otra, detallarlo) · qué comunicarle al atleta. **La idea del coach:** la base de datos que va
-     alimentando sirve para sugerencias cada vez más finas y precisas, para que ÉL decida rápido qué asignar y qué comunicar.
-  - **Dónde va el análisis:** `report/renovacion-analisis.json` (gitignored, datos de atletas) = `{ <nombre_norm>: {objetivo,
-    km, mes, paso, estimulos, micro, comunicar} }`. El generador lo inyecta por match de tokens (≥2); sin entrada → "Análisis
-    pendiente". **Correr renovacion-simple.js DESPUÉS de escribir ese JSON.** Adaptar SIEMPRE por caso (NO repetir fórmulas; p.ej.
-    la regla Magness 45-60' NO va a un iniciante ni a quien entrena 2-3 días → respetar etapa Y frecuencia).
-- **Flujo completo:** (1) refrescar formulario (`build-form-responses.js`, ver arriba) → (2) `node renewal.js <ids|--names>` →
-  (3) escribir `report/renovacion-analisis.json` con el análisis fino de cada atleta → (4) `node generator/renovacion-simple.js`.
+  chips/pills/barras/alertas de colores). El nuevo es **simple y claro**, por atleta 4 bloques (FORMATO v5, fijado 2026-12-13):
+  1. **Encabezado con BANDA DE COLOR** (azul `#1f3a5f`, nombre en blanco + plan·disciplina·volumen) para separar de un
+     pantallazo un atleta de otro y detectar rápido de quién se trata.
+  2. **Formulario** (respuestas clave `Campo: valor`, sin tarjetas). Si NO se envió form esta vez, el coach lo avisa y NO se busca.
+  3. **Ejecución del mes = TABLA semanas×días:** columnas = días con sesión, filas = microciclos (S1, S2…). Cada celda:
+     `Título Zx (objetivo) = ritmos ejecutados` (reusa `blocks` obj→ejec; fuerza excluida).
+  4. **Análisis y próximo paso = lo ESCRIBE EL ASISTENTE** (NO motor de reglas), razonado y CONTRASTADO contra `data/` + la
+     LIBRERÍA. **5 SECCIONES de alto valor** (condensado de 7→5: el coach pidió sacar relleno/redundancia):
+     **Objetivo/carreras** · **Qué hizo este mes** (volumen + ejecución correlacionada; absorbió el ex-"Volumen") ·
+     **Próximo paso** (la decisión + la PLANTILLA concreta de librería; absorbió el ex-"Estímulos") · **Microciclo recomendado** ·
+     **Qué comunicarle**.
+  - **Metodología del análisis (OBLIGATORIO, instrucción coach 2026-12-13):**
+    · **De dónde viene:** tipos/cantidad/frecuencia de los últimos ~2 mesos (recordar qué viene estimulando).
+    · **Objetivo:** si NO está claro, PREGUNTAR antes de asumir (el coach lo detalla por chat). NO inventar el destino.
+    · **Programado vs EJECUTADO fino:** no solo "si entrenó" — comparar **REPS** (prog vs ejec) y **DOMINIO DEL RITMO** en días de
+      moderada/alta. **OJO con los laps:** separar vueltas de TRABAJO de las de RECUPERO (el `exec` del bloque las mezcla +
+      artefactos GPS; filtrar rec por ritmo > rango+~25" antes de juzgar). Ej.: no decir "se va de zona (4:10-6:20)" cuando el 6:20
+      es trote de recupero. Si un `6x3' HIT` no se completó o el ritmo fue malo, NO progresar a `8x3'` la semana siguiente.
+    · **La recomendación SALE DE LA LIBRERÍA:** anclar el "próximo paso" a una PLANTILLA concreta — primero la **librería (bookshop)
+      de ET** (`node generator/et-library-audit.js` → `report/et-library-inventory.json`: plan/meso/micro/sesión por nombre; ej.
+      iniciante CaCo → "Mesociclo 4 del plan Caminar-Correr"), y las SESIONES desde nuestra `data/libreria-et-maestra.json` (NOR) +
+      catálogo. **ADVERTENCIA:** la librería de ET está EN MODIFICACIÓN (faltan mesos/micros/sesiones) → si NO ves lo que se necesita,
+      NO fuerces el encaje (decilo: triatlón/retorno-de-lesión, p.ej., no tienen plantilla).
+  - **Microciclo recomendado = TABLA:** campo `microciclo` = `{titulo, semanas:[{sem, dias:{Lu,Ma,Mi,Ju,Vi,Sa,Do}}], nota}`; el
+    generador lo renderiza como grilla semanas×días con **color por tipo** (base/trote-caminata azul · tempo ámbar · HIT/vo2/race/
+    glucolítico/cuestas rojo · recuperación/fuerza gris). 7 días (iniciante/re-enganche/transición) o 14 (base-general), según
+    **fase + nivel + días reales**. **Las sesiones DEBEN usar la CLASIFICACIÓN de ET del coach:** Recuperación · Base mantenimiento ·
+    Base desarrollo · Rodaje progresivo largo · Tempo largo/medio/corto (NOR) · HIT corto (vo2) · HIT largo (vo2) · Glucolítico ·
+    Race pace (CaCo: Trote y caminata · HIT corto cuestas). Fallback al texto `micro` si falta `microciclo`.
+  - **Volumen por TIEMPO:** los planes diseñados por tiempo (CaCo/trote-caminata, `planPeakKm<10`) cuantifican en **minutos/horas**
+    ("pico ~N'/sem" en el header + en "Qué hizo este mes"), NO en km (para trote/caminata era engañoso). Los de distancia (10K/21K)
+    siguen en km.
+  - **Dónde va el análisis:** `report/renovacion-analisis.json` (gitignored) = `{ <nombre_norm>: {objetivo, km, mes, paso, estimulos,
+    microciclo, micro, comunicar} }`. El generador inyecta por match de tokens (≥2); sin entrada → "Análisis pendiente". **Correr
+    renovacion-simple.js DESPUÉS de escribir ese JSON.** Adaptar SIEMPRE por caso (NO repetir fórmulas; respetar etapa Y frecuencia).
+- **Flujo completo:** (1) [si hay form] refrescar formulario (`build-form-responses.js`) → (2) `node plans.js --report` + `node renewal.js <ids>`
+  (acotar a vencidos: dejar en `report/` solo sus `renewal-*-data.json`) → (3) `node generator/et-library-audit.js` (inventario de plantillas)
+  → (4) escribir `report/renovacion-analisis.json` (análisis fino + microciclo en tabla, anclado a librería) → (5) `node generator/renovacion-simple.js`.
 - **Legacy:** `node renewal-html.js ["etiqueta"]` → `report/Informe-Renovacion.html` (ficha con dashboard/sugerencia automática).
   Se mantiene pero NO es el entregable; el oficial es el rudimentario.
   - **Agrupado por TIPO DE CORREDOR** (batching de contexto, Newport): Iniciantes (caminar-correr, detectado por títulos
