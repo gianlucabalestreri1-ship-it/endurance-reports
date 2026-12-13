@@ -71,6 +71,32 @@ function formB(fr){
   const lines=order.filter(k=>map[k]&&map[k].trim()).map(k=>`<div><b>${esc(k)}:</b> ${esc(String(map[k]).replace(/\s+/g," ").slice(0,200))}</div>`);
   return `<div class="mut mb">Respondido ${fmtDM(fr.date)}</div>${lines.join("")}`;
 }
+const toMin=s=>{const m=String(s||"").match(/(?:(\d+)h\s*)?(\d+).(\d{2})/);return m?((m[1]?+m[1]*60:0)+ +m[2]+(+m[3])/60):0;};
+function volMeta(d){
+  let peak=0;
+  for(const m of (d.micros||[])){ if(m.future)continue; let p=0; for(const s of (m.sessions||[])){ if(s.strength)continue; p+=toMin(s.progDur); } if(p>peak)peak=p; }
+  const timeBased=(d.planPeakKm||0)<10; // plan por tiempo (CaCo/iniciante) → minutos, no km
+  if(timeBased) return peak?`pico ~${Math.round(peak)}'/sem`:"";
+  return d.planPeakKm?`pico ${d.planPeakKm} km`:"";
+}
+const MC_DAYS=["Lu","Ma","Mi","Ju","Vi","Sa","Do"];
+function mcat(t){ t=String(t||"").toLowerCase();
+  if(/recuperaci|descanso/.test(t)) return "c-rec";
+  if(/hit|vo2|race pace|glucol|cuesta|neuro/.test(t)) return "c-hit";
+  if(/tempo|umbral/.test(t)) return "c-tht";
+  if(/base|trote|caminata|rodaje|progresiv|ladrillo|bici/.test(t)) return "c-lit";
+  if(/fuerza/.test(t)) return "c-fz";
+  return ""; }
+function microTable(mc){
+  if(!mc||!Array.isArray(mc.semanas)||!mc.semanas.length) return "";
+  const days=MC_DAYS.filter(dd=>mc.semanas.some(w=>w.dias&&w.dias[dd]));
+  if(!days.length) return "";
+  const head=`<tr><th class="mw"></th>${days.map(dd=>`<th>${dd}</th>`).join("")}</tr>`;
+  const body=mc.semanas.map(w=>`<tr><th class="mw">${esc(w.sem||"")}</th>${days.map(dd=>{const v=w.dias&&w.dias[dd];return v?`<td class="${mcat(v)}">${esc(v)}</td>`:`<td class="c-off"></td>`;}).join("")}</tr>`).join("");
+  return `<div class="micro"><div class="microt">Microciclo recomendado${mc.titulo?` · ${esc(mc.titulo)}`:""}</div>`
+    +`<table class="mc"><thead>${head}</thead><tbody>${body}</tbody></table>`
+    +(mc.nota?`<div class="micron">${esc(mc.nota)}</div>`:"")+`</div>`;
+}
 function anaB(d){
   const a=lookupAna(d.athlete);
   if(!a) return `<p class="mut">Análisis pendiente (lo completo si el formato te cierra).</p>`;
@@ -79,14 +105,14 @@ function anaB(d){
   return row("Objetivo / carreras",a.objetivo)
     +row("Qué hizo este mes",join(a.km,a.mes))
     +row("Próximo paso",join(a.paso,a.estimulos))
-    +row("Microciclo recomendado",a.micro)
+    +(a.microciclo?microTable(a.microciclo):row("Microciclo recomendado",a.micro))
     +row("Qué comunicarle",a.comunicar);
 }
 function block(d){
   const fr=matchForm(d.athlete);
   return `<section class="at">
     <div class="athead"><h2>${esc(d.athlete)}</h2>
-    <div class="meta">${esc(d.plan.title)} · ${esc(d.discipline||"")}${d.planPeakKm?` · pico ${d.planPeakKm} km`:""} · plan ${esc(d.plan.start)}→${esc(d.plan.end)}</div></div>
+    <div class="meta">${esc(d.plan.title)} · ${esc(d.discipline||"")}${(()=>{const v=volMeta(d);return v?` · ${v}`:"";})()} · plan ${esc(d.plan.start)}→${esc(d.plan.end)}</div></div>
     <h3>Formulario</h3>${formB(fr)}
     <h3>Ejecución del mes</h3>${execTable(d)}
     <h3>Análisis y próximo paso</h3>${anaB(d)}
@@ -111,7 +137,16 @@ table.ex thead th{background:#f2f2f2;font-weight:700;text-align:center}
 th.wk{width:58px;background:#f8f8f8;font-weight:700;color:#333;text-align:center;font-size:12px}
 .sx{margin:0 0 6px}.sx:last-child{margin:0}.st{font-weight:600}.dt{color:#222}.bl{margin:1px 0}
 .ar{display:flex;gap:10px;margin:0 0 7px}.al{flex:0 0 150px;font-weight:700;color:#333;font-size:12px}.av{flex:1}
-@media(max-width:640px){.ar{flex-direction:column;gap:1px}.al{flex-basis:auto}table.ex{font-size:11px}}`;
+.micro{margin:9px 0 2px}
+.microt{font-weight:700;color:#1f3a5f;font-size:12.5px;margin-bottom:4px}
+table.mc{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}
+table.mc th,table.mc td{border:1px solid #cbd3dc;padding:5px 6px;text-align:center;vertical-align:middle}
+table.mc thead th{background:#1f3a5f;color:#fff;font-weight:700}
+th.mw{background:#eef2f7;color:#1f3a5f;font-weight:700;width:70px}
+td.c-lit{background:#eaf2fb}td.c-tht{background:#fff3da}td.c-hit{background:#fde7e4}
+td.c-rec{background:#eef0f2;color:#555}td.c-fz{background:#f4f4f4;color:#777}td.c-off{background:#fafafa}
+.micron{color:#555;font-size:12px;margin-top:4px;font-style:italic}
+@media(max-width:640px){.ar{flex-direction:column;gap:1px}.al{flex-basis:auto}table.ex,table.mc{font-size:11px}}`;
 
 const html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renovación (simple)</title><style>${css}</style></head><body><div class="wrap">
