@@ -75,14 +75,18 @@ function anaB(d){
   const a=lookupAna(d.athlete);
   if(!a) return `<p class="mut">Análisis pendiente (lo completo si el formato te cierra).</p>`;
   const row=(lab,v)=>v?`<div class="ar"><div class="al">${lab}</div><div class="av">${esc(v).replace(/\n/g,"<br>")}</div></div>`:"";
-  return row("Objetivo / carreras",a.objetivo)+row("Volumen (histórico vs actual)",a.km)+row("El mes",a.mes)
-    +row("Próximo paso",a.paso)+row("Estímulos",a.estimulos)+row("Microciclo típico",a.micro)+row("Qué comunicarle",a.comunicar);
+  const join=(...xs)=>xs.filter(Boolean).join("\n");
+  return row("Objetivo / carreras",a.objetivo)
+    +row("Qué hizo este mes",join(a.km,a.mes))
+    +row("Próximo paso",join(a.paso,a.estimulos))
+    +row("Microciclo recomendado",a.micro)
+    +row("Qué comunicarle",a.comunicar);
 }
 function block(d){
   const fr=matchForm(d.athlete);
   return `<section class="at">
-    <h2>${esc(d.athlete)}</h2>
-    <div class="meta">${esc(d.plan.title)} · ${esc(d.discipline||"")}${d.planPeakKm?` · pico ${d.planPeakKm} km`:""} · plan ${esc(d.plan.start)}→${esc(d.plan.end)}</div>
+    <div class="athead"><h2>${esc(d.athlete)}</h2>
+    <div class="meta">${esc(d.plan.title)} · ${esc(d.discipline||"")}${d.planPeakKm?` · pico ${d.planPeakKm} km`:""} · plan ${esc(d.plan.start)}→${esc(d.plan.end)}</div></div>
     <h3>Formulario</h3>${formB(fr)}
     <h3>Ejecución del mes</h3>${execTable(d)}
     <h3>Análisis y próximo paso</h3>${anaB(d)}
@@ -96,8 +100,9 @@ const css=`*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font
 .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:19px;margin:0 0 16px;border-bottom:2px solid #111;padding-bottom:6px}
 .at{margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid #ddd}
-.at h2{font-size:17px;margin:14px 0 2px}
-.meta{color:#555;font-size:12px;margin-bottom:8px}
+.athead{background:#1f3a5f;color:#fff;border-radius:8px;padding:9px 13px;margin:28px 0 8px}
+.athead h2{font-size:17px;margin:0;color:#fff}
+.meta{color:#cfe0f0;font-size:12px;margin:2px 0 0}
 .at h3{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#333;margin:14px 0 5px;border-left:3px solid #111;padding-left:7px}
 .mut{color:#888}.mb{margin-bottom:4px}.pain{color:#b00;font-weight:600}.fz{color:#888;font-size:12px}
 table.ex{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}
