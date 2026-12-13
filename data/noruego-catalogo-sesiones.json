@@ -30,14 +30,62 @@
   },
   "anclas_por_zona": {
     "_nota": "Consolidado de LGTIT (6 zonas) + Enoksen (7 zonas), traducido al modelo base. %vVO2máx con el test de 5' como 100%. El lactato es orientativo e individual.",
-    "Z1_Recuperacion": {"ritmo_equiv": "muy suave/regenerativo", "lactato": "<2", "FCmax": "<70%", "vVO2max": "<65%", "rol": "recuperación, baja el tono muscular"},
-    "Z2_Endurance": {"ritmo_equiv": "fácil conversable", "lactato": "0.7-2.0", "FCmax": "62-82%", "vVO2max": "65-80%", "rol": "base aeróbica (~75-80% del volumen)"},
-    "Z3_Tempo": {"ritmo_equiv": "ritmo MARATÓN", "lactato": "2.0-3.5", "FCmax": "82-87%", "vVO2max": "80-84%", "target_sesion": "@2.5 mmol", "rol": "piso del umbral; sesión AM del doble umbral"},
-    "Z4_Umbral": {"ritmo_equiv": "ritmo 10K / MEDIO", "lactato": "3.5-4.5", "FCmax": "87-92%", "vVO2max": "84-88%", "target_sesion": "@3.5 mmol", "rol": "umbral estricto; sesión PM del doble umbral (reps cortas, pausa corta)"},
-    "Z5_Supraumbral": {"ritmo_equiv": "ritmo 5000", "lactato": "4.5-7", "FCmax": "92-95%", "vVO2max": "88-94%", "rol": "aclaramiento de lactato a ritmos altos; puente al específico"},
-    "Z6_VO2max": {"ritmo_equiv": "ritmo 3000-5000", "lactato": "7-11", "FCmax": "95-100%", "vVO2max": "94-100%", "ref_100pct": "100% vVO2máx = RITMO DEL TEST DE 5' del atleta (el que usa el coach); la distancia del test varía ~1000-1700 m según nivel, lo que fija la zona es el RITMO medio de ese 5', no la distancia", "rol": "techo aeróbico; 0-1/sem"},
-    "Z7_Glucolitico": {"ritmo_equiv": "ritmo 800-1500 / cuestas", "lactato": ">11 (cuestas ~8)", "FCmax": "~100%", "vVO2max": ">100% (hasta ~140%)", "rol": "velocidad/anaeróbico, economía, fuerza (cuestas)"},
-    "Z8_Neuromuscular": {"ritmo_equiv": "sprint / rectas", "rol": "velocidad pura, rectas de economía (en calentamiento o días suaves)"}
+    "Z1_Recuperacion": {
+      "ritmo_equiv": "muy suave/regenerativo",
+      "lactato": "<2",
+      "FCmax": "<70%",
+      "vVO2max": "<65%",
+      "rol": "recuperación, baja el tono muscular"
+    },
+    "Z2_Endurance": {
+      "ritmo_equiv": "fácil conversable",
+      "lactato": "0.7-2.0",
+      "FCmax": "62-82%",
+      "vVO2max": "65-80%",
+      "rol": "base aeróbica (~75-80% del volumen)"
+    },
+    "Z3_Tempo": {
+      "ritmo_equiv": "ritmo MARATÓN",
+      "lactato": "2.0-3.5",
+      "FCmax": "82-87%",
+      "vVO2max": "80-84%",
+      "target_sesion": "@2.5 mmol",
+      "rol": "piso del umbral; sesión AM del doble umbral"
+    },
+    "Z4_Umbral": {
+      "ritmo_equiv": "ritmo 10K / MEDIO",
+      "lactato": "3.5-4.5",
+      "FCmax": "87-92%",
+      "vVO2max": "84-88%",
+      "target_sesion": "@3.5 mmol",
+      "rol": "umbral estricto; sesión PM del doble umbral (reps cortas, pausa corta)"
+    },
+    "Z5_Supraumbral": {
+      "ritmo_equiv": "ritmo 5000",
+      "lactato": "4.5-7",
+      "FCmax": "92-95%",
+      "vVO2max": "88-94%",
+      "rol": "aclaramiento de lactato a ritmos altos; puente al específico"
+    },
+    "Z6_VO2max": {
+      "ritmo_equiv": "ritmo 3000-5000",
+      "lactato": "7-11",
+      "FCmax": "95-100%",
+      "vVO2max": "94-100%",
+      "ref_100pct": "100% vVO2máx = RITMO DEL TEST DE 5' del atleta (el que usa el coach); la distancia del test varía ~1000-1700 m según nivel, lo que fija la zona es el RITMO medio de ese 5', no la distancia",
+      "rol": "techo aeróbico; 0-1/sem"
+    },
+    "Z7_Glucolitico": {
+      "ritmo_equiv": "ritmo 800-1500 / cuestas",
+      "lactato": ">11 (cuestas ~8)",
+      "FCmax": "~100%",
+      "vVO2max": ">100% (hasta ~140%)",
+      "rol": "velocidad/anaeróbico, economía, fuerza (cuestas)"
+    },
+    "Z8_Neuromuscular": {
+      "ritmo_equiv": "sprint / rectas",
+      "rol": "velocidad pura, rectas de economía (en calentamiento o días suaves)"
+    }
   },
   "progresion": {
     "principio": "NO se progresa subiendo el lactato/la dureza, sino corriendo MÁS RÁPIDO al MISMO lactato y FC a lo largo de las semanas (LGTIT Fig 2: Bakken pasó de 18.5 → 20 → 21 km/h a 2.5-3.5 mmol en una temporada).",
@@ -77,9 +125,19 @@
       "para_que": "Base aeróbica (mitocondrias/capilares), recuperación (Z1), durabilidad. ~75-80% del volumen. Fondo ≤21 km.",
       "anclas": "Z1 <2 mmol / <70% FC / <65% vVO2 · Z2 0.7-2 mmol / 62-82% FC / 65-80% vVO2.",
       "sesiones": [
-        {"nombre": "NOR Z1 Recuperación · 40-60'", "bloques": "Zona 1 × 40-60' (<70% FCmáx)", "ejec": "muy suave, baja el tono, charlable."},
-        {"nombre": "NOR Z2 Fácil · 40-60'", "bloques": "Zona 2 × 40-60'"},
-        {"nombre": "NOR Z2 Fondo · 70-100'", "bloques": "Zona 2 × 70-100' (opcional cierre 10-15' techo Z2 o toque Z3). ≤21 km."}
+        {
+          "nombre": "NOR Z1 Recuperación · 40-60'",
+          "bloques": "Zona 1 × 40-60' (<70% FCmáx)",
+          "ejec": "muy suave, baja el tono, charlable."
+        },
+        {
+          "nombre": "NOR Z2 Fácil · 40-60'",
+          "bloques": "Zona 2 × 40-60'"
+        },
+        {
+          "nombre": "NOR Z2 Fondo · 70-100'",
+          "bloques": "Zona 2 × 70-100' (opcional cierre 10-15' techo Z2 o toque Z3). ≤21 km."
+        }
       ],
       "ejec_comun": "Conversacional (frases completas). Sensación sobre ritmo; terminar con frescura. El fácil es FÁCIL (no convertirlo en carrera → sube el tono)."
     },
@@ -87,10 +145,24 @@
       "para_que": "Ritmo de MARATÓN. Piso del espectro de umbral y SESIÓN AM del doble umbral (intervalos largos a lactato bajo). Base del sub-umbral y de fondos con calidad.",
       "anclas": "2.0-3.5 mmol · 82-87% FC · 80-84% vVO2 · TARGET @2.5 mmol.",
       "sesiones": [
-        {"nombre": "NOR Z3 Tempo · 5-6×6'/1' (AM doble)", "bloques": "Zona 3 × (5-6 de 6') · pausa 1' Z1", "target": "@2.5 mmol"},
-        {"nombre": "NOR Z3 Tempo · 3×10'/90\" (AM doble)", "bloques": "Zona 3 × (3 de 10') · pausa 90\" Z1", "target": "@2.5 mmol"},
-        {"nombre": "NOR Z3 Tempo continuo · 20-40'", "bloques": "Zona 3 × 20-40' (o 2×15-20' / 3' Z1)"},
-        {"nombre": "NOR Z3 Largo+cierre tempo · 60-80' Z2 + 15-25' Z3", "bloques": "Zona 2 × 60-80' progresivo + Zona 3 × 15-25'"}
+        {
+          "nombre": "NOR Z3 Tempo · 5-6×6'/1' (AM doble)",
+          "bloques": "Zona 3 × (5-6 de 6') · pausa 1' Z1",
+          "target": "@2.5 mmol"
+        },
+        {
+          "nombre": "NOR Z3 Tempo · 3×10'/90\" (AM doble)",
+          "bloques": "Zona 3 × (3 de 10') · pausa 90\" Z1",
+          "target": "@2.5 mmol"
+        },
+        {
+          "nombre": "NOR Z3 Tempo continuo · 20-40'",
+          "bloques": "Zona 3 × 20-40' (o 2×15-20' / 3' Z1)"
+        },
+        {
+          "nombre": "NOR Z3 Largo+cierre tempo · 60-80' Z2 + 15-25' Z3",
+          "bloques": "Zona 2 × 60-80' progresivo + Zona 3 × 15-25'"
+        }
       ],
       "ejec_comun": "Moderado sostenible (RPE 4-5), frases cortas, no ahogo. 'Que salga fácil'. Piso de zona, no techo."
     },
@@ -98,11 +170,30 @@
       "para_que": "Ritmo 10K / MEDIO. SESIÓN PM del doble umbral (reps CORTAS con pausa corta = acumular 20-40' de umbral sin la fatiga del tempo continuo). Correr SUB-UMBRAL = piso de Z4.",
       "anclas": "3.5-4.5 mmol · 87-92% FC · 84-88% vVO2 · TARGET @3.5 mmol.",
       "sesiones": [
-        {"nombre": "NOR Z4 Umbral · 20-25×1'/30\" (PM doble)", "bloques": "Zona 4 (piso) × (20-25 de 1') · micro-pausa 30\" Z1", "target": "@3.5 mmol"},
-        {"nombre": "NOR Z4 Umbral · 25×400/30\" (PM doble)", "bloques": "Zona 4 (piso) × (25 de ~400m/75-90\") · pausa 30\"", "target": "@3.5 mmol"},
-        {"nombre": "NOR Z4 Umbral · 10-12×1000/1' (PM doble)", "bloques": "Zona 4 (piso) × (10-12 de ~1000m/3-4') · pausa 1'", "target": "@3.5 mmol"},
-        {"nombre": "NOR Z4 Umbral · 15×90\" progresivo/30\" (PM doble)", "bloques": "Zona 4 (piso) × (15 de 90\", progresivas) · pausa 30\"", "target": "@3.5 mmol"},
-        {"nombre": "NOR Z4 Umbral · 6×5'/1'", "bloques": "Zona 4 (piso) × (6 de 5') · pausa 1'"}
+        {
+          "nombre": "NOR Z4 Umbral · 20-25×1'/30\" (PM doble)",
+          "bloques": "Zona 4 (piso) × (20-25 de 1') · micro-pausa 30\" Z1",
+          "target": "@3.5 mmol"
+        },
+        {
+          "nombre": "NOR Z4 Umbral · 25×400/30\" (PM doble)",
+          "bloques": "Zona 4 (piso) × (25 de ~400m/75-90\") · pausa 30\"",
+          "target": "@3.5 mmol"
+        },
+        {
+          "nombre": "NOR Z4 Umbral · 10-12×1000/1' (PM doble)",
+          "bloques": "Zona 4 (piso) × (10-12 de ~1000m/3-4') · pausa 1'",
+          "target": "@3.5 mmol"
+        },
+        {
+          "nombre": "NOR Z4 Umbral · 15×90\" progresivo/30\" (PM doble)",
+          "bloques": "Zona 4 (piso) × (15 de 90\", progresivas) · pausa 30\"",
+          "target": "@3.5 mmol"
+        },
+        {
+          "nombre": "NOR Z4 Umbral · 6×5'/1'",
+          "bloques": "Zona 4 (piso) × (6 de 5') · pausa 1'"
+        }
       ],
       "ejec_comun": "NO tiene que impresionar: terminás sintiendo que podrías haber hecho más. Piso de zona. Controlá el ego (si la 1ª sale fácil, no aceleres). Si forzás o te agitás, bajá. Ritmo constante. Guía: lactato (@3.5) + FC + conversación — el ritmo es el resultado."
     },
@@ -110,9 +201,18 @@
       "para_que": "Aclaramiento de lactato a ritmos altos (~5000 / velocidad crítica). Puente al ritmo específico. En competencia reemplaza en parte al umbral (ritmo de carrera).",
       "anclas": "4.5-7 mmol · 92-95% FC · 88-94% vVO2.",
       "sesiones": [
-        {"nombre": "NOR Z5 Supra · 6-8×~3'/1:30", "bloques": "Zona 5 × (6-8 de ~3') · pausa 1:30 Z1 pasiva (≈1000m)"},
-        {"nombre": "NOR Z5 Supra · 4-6×6'/2'", "bloques": "Zona 5 × (4-6 de 6') · pausa 2' (≈2000m)"},
-        {"nombre": "NOR Z5 Supra · 25-30×45\"/15\" progresivo", "bloques": "Zona 5 × (25-30 de 45\") · micro-pausa 15\" Z1 (el 45/15)"}
+        {
+          "nombre": "NOR Z5 Supra · 6-8×~3'/1:30",
+          "bloques": "Zona 5 × (6-8 de ~3') · pausa 1:30 Z1 pasiva (≈1000m)"
+        },
+        {
+          "nombre": "NOR Z5 Supra · 4-6×6'/2'",
+          "bloques": "Zona 5 × (4-6 de 6') · pausa 2' (≈2000m)"
+        },
+        {
+          "nombre": "NOR Z5 Supra · 25-30×45\"/15\" progresivo",
+          "bloques": "Zona 5 × (25-30 de 45\") · micro-pausa 15\" Z1 (el 45/15)"
+        }
       ],
       "ejec_comun": "Exigente pero controlable, técnica limpia. 45/15: máx 20-30 reps; INTRODUCIR GRADUAL (ver 'intro_45_15')."
     },
@@ -120,9 +220,24 @@
       "para_que": "Techo aeróbico / vVO2máx (~3-5K). 0-1 por semana. En período base: NO (el anaeróbico entra cerca de competencia).",
       "anclas": "7-11 mmol · 95-100% FC · 94-100% vVO2. 100% vVO2máx = RITMO DEL TEST DE 5' del atleta (el que usa el coach); la distancia del test varía ~1000-1700 m según nivel, lo que fija la zona es el RITMO de ese 5', no la distancia.",
       "sesiones": [
-        {"nombre": "NOR Z6 VO2 · 4-6×3'/2'", "bloques": "Zona 6 × (4-6 de 3') · pausa 2' Z1 (≈1000m)"},
-        {"nombre": "NOR Z6 VO2 · 10-15×60-70\"/60-75\"", "bloques": "Zona 6 × (10-15 de 60-70\") · pausa 60-75\" (≈400m)"},
-        {"nombre": "NOR Z6 VO2 · 30/30 × 2 series (sesión X)", "bloques": "Zona 6 × (2 series de 6-8 × 30\") · micro 30\" · macro 3'"}
+        {
+          "nombre": "NOR Z6 VO2 · 4×4'/3' trote (el 4×4 clásico)",
+          "bloques": "Zona 6 × (4 de 4') · pausa 3' trote Z1-Z2",
+          "target": "90-95% FCmáx (ritmo ~3-5K); la FC llega a zona al ~2º minuto",
+          "fuente": "El 4×4 noruego clásico (NTNU Trondheim, Helgerud & Hoff; Helgerud et al. 2007, Med Sci Sports Exerc). Desarrollador de VO2máx más estudiado. OJO: VO2 puro — en el método sub-umbral va con cuentagotas (0-1/sem, no en base)."
+        },
+        {
+          "nombre": "NOR Z6 VO2 · 4-6×3'/2'",
+          "bloques": "Zona 6 × (4-6 de 3') · pausa 2' Z1 (≈1000m)"
+        },
+        {
+          "nombre": "NOR Z6 VO2 · 10-15×60-70\"/60-75\"",
+          "bloques": "Zona 6 × (10-15 de 60-70\") · pausa 60-75\" (≈400m)"
+        },
+        {
+          "nombre": "NOR Z6 VO2 · 30/30 × 2 series (sesión X)",
+          "bloques": "Zona 6 × (2 series de 6-8 × 30\") · micro 30\" · macro 3'"
+        }
       ],
       "ejec_comun": "Respiración profunda sostenida. TIEMPO en VO2máx, no clavar ritmo. Que la última rep sea tan buena como la primera."
     },
@@ -130,10 +245,26 @@
       "para_que": "Velocidad/anaeróbico corto, economía y fuerza (cuestas). En invierno/base las CUESTAS mantienen el sistema anaeróbico activo con menor salto de carga al pasar a ritmo de carrera en primavera. Reps cortas, pausa larga.",
       "anclas": ">11 mmol (cuestas ~8) · ~100% FC · >100% vVO2.",
       "sesiones": [
-        {"nombre": "NOR Z7 Velocidad · 5×35-40\"/3-5'", "bloques": "Zona 7 × (5 de 35-40\") · pausa 3-5' Z1 completa (≈300m)"},
-        {"nombre": "NOR Z7 Velocidad · 10-12×25-30\"/30-60\"", "bloques": "Zona 7 × (10-12 de 25-30\") · pausa 30-60\" (≈200m)"},
-        {"nombre": "NOR Z7 Cuestas · 8-10×60-75\" cuesta/bajada trote (sesión X 5K)", "bloques": "Zona 7 × (8-10 de 60-75\" subida) · bajada trote ~60\"", "target": "cuestas @~8 mmol"},
-        {"nombre": "NOR Z7 Cuestas · 20×35-40\" cuesta/70\" trote (Sesión X Ingebrigtsen @8 mmol)", "bloques": "Zona 7 × (20 de 35-40\" subida, pendiente ~7-8%) · trote de vuelta ~70\" · opcional 2×10 (pausa + larga entre series)", "target": "cuestas @~8 mmol · RPE 8-9 (controlada: que puedas las 20, sin fundirte en las primeras)", "criterio_tiempo": "LA UNIDAD DEL ESTÍMULO ES EL TIEMPO (~35-40\"), NO la distancia (se saca el '200m'). Mismo tiempo para TODOS los niveles: el elite cubre ~200m, el amateur menos (~120-160m), pero los dos hacen el MISMO esfuerzo por el MISMO tiempo. NO alargar el tiempo para 'cubrir 200m': estirar la duración cambia el carácter (rep más larga = más fatiga, otro estímulo). Misma lógica que prescribir VO2 por tiempo en perfiles lentos.", "fuente": "Formato Ingebrigtsen/Bakken, Casado 2023 (20×200m cuesta @8 mmol, 70\" trote). El tiempo por rep NO está publicado (se gobierna por lactato/esfuerzo); 35-40\" es extrapolación del 200m en cuesta (criterio del coach, 2026-12-09)."}
+        {
+          "nombre": "NOR Z7 Velocidad · 5×35-40\"/3-5'",
+          "bloques": "Zona 7 × (5 de 35-40\") · pausa 3-5' Z1 completa (≈300m)"
+        },
+        {
+          "nombre": "NOR Z7 Velocidad · 10-12×25-30\"/30-60\"",
+          "bloques": "Zona 7 × (10-12 de 25-30\") · pausa 30-60\" (≈200m)"
+        },
+        {
+          "nombre": "NOR Z7 Cuestas · 8-10×60-75\" cuesta/bajada trote (sesión X 5K)",
+          "bloques": "Zona 7 × (8-10 de 60-75\" subida) · bajada trote ~60\"",
+          "target": "cuestas @~8 mmol"
+        },
+        {
+          "nombre": "NOR Z7 Cuestas · 20×35-40\" cuesta/70\" trote (Sesión X Ingebrigtsen @8 mmol)",
+          "bloques": "Zona 7 × (20 de 35-40\" subida, pendiente ~7-8%) · trote de vuelta ~70\" · opcional 2×10 (pausa + larga entre series)",
+          "target": "cuestas @~8 mmol · RPE 8-9 (controlada: que puedas las 20, sin fundirte en las primeras)",
+          "criterio_tiempo": "LA UNIDAD DEL ESTÍMULO ES EL TIEMPO (~35-40\"), NO la distancia (se saca el '200m'). Mismo tiempo para TODOS los niveles: el elite cubre ~200m, el amateur menos (~120-160m), pero los dos hacen el MISMO esfuerzo por el MISMO tiempo. NO alargar el tiempo para 'cubrir 200m': estirar la duración cambia el carácter (rep más larga = más fatiga, otro estímulo). Misma lógica que prescribir VO2 por tiempo en perfiles lentos.",
+          "fuente": "Formato Ingebrigtsen/Bakken, Casado 2023 (20×200m cuesta @8 mmol, 70\" trote). El tiempo por rep NO está publicado (se gobierna por lactato/esfuerzo); 35-40\" es extrapolación del 200m en cuesta (criterio del coach, 2026-12-09)."
+        }
       ],
       "ejec_comun": "Alta velocidad con técnica y SOLTURA (no rígido). Pausa larga/completa (calidad, no fatiga). Si hay dolores musculares/tendinosos, NO hacer el bloque. CUIDADO al arrancar la temporada: si el anaeróbico sube muy rápido, corrés rápido enseguida pero no es sostenible."
     }
