@@ -265,6 +265,17 @@ TAMBIÉN la cuenta de ciclismo (misma lógica que el reporte). Correr: `ET_EMAIL
   - **Volumen por TIEMPO:** los planes diseñados por tiempo (CaCo/trote-caminata, `planPeakKm<10`) cuantifican en **minutos/horas**
     ("pico ~N'/sem" en el header + en "Qué hizo este mes"), NO en km (para trote/caminata era engañoso). Los de distancia (10K/21K)
     siguen en km.
+  - **GRUPOS (pedido coach 2026-12-14):** si ≥3 atletas comparten el MISMO plan (ej. "Fundamentos del running, armando las bases"),
+    el generador los junta en UN bloque contiguo (banner verde 👥 + los individuales adentro, NO mezclados con otros corredores),
+    para decidir sobre el grupo de un tirón. El banner lleva un **macro grupal** (objetivo común · estado/adherencia de cada uno ·
+    **decisión de grupo**) que se escribe en `report/renovacion-analisis.json` bajo la clave `__grupos` = `{ <titulo_plan_norm>:
+    {nombre, objetivo, estado, decision} }`. El bloque se ubica por su atleta MÁS urgente. Dentro, orden por urgencia.
+  - **Urgencia (orden):** las fichas/unidades se ordenan por **vencimiento real = última sesión programada** del plan (NO `plan.end`,
+    que a veces es muy posterior): vencidos primero (más vencido arriba), luego por vencer (más cercano). Cada header muestra
+    "Vencido hace N / Vence en N" (rojo si vencido).
+  - **Sin feedback ≠ entrenó 0 (chequeo OBLIGATORIO):** antes de marcar a alguien como "re-enganche/casi no entrena" por adherencia
+    baja, confirmar con el coach si NO reportó (casos Giana, Rubén Pérez: entrenaron todo, no cargaron feedback). La adherencia la
+    calcula ET por lo reportado; la falta de registro infla el "no ejecutado".
   - **Dónde va el análisis:** `report/renovacion-analisis.json` (gitignored) = `{ <nombre_norm>: {objetivo, km, mes, paso, estimulos,
     microciclo, micro, comunicar} }`. El generador inyecta por match de tokens (≥2); sin entrada → "Análisis pendiente". **Correr
     renovacion-simple.js DESPUÉS de escribir ese JSON.** Adaptar SIEMPRE por caso (NO repetir fórmulas; respetar etapa Y frecuencia).

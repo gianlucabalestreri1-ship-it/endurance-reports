@@ -111,6 +111,16 @@ function anaB(d){
     +(a.microciclo?microTable(a.microciclo):row("Microciclo recomendado",a.micro))
     +row("Qué comunicarle",a.comunicar);
 }
+function groupBlock(u){
+  const G=(ANA.__grupos||{})[u.title]||{};
+  const nombre=G.nombre||u.titleRaw||"Grupo";
+  const line=(lab,v)=>v?`<div class="gr"><b>${lab}:</b> ${esc(v)}</div>`:"";
+  const banner=`<div class="gh"><h2>👥 Grupo — ${esc(nombre)} <span class="gn">${u.members.length} atletas</span></h2>`
+    +`<div class="gmeta">${u.members.map(m=>esc(String(m.athlete).trim())).join(" · ")}</div></div>`
+    +line("Objetivo del grupo",G.objetivo)+line("Estado",G.estado)
+    +(G.decision?`<div class="gr gd"><b>Decisión de grupo:</b> ${esc(G.decision)}</div>`:"");
+  return `<div class="gwrap">${banner}${u.members.map(block).join("")}</div>`;
+}
 function block(d){
   const fr=matchForm(d.athlete);
   return `<section class="at">
@@ -123,8 +133,15 @@ function block(d){
 }
 
 const files=fs.readdirSync(DIR).filter(f=>/^renewal-\d+-data\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync(path.join(DIR,f),"utf8")));
-// orden por URGENCIA: vencidos primero (más vencido arriba), luego por vencer (más cercano arriba); desempate alfabético
-files.sort((a,b)=>overdueDays(b)-overdueDays(a) || String(a.athlete).localeCompare(String(b.athlete),"es"));
+// agrupar por PLAN (mismo título, ≥3 = grupo); grupos juntos (macro + individuales), ubicados por su atleta más urgente
+const byTitle={}; for(const f of files){const t=norm(f.plan&&f.plan.title);(byTitle[t]=byTitle[t]||[]).push(f);}
+const units=[];
+for(const t of Object.keys(byTitle)){const members=byTitle[t];
+  if(members.length>=3){members.sort((a,b)=>overdueDays(b)-overdueDays(a)||String(a.athlete).localeCompare(String(b.athlete),"es"));
+    units.push({type:"group",title:t,titleRaw:members[0].plan.title,members,urg:Math.max(...members.map(overdueDays))});}
+  else members.forEach(f=>units.push({type:"single",f,urg:overdueDays(f)}));}
+// orden por URGENCIA: vencidos primero (más vencido arriba), luego por vencer (más cercano arriba)
+units.sort((a,b)=>b.urg-a.urg || String((a.f||a.members[0]).athlete).localeCompare(String((b.f||b.members[0]).athlete),"es"));
 
 const css=`*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
@@ -152,12 +169,20 @@ th.mw{background:#eef2f7;color:#1f3a5f;font-weight:700;width:70px}
 td.c-lit{background:#eaf2fb}td.c-tht{background:#fff3da}td.c-hit{background:#fde7e4}
 td.c-rec{background:#eef0f2;color:#555}td.c-fz{background:#f4f4f4;color:#777}td.c-off{background:#fafafa}
 .micron{color:#555;font-size:12px;margin-top:4px;font-style:italic}
+.gwrap{border:2px solid #2e7d4f;border-radius:10px;padding:0 12px 10px;margin:30px 0;background:#f6faf7}
+.gh{background:#2e7d4f;color:#fff;border-radius:0 0 8px 8px;padding:11px 14px;margin:0 -12px 6px}
+.gh h2{margin:0;font-size:17px;color:#fff}
+.gh .gn{font-size:12px;font-weight:600;background:rgba(255,255,255,.22);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.gmeta{color:#d6ede0;font-size:12px;margin-top:4px}
+.gr{font-size:13px;margin:7px 2px 0;color:#2b3542}
+.gd{background:#eaf5ee;border:1px solid #bfe0cb;border-radius:6px;padding:8px 10px;margin-top:9px}
+.gwrap .at:last-child{border-bottom:none;padding-bottom:4px}
 @media(max-width:640px){.ar{flex-direction:column;gap:1px}.al{flex-basis:auto}table.ex,table.mc{font-size:11px}}`;
 
 const html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renovación (simple)</title><style>${css}</style></head><body><div class="wrap">
 <h1>Renovación — ${files.length} atletas</h1>
-${files.map(block).join("\n")}
+${units.map(u=>u.type==="group"?groupBlock(u):block(u.f)).join("\n")}
 </div></body></html>`;
 fs.writeFileSync(DIR+"/Renovacion-Simple.html",html);
 console.log("OK -> report/Renovacion-Simple.html |",files.length,"atletas |",html.length,"bytes");
