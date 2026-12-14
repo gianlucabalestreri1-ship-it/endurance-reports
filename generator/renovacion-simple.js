@@ -72,6 +72,9 @@ function formB(fr){
   return `<div class="mut mb">Respondido ${fmtDM(fr.date)}</div>${lines.join("")}`;
 }
 const toMin=s=>{const m=String(s||"").match(/(?:(\d+)h\s*)?(\d+).(\d{2})/);return m?((m[1]?+m[1]*60:0)+ +m[2]+(+m[3])/60):0;};
+function lastSessionDate(d){let mx="";for(const m of (d.micros||[]))for(const s of (m.sessions||[])){const dt=String(s.date||"").slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(dt)&&dt>mx)mx=dt;}return mx;}
+function overdueDays(d){const e=lastSessionDate(d)||(d.plan&&d.plan.end)||"";const m=String(e).match(/(\d{4})-(\d{2})-(\d{2})/);if(!m)return -9999;const end=new Date(+m[1],+m[2]-1,+m[3]);const t=new Date();t.setHours(0,0,0,0);return Math.round((t-end)/86400000);}
+function urgTag(d){const od=overdueDays(d);if(od===-9999)return"";if(od>0)return`<span class="urg ov">⚠ Vencido hace ${od} día${od!==1?"s":""}</span>`;if(od===0)return`<span class="urg ov">⚠ Vence hoy</span>`;return`<span class="urg">Vence en ${-od} día${-od!==1?"s":""}</span>`;}
 function volMeta(d){
   let peak=0;
   for(const m of (d.micros||[])){ if(m.future)continue; let p=0; for(const s of (m.sessions||[])){ if(s.strength)continue; p+=toMin(s.progDur); } if(p>peak)peak=p; }
@@ -111,7 +114,7 @@ function anaB(d){
 function block(d){
   const fr=matchForm(d.athlete);
   return `<section class="at">
-    <div class="athead"><h2>${esc(d.athlete)}</h2>
+    <div class="athead"><h2>${esc(d.athlete)} ${urgTag(d)}</h2>
     <div class="meta">${esc(d.plan.title)} · ${esc(d.discipline||"")}${(()=>{const v=volMeta(d);return v?` · ${v}`:"";})()} · plan ${esc(d.plan.start)}→${esc(d.plan.end)}</div></div>
     <h3>Formulario</h3>${formB(fr)}
     <h3>Ejecución del mes</h3>${execTable(d)}
@@ -120,7 +123,8 @@ function block(d){
 }
 
 const files=fs.readdirSync(DIR).filter(f=>/^renewal-\d+-data\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync(path.join(DIR,f),"utf8")));
-files.sort((a,b)=>String(a.athlete).localeCompare(String(b.athlete),"es"));
+// orden por URGENCIA: vencidos primero (más vencido arriba), luego por vencer (más cercano arriba); desempate alfabético
+files.sort((a,b)=>overdueDays(b)-overdueDays(a) || String(a.athlete).localeCompare(String(b.athlete),"es"));
 
 const css=`*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
@@ -128,6 +132,8 @@ h1{font-size:19px;margin:0 0 16px;border-bottom:2px solid #111;padding-bottom:6p
 .at{margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid #ddd}
 .athead{background:#1f3a5f;color:#fff;border-radius:8px;padding:9px 13px;margin:28px 0 8px}
 .athead h2{font-size:17px;margin:0;color:#fff}
+.urg{font-size:11px;font-weight:700;background:rgba(255,255,255,.22);color:#fff;border-radius:5px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+.urg.ov{background:#c0392b}
 .meta{color:#cfe0f0;font-size:12px;margin:2px 0 0}
 .at h3{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#333;margin:14px 0 5px;border-left:3px solid #111;padding-left:7px}
 .mut{color:#888}.mb{margin-bottom:4px}.pain{color:#b00;font-weight:600}.fz{color:#888;font-size:12px}
