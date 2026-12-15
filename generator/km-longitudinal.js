@@ -102,7 +102,7 @@ async function main() {
             // la NOTA de análisis NO está en coach_comment: es un bloque de texto (work.notes) → hace falta el full session
             // nota de renovación/devolución: títulos VARIADOS (leer, devolución, análisis y siguiente mes, etc.);
             // no es actividad de dispositivo. El full session + sessionNotes filtra las que no tienen nota real.
-            if (/leer|devoluc|an[aá]lisis|lectura|siguiente mes|pr[oó]ximo mes|renovaci|mensaje/i.test(t) && !s.resume_fit && s.id) analisisRefs.push({ id: s.id, date: String(s.date || '').slice(0, 10) });
+            if (/leer|devoluc|an[aá]lisis|lectura|siguiente mes|pr[oó]ximo mes|renovaci|mensaje/i.test(t) && s.id) analisisRefs.push({ id: s.id, date: String(s.date || '').slice(0, 10) });
             if ((/test/.test(t) || /valoraci/.test(tn)) && (cc || s.resume_fit)) testsRaw.push({ date: String(s.date || '').slice(0, 10), title: (s.title || '').trim(), nota: cc, fit: !!s.resume_fit });
           } }
       }
