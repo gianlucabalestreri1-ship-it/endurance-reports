@@ -93,7 +93,7 @@ async function main() {
     const micros = []; // {start, km, progKm}
     const compsRaw = [], analisisRefs = [], testsRaw = [];
     // TECHOS por estímulo (capacidad DEMOSTRADA = sesiones EJECUTADAS). high/mid/low_zone = % LIT/ThT/HIT.
-    let tLong = { min: 0 }, tHit = { min: 0 }, tTht = { min: 0 };
+    const qSessions = []; // {date, fmt, durM, hitM, thtM, isLong}
     for (const q of planIds) {
       let pl; try { pl = (q === String(pid)) ? plan : await planObj(q); } catch { continue; }
       const mesos = (pl.macro && pl.macro.mesos) || [];
@@ -104,17 +104,15 @@ async function main() {
           for (const s of arr) { if (!s || typeof s !== 'object') continue;
             const t = (s.title || '').toLowerCase(), tn = (s.type_name || '').toLowerCase();
             const cc = (s.coach_comment || '').replace(/\s+/g, ' ').trim();
-            // TECHOS: solo sesiones EJECUTADAS (finished / con sRPE / con feedback)
+            // TECHOS: solo sesiones de ENTRENAMIENTO EJECUTADAS (finished / con sRPE / con feedback).
+            // Excluir COMPETENCIAS (son esfuerzo máximo de carrera, no un techo de diseño; van en Carreras/PRs).
             const did = s.finished || s.athlete_rpe != null || s.has_feedback;
-            if (did && !/fuerza|strength/.test(t + ' ' + tn)) {
+            const isComp = s.base_type === 'competition' || /competici|carrera/.test(tn);
+            if (did && !isComp && !/fuerza|strength/.test(t + ' ' + tn)) {
               const durM = toMin((s.athlete_duration && s.athlete_duration.format) || (s.duration && s.duration.format));
-              const hitM = (typeof s.high_zone === 'number' ? s.high_zone : 0) / 100 * durM;
-              const thtM = (typeof s.mid_zone === 'number' ? s.mid_zone : 0) / 100 * durM;
-              const date = String(s.date || '').slice(0, 10), fmt = (s.title || '').trim();
-              const isLong = (typeof s.low_zone === 'number' ? s.low_zone : 0) >= 85 && /fondo|long|larg|tirada|rodaje|endurance/i.test(t);
-              if (isLong && durM > tLong.min) tLong = { min: m1(durM), date, format: fmt };
-              if (hitM > tHit.min) tHit = { min: m1(hitM), date, format: fmt };
-              if (thtM > tTht.min) tTht = { min: m1(thtM), date, format: fmt };
+              qSessions.push({ date: String(s.date || '').slice(0, 10), fmt: (s.title || '').trim(),
+                durM, hitM: (typeof s.high_zone === 'number' ? s.high_zone : 0) / 100 * durM, thtM: (typeof s.mid_zone === 'number' ? s.mid_zone : 0) / 100 * durM,
+                isLong: (typeof s.low_zone === 'number' ? s.low_zone : 0) >= 85 && /fondo|long|larg|tirada|rodaje|endurance/i.test(t) });
             }
             // la NOTA de análisis NO está en coach_comment: es un bloque de texto (work.notes) → hace falta el full session
             // nota de renovación/devolución: títulos VARIADOS (leer, devolución, análisis y siguiente mes, etc.);
@@ -133,6 +131,12 @@ async function main() {
     const dedup = (arr, keyf) => { const s = new Set(); return arr.filter((x) => { const k = keyf(x); if (s.has(k)) return false; s.add(k); return true; }); };
     const carreras = dedup(compsRaw, (c) => c.date + '|' + c.name).sort((a, b) => a.date.localeCompare(b.date));
     const tests = dedup(testsRaw, (x) => x.date + '|' + x.title).sort((a, b) => b.date.localeCompare(a.date));
+    // TECHOS: computar maximos sobre sesiones de entrenamiento, excluyendo las que coinciden con una CARRERA
+    const raceTok = carreras.map((c) => (c.name || '').toLowerCase()).filter((x) => x.length > 4);
+    const qf = qSessions.filter((x) => { const f = x.fmt.toLowerCase(); return !raceTok.some((rn) => f.includes(rn) || rn.includes(f)); });
+    const bestBy = (arr, key, pred) => { let b = null; for (const x of arr) if ((!pred || pred(x)) && x[key] > 0 && (!b || x[key] > b[key])) b = x; return b; };
+    const pack = (b, key) => b ? { min: m1(b[key]), date: b.date, format: b.fmt } : null;
+    const techos = { tirada_larga: pack(bestBy(qf, 'durM', (x) => x.isLong), 'durM'), max_hit: pack(bestBy(qf, 'hitM'), 'hitM'), max_tht: pack(bestBy(qf, 'thtM'), 'thtM') };
     // NOTAS de análisis: 1 llamada full session por sesión → work.notes (bloque de texto que escribe el coach)
     const analisis_notas = [];
     for (const ref of dedup(analisisRefs, (r) => String(r.id))) {
@@ -175,8 +179,7 @@ async function main() {
 
     const profile = { athlete: athName, planId: pid, discipline: disc, byTime, firstPlanDate, trainingAgeY,
       rocesBucket: byTime ? null : bucket, rocesYear: byTime ? null : rocesY, rocesRangeKmWk: rocesRng,
-      recentTypicalKmWk, recentZeroWeeks: zeros, monthly, vol_historico, historial_planes, carreras, prs, tests, analisis_notas,
-      techos: { tirada_larga: tLong.min ? tLong : null, max_hit: tHit.min ? tHit : null, max_tht: tTht.min ? tTht : null } };
+      recentTypicalKmWk, recentZeroWeeks: zeros, monthly, vol_historico, historial_planes, carreras, prs, tests, analisis_notas, techos };
     fs.writeFileSync(path.join(__dirname, '..', 'report', `km-${pid}.json`), JSON.stringify(profile, null, 1));
 
     console.log(`\n■ ${athName} [${pid}] · ${disc} · 1er plan ET ${firstPlanDate || '?'} (≈${trainingAgeY ?? '?'} años) · ${byTime ? 'POR TIEMPO (km n/a)' : `Roces ${bucket} año ${rocesY} = ${rocesRng || '?'} k/sem`}`);
