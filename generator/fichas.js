@@ -116,6 +116,15 @@ function bitacoraHtml(bit) {
   if (!bit || !bit.length) return '<span class="mut">Sin notas de análisis en ET.</span>';
   return bit.map((b) => `<div class="bit"><b>${fmtDM(b.fecha)}</b>${b.bloque ? ` · <span class="mut">${esc(b.bloque)}</span>` : ''}<div>${esc(b.nota)}</div></div>`).join('');
 }
+// notas de seguimiento del asistente/coach (decisiones + puntos a revisar); acumulan en el tiempo
+function notasCoachHtml(nc) {
+  if (!nc) return '';
+  const arr = Array.isArray(nc) ? nc : [nc];
+  if (!arr.length) return '';
+  const items = arr.slice().sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || ''))).map((n) =>
+    `<div class="scnote"><b>${n.fecha ? fmtDM(n.fecha) : ''}${n.titulo ? ` · ${esc(n.titulo)}` : ''}</b><div>${esc(n.texto || '').replace(/\n/g, '<br>')}</div></div>`).join('');
+  return `<div class="sec scbox"><div class="h">Seguimiento del coach</div>${items}</div>`;
+}
 function card(p) {
   const f = p.ficha;
   const edad = (f.edad ? `${f.edad} años` : '<span class="pend">edad: por completar</span>') + (f.sexo ? ` · ${esc(f.sexo)}` : '');
@@ -126,6 +135,7 @@ function card(p) {
   return `<details class="at"><summary><b>${esc(p.athlete)}</b> <span class="mut">· ${headline}</span></summary>
   <div class="body">
     <div class="sec"><div class="h">Objetivo / horizonte</div><div>${p.objetivo ? esc(p.objetivo) : '<span class="pend">por definir</span>'}</div></div>
+    ${notasCoachHtml(p.notas_coach)}
     <div class="sec"><div class="h">Volumen histórico</div>${volHist(p)}</div>
     <div class="sec"><div class="h">Capacidad demostrada (techos por estímulo)</div>${techosHtml(p.techos)}</div>
     <div class="sec"><div class="h">PRs por distancia</div>${prsHtml(p.prs)}</div>
@@ -152,7 +162,9 @@ function main() {
   table.kt{border-collapse:collapse;font-size:12px;margin:2px 0}table.kt th,table.kt td{border:1px solid #cbd3dc;padding:3px 9px;text-align:center}
   table.kt thead th{background:#eef2f7;color:#1f3a5f}th.lh{background:#f8f8f8;text-align:left}
   .note{font-size:12px;margin-top:3px}.rd{font-size:13px;margin-top:5px;color:#222}.sub{font-weight:700;color:#1f3a5f;font-size:12px;margin:7px 0 3px}
-  .bit{margin:0 0 6px;padding-left:9px;border-left:2px solid #d7dde3}.sec>div{font-size:13px}`;
+  .bit{margin:0 0 6px;padding-left:9px;border-left:2px solid #d7dde3}.sec>div{font-size:13px}
+  .scbox{background:#fff6e0;border:1px solid #f0d98a;border-top:1px solid #f0d98a;border-radius:7px;padding:8px 11px}.scbox .h{color:#8a6400}
+  .scnote{margin:0 0 7px}.scnote:last-child{margin-bottom:0}.scnote>b{color:#8a6400}`;
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fichas de seguimiento</title><style>${css}</style></head><body><div class="wrap">
   <h1>Fichas de seguimiento</h1><div class="top">Piloto · ${profiles.length} atletas · actualizado ${TODAY} · (desplegá cada atleta)</div>
   ${profiles.map(card).join('\n')}
