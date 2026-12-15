@@ -27,19 +27,27 @@ function rocesRange(bucket, year) {
   return row.por_anio_km_sem[y] || null;
 }
 
-async function planObj(session, id) {
-  const r = await ET.getTrainingPlan(session, id);
+let SESSION;
+async function relogin() { SESSION = (await ET.login(EMAIL, PASS)).session; }
+async function call(method, args) { // con re-login automático si la sesión expira (corridas largas)
+  for (let i = 0; i < 2; i++) {
+    try { return await ET.call(method, args, SESSION); }
+    catch (e) { if (i === 0 && /expir|sesion|session/i.test(e.message)) { await relogin(); continue; } throw e; }
+  }
+}
+async function planObj(id) {
+  const r = await call('training_plan', { training_plan_id: String(id), full: true, athlete: true });
   return (r && (r.plan || r.response && r.response.plan)) || r;
 }
 
 async function main() {
   const ids = process.argv.slice(2);
   if (!ids.length) { console.error('uso: node km-longitudinal.js <plan_id ...>'); process.exit(1); }
-  const { session } = await ET.login(EMAIL, PASS);
+  await relogin();
 
   for (const pid of ids) {
     let plan;
-    try { plan = await planObj(session, pid); } catch (e) { console.log(`plan ${pid}: ERROR ${e.message}`); continue; }
+    try { plan = await planObj(pid); } catch (e) { console.log(`plan ${pid}: ERROR ${e.message}`); continue; }
     const ath = plan.athlete || {};
     let athName = (typeof ath === 'string' ? ath : (ath.full_name || [ath.first_name, ath.last_name].filter(Boolean).join(' '))) || plan.athlete_name || '';
     // fallback confiable: nombre del renewal data local si existe
@@ -50,13 +58,13 @@ async function main() {
 
     // todos los planes del atleta (metadata liviana)
     let plans = [];
-    try { const r = await ET.call('training_plan_list', { athlete_id: athId }, session); plans = (r && (r.plans || (r.response && r.response.plans))) || []; }
+    try { const r = await call('training_plan_list', { athlete_id: athId }); plans = (r && (r.plans || (r.response && r.response.plans))) || []; }
     catch (e) { plans = [{ id: pid }]; }
     // filtrar a los que SOLAPAN los últimos ~7 meses (por fecha fin) para no bajar todo el historial
-    const cutoff = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10); // ~13 meses de historial
+    // HISTORIAL COMPLETO (decisión coach 2026-12-15): caminar TODOS los planes del atleta,
+    // no una ventana — el seguimiento es histórico. Si el consumo es grande, se corre en tandas.
     const planEnd = (p) => (p.end_date || p.end || p.last_session_date || p.date_end || '').slice(0, 10);
-    const recent = plans.filter((p) => { const e = planEnd(p); return !e || e >= cutoff; });
-    const planIds = Array.from(new Set([String(pid), ...recent.map((p) => String(p.id || p.training_plan_id)).filter(Boolean)])).slice(0, 8);
+    const planIds = Array.from(new Set([String(pid), ...plans.map((p) => String(p.id || p.training_plan_id)).filter(Boolean)]));
     // antigüedad = primer plan asignado en ET (decisión coach: años de entrenamiento = primer plan)
     const planStart = (p) => (p.start_date || p.start || p.date_start || '').slice(0, 10);
     const starts = plans.map(planStart).filter(Boolean).sort();
@@ -69,24 +77,40 @@ async function main() {
     let planPeakKm = null; try { const rd = require(`../report/renewal-${pid}-data.json`); planPeakKm = rd.planPeakKm; } catch (_) {}
     const byTime = planPeakKm != null && planPeakKm < 10;
 
-    // juntar micros + competencias de todos los planes
+    // juntar micros + competencias + sesiones (análisis/tests) de todos los planes
     const micros = []; // {start, km, progKm}
-    const compsRaw = [];
+    const compsRaw = [], analisisRaw = [], testsRaw = [];
     for (const q of planIds) {
-      let pl; try { pl = (q === String(pid)) ? plan : await planObj(session, q); } catch { continue; }
+      let pl; try { pl = (q === String(pid)) ? plan : await planObj(q); } catch { continue; }
       const mesos = (pl.macro && pl.macro.mesos) || [];
       for (const me of mesos) for (const mi of (me.micros || [])) {
-        if (!mi.start_date) continue;
-        micros.push({ start: mi.start_date, km: km1(mag(mi.real_distance)), progKm: km1(mag(mi.prog_distance)) });
+        if (mi.start_date) micros.push({ start: mi.start_date, km: km1(mag(mi.real_distance)), progKm: km1(mag(mi.prog_distance)) });
+        const sess = mi.sessions || {};
+        for (const slot of Object.keys(sess)) { const arr = Array.isArray(sess[slot]) ? sess[slot] : [sess[slot]];
+          for (const s of arr) { if (!s || typeof s !== 'object') continue;
+            const t = (s.title || '').toLowerCase(), tn = (s.type_name || '').toLowerCase();
+            const cc = (s.coach_comment || '').replace(/\s+/g, ' ').trim();
+            if (/an[aá]lisis|leer/.test(t) && cc) analisisRaw.push({ date: String(s.date || '').slice(0, 10), nota: cc });
+            if ((/test/.test(t) || /valoraci/.test(tn)) && (cc || s.resume_fit)) testsRaw.push({ date: String(s.date || '').slice(0, 10), title: (s.title || '').trim(), nota: cc, fit: !!s.resume_fit });
+          } }
       }
       for (const c of (pl.competitions || [])) {
-        const d = String(c.date || c.competition_date || '').slice(0, 10);
-        if (d) compsRaw.push({ name: (c.name || c.title || c.denomination || '').trim(), date: d, priority: c.priority || c.importance || '' });
+        const d = String(c.date || '').slice(0, 10); if (!d) continue;
+        compsRaw.push({ name: (c.name || c.title || '').trim(), date: d, priority: c.priority || '',
+          status: c.status || '', tiempo: (c.athlete_duration && c.athlete_duration.format && c.athlete_duration.format !== '-') ? c.athlete_duration.format : '',
+          rpe: c.athlete_rpe != null ? c.athlete_rpe : '', comentario: (c.athlete_comment || '').replace(/\s+/g, ' ').trim() });
       }
     }
-    // carreras: dedup por nombre+fecha, ordenadas
-    const seenC = new Set();
-    const carreras = compsRaw.filter((c) => { const k = c.date + '|' + c.name; if (seenC.has(k)) return false; seenC.add(k); return true; }).sort((a, b) => a.date.localeCompare(b.date));
+    const dedup = (arr, keyf) => { const s = new Set(); return arr.filter((x) => { const k = keyf(x); if (s.has(k)) return false; s.add(k); return true; }); };
+    const carreras = dedup(compsRaw, (c) => c.date + '|' + c.name).sort((a, b) => a.date.localeCompare(b.date));
+    const analisis_notas = dedup(analisisRaw, (x) => x.date + '|' + x.nota.slice(0, 30)).sort((a, b) => b.date.localeCompare(a.date));
+    const tests = dedup(testsRaw, (x) => x.date + '|' + x.title).sort((a, b) => b.date.localeCompare(a.date));
+    // PRs por distancia: de carreras FINISHED con tiempo, distancia parseada del nombre
+    const distOf = (name) => { const m = String(name).match(/(\d+(?:[.,]\d+)?)\s*k/i); return m ? Math.round(parseFloat(m[1].replace(',', '.'))) : null; };
+    const toSec = (f) => { const m = String(f).match(/(?:(\d+)h\s*)?(\d+)'(\d+)/); return m ? (+(m[1] || 0) * 3600 + +m[2] * 60 + +m[3]) : null; };
+    const prMap = {};
+    for (const c of carreras) { if (!c.tiempo) continue; const d = distOf(c.name), sec = toSec(c.tiempo); if (!d || !sec) continue; if (!prMap[d] || sec < prMap[d].sec) prMap[d] = { dist: d, tiempo: c.tiempo, sec, date: c.date, carrera: c.name }; }
+    const prs = Object.values(prMap).sort((a, b) => a.dist - b.dist);
     // dedup por fecha de inicio (planes solapados) — quedarse con el de mayor real
     const byStart = {};
     for (const m of micros) { const k = m.start; if (!byStart[k] || m.km > byStart[k].km) byStart[k] = m; }
@@ -109,9 +133,15 @@ async function main() {
     const rocesRng = (!byTime && rocesY) ? rocesRange(bucket, rocesY) : null;
 
     const monthly = last6.map((mk) => ({ month: mk, km: Math.round(months[mk].km), kmwk: +(months[mk].km / months[mk].n).toFixed(1), prog: Math.round(months[mk].prog), progwk: +(months[mk].prog / months[mk].n).toFixed(1), weeks: months[mk].n }));
+    // VOLUMEN HISTÓRICO (longitudinal): pico de semana de siempre + promedio km/sem por AÑO
+    const peakWeek = weeks.reduce((mx, w) => Math.max(mx, w.km), 0);
+    const yr = {}; for (const w of weeks) { if (w.km <= 0.5) continue; const y = w.start.slice(0, 4); (yr[y] = yr[y] || { sum: 0, n: 0 }); yr[y].sum += w.km; yr[y].n++; }
+    const por_anio = Object.keys(yr).sort().map((y) => ({ anio: y, km_sem: +(yr[y].sum / yr[y].n).toFixed(1), semanas: yr[y].n }));
+    const vol_historico = { pico_semana_km: Math.round(peakWeek * 10) / 10, por_anio };
+
     const profile = { athlete: athName, planId: pid, discipline: disc, byTime, firstPlanDate, trainingAgeY,
       rocesBucket: byTime ? null : bucket, rocesYear: byTime ? null : rocesY, rocesRangeKmWk: rocesRng,
-      recentTypicalKmWk, recentZeroWeeks: zeros, monthly, historial_planes, carreras };
+      recentTypicalKmWk, recentZeroWeeks: zeros, monthly, vol_historico, historial_planes, carreras, prs, tests, analisis_notas };
     fs.writeFileSync(path.join(__dirname, '..', 'report', `km-${pid}.json`), JSON.stringify(profile, null, 1));
 
     console.log(`\n■ ${athName} [${pid}] · ${disc} · 1er plan ET ${firstPlanDate || '?'} (≈${trainingAgeY ?? '?'} años) · ${byTime ? 'POR TIEMPO (km n/a)' : `Roces ${bucket} año ${rocesY} = ${rocesRng || '?'} k/sem`}`);
