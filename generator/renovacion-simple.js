@@ -121,18 +121,33 @@ function groupBlock(u){
     +(G.decision?`<div class="gr gd"><b>Decisión de grupo:</b> ${esc(G.decision)}</div>`:"");
   return `<div class="gwrap">${banner}${u.members.map(block).join("")}</div>`;
 }
+const KM=(()=>{const m={};try{for(const f of fs.readdirSync(DIR).filter(f=>/^km-\d+\.json$/.test(f))){const p=JSON.parse(fs.readFileSync(path.join(DIR,f),"utf8"));m[String(p.planId)]=p;}}catch(e){}return m;})();
+function volB(d){
+  const p=KM[String(d._pid)];
+  if(!p||p.byTime) return ""; // por tiempo (CaCo) o sin dato → sin bloque km
+  const ms=(p.monthly||[]).slice(-4);
+  if(!ms.length) return "";
+  const head=`<tr><th class="vk"></th>${ms.map(m=>`<th>${esc(m.month.slice(5)+"/"+m.month.slice(2,4))}</th>`).join("")}</tr>`;
+  const rowK=`<tr><th class="vk">km/sem ejec</th>${ms.map(m=>`<td>${m.kmwk}</td>`).join("")}</tr>`;
+  const ref=p.rocesRangeKmWk?` · <b>Referencia Roces</b> (${esc(p.rocesBucket)}, año ${p.rocesYear}): <b>${esc(p.rocesRangeKmWk)} k/sem</b>`:"";
+  const z=p.recentZeroWeeks?` <span class="mut">(${p.recentZeroWeeks} sem sin reporte)</span>`:"";
+  return `<div class="vol"><table class="vt"><thead>${head}</thead><tbody>${rowK}</tbody></table>`
+    +`<div class="volnote">Reciente típico: <b>${p.recentTypicalKmWk} k/sem</b>${z} · 1er plan ET ${esc(p.firstPlanDate||"?")} (≈${p.trainingAgeY==null?"?":p.trainingAgeY} años)${ref}</div></div>`;
+}
 function block(d){
   const fr=matchForm(d.athlete);
+  const vol=volB(d);
   return `<section class="at">
     <div class="athead"><h2>${esc(d.athlete)} ${urgTag(d)}</h2>
     <div class="meta">${esc(d.plan.title)} · ${esc(d.discipline||"")}${(()=>{const v=volMeta(d);return v?` · ${v}`:"";})()} · plan ${esc(d.plan.start)}→${esc(d.plan.end)}</div></div>
     <h3>Formulario</h3>${formB(fr)}
     <h3>Ejecución del mes</h3>${execTable(d)}
+    ${vol?`<h3>Volumen (3 meses) + referencia</h3>${vol}`:""}
     <h3>Análisis y próximo paso</h3>${anaB(d)}
   </section>`;
 }
 
-const files=fs.readdirSync(DIR).filter(f=>/^renewal-\d+-data\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync(path.join(DIR,f),"utf8")));
+const files=fs.readdirSync(DIR).filter(f=>/^renewal-\d+-data\.json$/.test(f)).map(f=>{const o=JSON.parse(fs.readFileSync(path.join(DIR,f),"utf8"));o._pid=(f.match(/renewal-(\d+)-data/)||[])[1];return o;});
 // agrupar por PLAN (mismo título, ≥3 = grupo); grupos juntos (macro + individuales), ubicados por su atleta más urgente
 const byTitle={}; for(const f of files){const t=norm(f.plan&&f.plan.title);(byTitle[t]=byTitle[t]||[]).push(f);}
 const units=[];
@@ -177,6 +192,11 @@ td.c-rec{background:#eef0f2;color:#555}td.c-fz{background:#f4f4f4;color:#777}td.
 .gr{font-size:13px;margin:7px 2px 0;color:#2b3542}
 .gd{background:#eaf5ee;border:1px solid #bfe0cb;border-radius:6px;padding:8px 10px;margin-top:9px}
 .gwrap .at:last-child{border-bottom:none;padding-bottom:4px}
+.vol{margin:2px 0}table.vt{border-collapse:collapse;font-size:12px}
+table.vt th,table.vt td{border:1px solid #cbd3dc;padding:3px 10px;text-align:center}
+table.vt thead th{background:#eef2f7;color:#1f3a5f;font-weight:700}
+th.vk{background:#f8f8f8;text-align:left;font-weight:700;color:#333}
+.volnote{color:#333;font-size:12px;margin-top:4px}
 @media(max-width:640px){.ar{flex-direction:column;gap:1px}.al{flex-basis:auto}table.ex,table.mc{font-size:11px}}`;
 
 const html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
