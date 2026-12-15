@@ -10,6 +10,9 @@ const EMAIL = process.env.ET_EMAIL, PASS = process.env.ET_PASSWORD;
 const mag = (o) => (o && typeof o === 'object' && typeof o.magnitude === 'number') ? o.magnitude : 0;
 const km1 = (m) => Math.round(m / 100) / 10; // metros -> km, 1 decimal
 const monthKey = (d) => (d || '').slice(0, 7); // YYYY-MM
+// "1h 12'23\"" / "40'00\"" -> minutos
+const toMin = (fmt) => { const m = String(fmt || '').match(/(?:(\d+)h\s*)?(\d+)'(?:(\d+))?/); return m ? (+(m[1] || 0) * 60 + +m[2] + (+(m[3] || 0)) / 60) : 0; };
+const m1 = (x) => Math.round(x * 10) / 10;
 
 // --- referencia Roces (data/progresion-volumen-anual.json): disciplina ET -> bucket ---
 const ROCES = require('../data/progresion-volumen-anual.json');
@@ -89,6 +92,8 @@ async function main() {
     // juntar micros + competencias + sesiones (análisis/tests) de todos los planes
     const micros = []; // {start, km, progKm}
     const compsRaw = [], analisisRefs = [], testsRaw = [];
+    // TECHOS por estímulo (capacidad DEMOSTRADA = sesiones EJECUTADAS). high/mid/low_zone = % LIT/ThT/HIT.
+    let tLong = { min: 0 }, tHit = { min: 0 }, tTht = { min: 0 };
     for (const q of planIds) {
       let pl; try { pl = (q === String(pid)) ? plan : await planObj(q); } catch { continue; }
       const mesos = (pl.macro && pl.macro.mesos) || [];
@@ -99,6 +104,18 @@ async function main() {
           for (const s of arr) { if (!s || typeof s !== 'object') continue;
             const t = (s.title || '').toLowerCase(), tn = (s.type_name || '').toLowerCase();
             const cc = (s.coach_comment || '').replace(/\s+/g, ' ').trim();
+            // TECHOS: solo sesiones EJECUTADAS (finished / con sRPE / con feedback)
+            const did = s.finished || s.athlete_rpe != null || s.has_feedback;
+            if (did && !/fuerza|strength/.test(t + ' ' + tn)) {
+              const durM = toMin((s.athlete_duration && s.athlete_duration.format) || (s.duration && s.duration.format));
+              const hitM = (typeof s.high_zone === 'number' ? s.high_zone : 0) / 100 * durM;
+              const thtM = (typeof s.mid_zone === 'number' ? s.mid_zone : 0) / 100 * durM;
+              const date = String(s.date || '').slice(0, 10), fmt = (s.title || '').trim();
+              const isLong = (typeof s.low_zone === 'number' ? s.low_zone : 0) >= 85 && /fondo|long|larg|tirada|rodaje|endurance/i.test(t);
+              if (isLong && durM > tLong.min) tLong = { min: m1(durM), date, format: fmt };
+              if (hitM > tHit.min) tHit = { min: m1(hitM), date, format: fmt };
+              if (thtM > tTht.min) tTht = { min: m1(thtM), date, format: fmt };
+            }
             // la NOTA de análisis NO está en coach_comment: es un bloque de texto (work.notes) → hace falta el full session
             // nota de renovación/devolución: títulos VARIADOS (leer, devolución, análisis y siguiente mes, etc.);
             // no es actividad de dispositivo. El full session + sessionNotes filtra las que no tienen nota real.
@@ -158,7 +175,8 @@ async function main() {
 
     const profile = { athlete: athName, planId: pid, discipline: disc, byTime, firstPlanDate, trainingAgeY,
       rocesBucket: byTime ? null : bucket, rocesYear: byTime ? null : rocesY, rocesRangeKmWk: rocesRng,
-      recentTypicalKmWk, recentZeroWeeks: zeros, monthly, vol_historico, historial_planes, carreras, prs, tests, analisis_notas };
+      recentTypicalKmWk, recentZeroWeeks: zeros, monthly, vol_historico, historial_planes, carreras, prs, tests, analisis_notas,
+      techos: { tirada_larga: tLong.min ? tLong : null, max_hit: tHit.min ? tHit : null, max_tht: tTht.min ? tTht : null } };
     fs.writeFileSync(path.join(__dirname, '..', 'report', `km-${pid}.json`), JSON.stringify(profile, null, 1));
 
     console.log(`\n■ ${athName} [${pid}] · ${disc} · 1er plan ET ${firstPlanDate || '?'} (≈${trainingAgeY ?? '?'} años) · ${byTime ? 'POR TIEMPO (km n/a)' : `Roces ${bucket} año ${rocesY} = ${rocesRng || '?'} k/sem`}`);

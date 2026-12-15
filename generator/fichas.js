@@ -59,6 +59,7 @@ function buildProfile(pid) {
     km_mensual: km.monthly || [],
     tests: km.tests || [],
     prs: km.prs || [],
+    techos: km.techos || null,
     carreras: km.carreras || [],
     historial_planes: km.historial_planes || [],
     lesiones: lesionesHist,
@@ -105,6 +106,12 @@ function planesHtml(ps) {
   if (!ps || !ps.length) return '<span class="mut">—</span>';
   return ps.slice(-12).reverse().map((p) => `<div><span class="mut">${fmtDM(p.start)}${p.end ? '→' + fmtDM(p.end) : ''}</span> ${esc(p.title || '(sin título)')}</div>`).join('');
 }
+function techosHtml(tc) {
+  if (!tc) return '<span class="mut">—</span>';
+  const row = (lab, o) => o ? `<div><b>${lab}:</b> ${o.min}'${o.format ? ` <span class="mut">(${esc(o.format)})</span>` : ''} · ${fmtDM(o.date)}</div>` : '';
+  const out = row('Tirada más larga', tc.tirada_larga) + row('Máx HIT (Z5-6)', tc.max_hit) + row('Máx umbral/tempo (ThT)', tc.max_tht);
+  return (out || '<span class="mut">Sin sesiones de calidad ejecutadas.</span>') + `<div class="mut" style="font-size:11px;margin-top:3px">El formato es el título de la sesión; el tiempo por intensidad sale del split LIT/ThT/HIT. Pausa/zona exacta (Z5 vs Z6): ver sesión.</div>`;
+}
 function bitacoraHtml(bit) {
   if (!bit || !bit.length) return '<span class="mut">Sin notas de análisis en ET.</span>';
   return bit.map((b) => `<div class="bit"><b>${fmtDM(b.fecha)}</b>${b.bloque ? ` · <span class="mut">${esc(b.bloque)}</span>` : ''}<div>${esc(b.nota)}</div></div>`).join('');
@@ -120,6 +127,7 @@ function card(p) {
   <div class="body">
     <div class="sec"><div class="h">Objetivo / horizonte</div><div>${p.objetivo ? esc(p.objetivo) : '<span class="pend">por definir</span>'}</div></div>
     <div class="sec"><div class="h">Volumen histórico</div>${volHist(p)}</div>
+    <div class="sec"><div class="h">Capacidad demostrada (techos por estímulo)</div>${techosHtml(p.techos)}</div>
     <div class="sec"><div class="h">PRs por distancia</div>${prsHtml(p.prs)}</div>
     <div class="sec"><div class="h">Tests (evolución)</div>${testsHtml(p.tests)}</div>
     <div class="sec"><div class="h">Carreras / resultados</div>${carrerasHtml(p.carreras)}</div>
