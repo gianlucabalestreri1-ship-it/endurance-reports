@@ -37,21 +37,32 @@ function buildProfile(pid) {
   // última actividad
   let last = ''; for (const m of micros) for (const s of (m.sessions || [])) { const d = String(s.date || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d > last && (s.executed || s.sRPE != null)) last = d; }
 
+  // bitácora: 1 línea por renovación (histórico de decisiones). Se arranca con la de hoy y se
+  // CONSERVAN las entradas previas si ya existe una ficha (seguimiento = acumula en el tiempo).
+  const prev = (() => { try { return JSON.parse(fs.readFileSync(path.join(FDIR, `${pid}.json`), 'utf8')); } catch (_) { return null; } })();
+  const prevBit = (prev && Array.isArray(prev.bitacora)) ? prev.bitacora.filter((b) => b.fecha !== TODAY) : [];
+  const decision = ((a.paso || '').split(/\.\s/)[0] || '').slice(0, 180); // 1ª idea del próximo paso, resumida
+  const bitacora = [...prevBit, { fecha: TODAY, fase: (rd.periodMesos || []).join(' + '), adherencia: adh, km_sem: km.recentTypicalKmWk ?? null, decision }].sort((x, y) => (y.fecha).localeCompare(x.fecha));
+  // lesiones: acumular con las previas (histórico), dedup por fecha+nota
+  const prevLes = (prev && Array.isArray(prev.lesiones)) ? prev.lesiones : [];
+  const lesAll = [...prevLes, ...lesiones]; const lesSeen = new Set(); const lesionesHist = lesAll.filter((l) => { const k = l.date + '|' + (l.nota || '').slice(0, 30); if (lesSeen.has(k)) return false; lesSeen.add(k); return true; }).sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+
   const profile = {
     planId: String(pid), athlete: rd.athlete, actualizado: TODAY,
     ficha: { disciplina: rd.discipline || '', pico_km: rd.planPeakKm, por_tiempo: !!km.byTime,
       primer_plan_ET: km.firstPlanDate || null, anios_entrenamiento: km.trainingAgeY,
-      edad: null, sexo: null /* por completar: ET athlete_list / intake */ },
-    objetivos: a.objetivo || null,
-    tests_prs: [] /* por completar: ET + coach */,
+      edad: (prev && prev.ficha && prev.ficha.edad) || null, sexo: (prev && prev.ficha && prev.ficha.sexo) || null /* por completar: ET athlete_list / intake */ },
+    objetivo: a.objetivo || (prev && prev.objetivo) || null,
     km: { mensual: km.monthly || [], reciente_tipico_km_sem: km.recentTypicalKmWk ?? null,
       roces_ref: km.rocesRangeKmWk ? { bucket: km.rocesBucket, anio: km.rocesYear, km_sem: km.rocesRangeKmWk } : null,
       lectura: a.km || null },
-    lesiones,
-    formulario: fr ? { fecha: fr.date, qa: fr.qa } : null,
-    analisis_actual: { mes: a.mes || null, paso: a.paso || null, estimulos: a.estimulos || null, microciclo: a.microciclo || null, comunicar: a.comunicar || null },
-    renovaciones: [{ fecha: TODAY, plan: rd.plan && rd.plan.title, fase: (rd.periodMesos || []).join(' + '), adherencia: adh, ultima_actividad: last || null, decision: (a.paso || '').slice(0, 220) }],
-    resultados_carrera: [] /* por completar: ET competitions */,
+    tests_prs: (prev && prev.tests_prs) || [] /* por completar: ET + coach */,
+    carreras: km.carreras || [],
+    historial_planes: km.historial_planes || [],
+    lesiones: lesionesHist,
+    bitacora,
+    notas_coach: (prev && prev.notas_coach) || null,
+    ultima_actividad: last || null,
   };
   fs.writeFileSync(path.join(FDIR, `${pid}.json`), JSON.stringify(profile, null, 1));
   return profile;
@@ -65,37 +76,30 @@ function kmTable(km) {
   const ref = km.roces_ref ? ` · <b>Roces</b> (${esc(km.roces_ref.bucket)}, año ${km.roces_ref.anio}): <b>${esc(km.roces_ref.km_sem)} k/sem</b>` : '';
   return `<table class="kt"><thead>${head}</thead><tbody>${r}</tbody></table><div class="note">Reciente típico: <b>${km.reciente_tipico_km_sem ?? '?'} k/sem</b>${ref}</div>` + (km.lectura ? `<div class="rd">${esc(km.lectura)}</div>` : '');
 }
-function micro(mc) {
-  if (!mc || !Array.isArray(mc.semanas) || !mc.semanas.length) return '';
-  const DD = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do'];
-  const days = DD.filter((d) => mc.semanas.some((w) => w.dias && w.dias[d]));
-  const head = `<tr><th></th>${days.map((d) => `<th>${d}</th>`).join('')}</tr>`;
-  const body = mc.semanas.map((w) => `<tr><th class="lh">${esc(w.sem || '')}</th>${days.map((d) => `<td>${esc((w.dias && w.dias[d]) || '')}</td>`).join('')}</tr>`).join('');
-  return `<div class="sub">Microciclo${mc.titulo ? ' · ' + esc(mc.titulo) : ''}</div><table class="kt"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+function carrerasHtml(cs) {
+  if (!cs || !cs.length) return '<span class="mut">Sin competencias registradas en ET.</span>';
+  return cs.slice(-12).reverse().map((c) => `<div><b>${fmtDM(c.date)}</b> — ${esc(c.name || '(sin nombre)')}${c.priority ? ` <span class="mut">[${esc(c.priority)}]</span>` : ''}</div>`).join('');
 }
-function formHtml(fr) {
-  if (!fr) return '<p class="mut">Sin formulario reciente.</p>';
-  const map = {}; for (const [q, v] of fr.qa) map[q] = v;
-  const order = ['Molestia', 'Carreras', 'Cambios', 'Sueño', 'Estrés', 'Energía', 'Motivación', 'Peso', 'Nota'];
-  const lines = order.filter((k) => map[k] && String(map[k]).trim()).map((k) => `<div><b>${esc(k)}:</b> ${esc(String(map[k]).replace(/\s+/g, ' ').slice(0, 160))}</div>`);
-  return `<div class="mut mb">Respondido ${fmtDM(fr.fecha)}</div>${lines.join('') || '<span class="mut">—</span>'}`;
+function planesHtml(ps) {
+  if (!ps || !ps.length) return '<span class="mut">—</span>';
+  return ps.slice(-10).reverse().map((p) => `<div><span class="mut">${fmtDM(p.start)}${p.end ? '→' + fmtDM(p.end) : ''}</span> ${esc(p.title || '(sin título)')}</div>`).join('');
 }
 function card(p) {
   const f = p.ficha;
-  const edad = f.edad ? `${f.edad} años` : '<span class="pend">edad: por completar</span>';
-  const les = p.lesiones.length ? p.lesiones.map((l) => `<div><b>${fmtDM(l.date)}:</b> ${esc(l.nota)}</div>`).join('') : '<span class="mut">Sin molestias activas en el período.</span>';
-  const rv = p.renovaciones.map((r) => `<div><b>${fmtDM(r.fecha)}</b> — ${esc(r.fase || '')} · adh ${r.adherencia == null ? '?' : r.adherencia + '%'}${r.ultima_actividad ? ' · últ. act. ' + fmtDM(r.ultima_actividad) : ''}<div class="mut">${esc(r.decision)}</div></div>`).join('');
-  const aa = p.analisis_actual;
-  return `<details class="at"${''}><summary><b>${esc(p.athlete)}</b> <span class="mut">· ${esc(f.disciplina)}${f.por_tiempo ? ' · por tiempo' : ''} · 1er plan ET ${esc(f.primer_plan_ET || '?')} (≈${f.anios_entrenamiento ?? '?'} años) · ${edad}</span></summary>
+  const edad = (f.edad ? `${f.edad} años` : '<span class="pend">edad: por completar</span>') + (f.sexo ? ` · ${esc(f.sexo)}` : '');
+  const les = p.lesiones.length ? p.lesiones.map((l) => `<div><b>${fmtDM(l.date)}:</b> ${esc(l.nota)}</div>`).join('') : '<span class="mut">Sin molestias registradas.</span>';
+  const bit = p.bitacora.map((r) => `<div class="bit"><b>${fmtDM(r.fecha)}</b> — ${esc(r.fase || '')} · adh ${r.adherencia == null ? '?' : r.adherencia + '%'}${r.km_sem != null ? ' · ' + r.km_sem + ' k/sem' : ''}${r.decision ? `<div class="mut">${esc(r.decision)}</div>` : ''}</div>`).join('');
+  const tests = (p.tests_prs && p.tests_prs.length) ? p.tests_prs.map((t) => `<div><b>${fmtDM(t.fecha)}:</b> ${esc(t.detalle)}</div>`).join('') : '<span class="pend">por completar (ET + coach)</span>';
+  return `<details class="at"><summary><b>${esc(p.athlete)}</b> <span class="mut">· ${esc(f.disciplina)}${f.por_tiempo ? ' · por tiempo' : ''} · 1er plan ET ${esc(f.primer_plan_ET || '?')} (≈${f.anios_entrenamiento ?? '?'} años) · ${edad}</span></summary>
   <div class="body">
-    <div class="sec"><div class="h">Objetivo</div><div>${p.objetivos ? esc(p.objetivos) : '<span class="pend">por definir</span>'}</div></div>
-    <div class="sec"><div class="h">Kilometraje</div>${kmTable(p.km)}</div>
-    <div class="sec"><div class="h">Tests / PRs</div><div class="pend">por completar (ET + coach)</div></div>
-    <div class="sec"><div class="h">Lesiones / molestias</div>${les}</div>
-    <div class="sec"><div class="h">Análisis y próximo paso</div><div>${aa.paso ? esc(aa.paso) : '<span class="mut">—</span>'}</div>${micro(aa.microciclo)}${aa.comunicar ? `<div class="rd"><b>Comunicar:</b> ${esc(aa.comunicar)}</div>` : ''}</div>
-    <div class="sec"><div class="h">Formulario de renovación</div>${formHtml(p.formulario)}</div>
-    <div class="sec"><div class="h">Resultados de carrera</div><div class="pend">por completar (ET)</div></div>
-    <div class="sec"><div class="h">Historial de renovaciones</div>${rv}</div>
+    <div class="sec"><div class="h">Objetivo / horizonte</div><div>${p.objetivo ? esc(p.objetivo) : '<span class="pend">por definir</span>'}</div></div>
+    <div class="sec"><div class="h">Evolución del kilometraje</div>${kmTable(p.km)}</div>
+    <div class="sec"><div class="h">Tests / PRs</div>${tests}</div>
+    <div class="sec"><div class="h">Carreras</div>${carrerasHtml(p.carreras)}</div>
+    <div class="sec"><div class="h">Historial de lesiones</div>${les}</div>
+    <div class="sec"><div class="h">Historial de bloques (planes ET)</div>${planesHtml(p.historial_planes)}</div>
+    <div class="sec"><div class="h">Bitácora de renovaciones (decisiones)</div>${bit}</div>
+    <div class="sec"><div class="h">Notas del coach</div>${p.notas_coach ? esc(p.notas_coach) : '<span class="mut">—</span>'}</div>
   </div></details>`;
 }
 
@@ -113,7 +117,8 @@ function main() {
   .mut{color:#888}.pend{color:#b07d00;background:#fff6e0;border-radius:4px;padding:0 5px;font-size:12px}.mb{margin-bottom:4px}
   table.kt{border-collapse:collapse;font-size:12px;margin:2px 0}table.kt th,table.kt td{border:1px solid #cbd3dc;padding:3px 9px;text-align:center}
   table.kt thead th{background:#eef2f7;color:#1f3a5f}th.lh{background:#f8f8f8;text-align:left}
-  .note{font-size:12px;margin-top:3px}.rd{font-size:13px;margin-top:5px;color:#222}.sub{font-weight:700;color:#1f3a5f;font-size:12px;margin:7px 0 3px}`;
+  .note{font-size:12px;margin-top:3px}.rd{font-size:13px;margin-top:5px;color:#222}.sub{font-weight:700;color:#1f3a5f;font-size:12px;margin:7px 0 3px}
+  .bit{margin:0 0 6px;padding-left:9px;border-left:2px solid #d7dde3}.sec>div{font-size:13px}`;
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fichas de seguimiento</title><style>${css}</style></head><body><div class="wrap">
   <h1>Fichas de seguimiento</h1><div class="top">Piloto · ${profiles.length} atletas · actualizado ${TODAY} · (desplegá cada atleta)</div>
   ${profiles.map(card).join('\n')}
