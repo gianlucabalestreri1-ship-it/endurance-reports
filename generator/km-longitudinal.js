@@ -39,6 +39,15 @@ async function planObj(id) {
   const r = await call('training_plan', { training_plan_id: String(id), full: true, athlete: true });
   return (r && (r.plan || r.response && r.response.plan)) || r;
 }
+// nota de análisis = bloque(s) de texto work.notes en activities[].sections[].work (work es OBJETO, no array)
+function sessionNotes(S) {
+  const out = [];
+  for (const a of (S.activities || [])) for (const sec of (a.sections || [])) {
+    const ws = Array.isArray(sec.work) ? sec.work : (sec.work ? [sec.work] : []);
+    for (const w of ws) { const n = (w && w.notes || '').trim(); if (n) out.push(n); }
+  }
+  return out.join('\n').replace(/\s+\n/g, '\n').trim().slice(0, 1500);
+}
 
 async function main() {
   const ids = process.argv.slice(2);
@@ -79,7 +88,7 @@ async function main() {
 
     // juntar micros + competencias + sesiones (análisis/tests) de todos los planes
     const micros = []; // {start, km, progKm}
-    const compsRaw = [], analisisRaw = [], testsRaw = [];
+    const compsRaw = [], analisisRefs = [], testsRaw = [];
     for (const q of planIds) {
       let pl; try { pl = (q === String(pid)) ? plan : await planObj(q); } catch { continue; }
       const mesos = (pl.macro && pl.macro.mesos) || [];
@@ -90,7 +99,8 @@ async function main() {
           for (const s of arr) { if (!s || typeof s !== 'object') continue;
             const t = (s.title || '').toLowerCase(), tn = (s.type_name || '').toLowerCase();
             const cc = (s.coach_comment || '').replace(/\s+/g, ' ').trim();
-            if (/an[aá]lisis|leer/.test(t) && cc) analisisRaw.push({ date: String(s.date || '').slice(0, 10), nota: cc });
+            // la NOTA de análisis NO está en coach_comment: es un bloque de texto (work.notes) → hace falta el full session
+            if (/leer/.test(t) && s.id) analisisRefs.push({ id: s.id, date: String(s.date || '').slice(0, 10) });
             if ((/test/.test(t) || /valoraci/.test(tn)) && (cc || s.resume_fit)) testsRaw.push({ date: String(s.date || '').slice(0, 10), title: (s.title || '').trim(), nota: cc, fit: !!s.resume_fit });
           } }
       }
@@ -103,8 +113,13 @@ async function main() {
     }
     const dedup = (arr, keyf) => { const s = new Set(); return arr.filter((x) => { const k = keyf(x); if (s.has(k)) return false; s.add(k); return true; }); };
     const carreras = dedup(compsRaw, (c) => c.date + '|' + c.name).sort((a, b) => a.date.localeCompare(b.date));
-    const analisis_notas = dedup(analisisRaw, (x) => x.date + '|' + x.nota.slice(0, 30)).sort((a, b) => b.date.localeCompare(a.date));
     const tests = dedup(testsRaw, (x) => x.date + '|' + x.title).sort((a, b) => b.date.localeCompare(a.date));
+    // NOTAS de análisis: 1 llamada full session por sesión → work.notes (bloque de texto que escribe el coach)
+    const analisis_notas = [];
+    for (const ref of dedup(analisisRefs, (r) => String(r.id))) {
+      try { const rr = await call('session', { session_id: ref.id }); const S = (rr && (rr.session || rr)) || rr; const nota = sessionNotes(S); if (nota) analisis_notas.push({ date: ref.date, nota }); } catch (_) {}
+    }
+    analisis_notas.sort((a, b) => b.date.localeCompare(a.date));
     // PRs por distancia: de carreras FINISHED con tiempo, distancia parseada del nombre
     const distOf = (name) => { const m = String(name).match(/(\d+(?:[.,]\d+)?)\s*k/i); return m ? Math.round(parseFloat(m[1].replace(',', '.'))) : null; };
     const toSec = (f) => { const m = String(f).match(/(?:(\d+)h\s*)?(\d+)'(\d+)/); return m ? (+(m[1] || 0) * 3600 + +m[2] * 60 + +m[3]) : null; };
