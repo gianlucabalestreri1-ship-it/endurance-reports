@@ -25,6 +25,22 @@ optimizada. **La vía optimizada es HTTP puro (sin navegador).**
 > **No traer solo el dato: CORRELACIONARLO.** Esto es lo que diferencia al asistente de un simple volcado.
 > En cada informe donde haya ejecución, cruzar los números entre sí y leerlos con criterio fisiológico, y
 > presentar **la lectura**, no solo la tabla. En concreto:
+> - **TRIANGULACIÓN DE DATOS — protocolo OBLIGATORIO antes de leer CUALQUIER sesión de ET (instrucción coach 2026-12-16):**
+>   SIEMPRE triangular (o cruzar según lo disponible) las fuentes de ejecución, NUNCA leer una sola variable aislada.
+>   · **Running:** **ritmo + sRPE + FC**. · **Ciclismo:** **potencia + sRPE + FC**.
+>   **PASO 0 — validar qué hay ANTES de analizar** (checklist, para no omitir información): (1) **FITs vinculados a la sesión**;
+>   (2) **FITs dispersos en la semana** = ejecutados otro día ≠ al programado (cross-day: emparejar por fecha±días + distancia
+>   para comparar programado vs ejecutado — ya implementado en `pairCrossDayFits`/`crossDayLaps`); (3) **sRPE reportada**;
+>   (4) **Feedback de la sesión** (en running, quienes NO tienen dispositivo vinculable detallan los ritmos ejecutados EN el
+>   feedback → parsearlos, ver `parseLapDump`/`commentPacesOrdered`); (5) **FC**; (6) **Laps** (distinguir laps de EJECUCIÓN de
+>   laps de PAUSA); (7) **Potencia** (ciclismo) / **ritmo** (running).
+>   **INTERVALOS:** si la sesión es por intervalos, interpretarla como tal y analizar **qué pasó ENTRE repeticiones** — si el
+>   ritmo (running) / la potencia (ciclismo) **cayó, se mantuvo o se incrementó** a medida que avanzaban las reps (lectura de
+>   fatiga/dominio del estímulo), no solo el promedio.
+>   **IGNORAR SIEMPRE las laps de PAUSA (activas o pasivas)** para enfocar el análisis en los bloques específicos ejecutados
+>   (ya: filtro pausa >8'/km en running / detección por `value.format`; en ciclismo filtrar por potencia/FC de recupero).
+>   **Saber de antemano:** hay deportistas que NO tienen todos los dispositivos (o a veces olvidan dejar feedback) → algunas
+>   fuentes faltarán; igual **validar SIEMPRE los 7 puntos** y leer con lo que haya, dejando explícito qué faltó (sin inventar).
 > - **Test vs. entrenamientos:** comparar el test (1000/5'/vVO2) con los ritmos de las sesiones. Ej. caso
 >   Damiana (2026-11-17): test 1000 a 5:17 vs 5×1000 a ~5:39 con sRPE 7 → un 1000 máx suele estar 15-25"/km
 >   bajo el ritmo de 5K, así que 5:39 (ritmo 5K) → 5:17 es coherente; lo descalibrado era la ETIQUETA: ese
