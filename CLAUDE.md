@@ -41,6 +41,16 @@ optimizada. **La vía optimizada es HTTP puro (sin navegador).**
 >   (ya: filtro pausa >8'/km en running / detección por `value.format`; en ciclismo filtrar por potencia/FC de recupero).
 >   **Saber de antemano:** hay deportistas que NO tienen todos los dispositivos (o a veces olvidan dejar feedback) → algunas
 >   fuentes faltarán; igual **validar SIEMPRE los 7 puntos** y leer con lo que haya, dejando explícito qué faltó (sin inventar).
+>   **ERROR A NO REPETIR — la MEDIA no es el estímulo (caso Martín Sueta, 2026-12-16):** (A) **"sin feedback de sesión ≠ no
+>   entrenó"**: contar SIEMPRE los FITs (vinculados + dispersos) como ejecución antes de hablar de adherencia; un FIT con solo
+>   duración ya prueba que entrenó (Martín pasó de "16%" falso a 75% real al contar FITs). (B) **FIT de UNA SOLA LAP (device que
+>   sincroniza por Strava sin streams, ej. iGPSPORT) → la FC/potencia MEDIA de la sesión NO refleja los bloques**: un fondo en Z2
+>   con 4×15' Z3 adentro promedia en Z2 → leer "blando/soft" por la media es ERROR. Para saber qué se ejecuta de verdad, leer la
+>   **ESTRUCTURA PROGRAMADA** (`session.activities[].sections[].work`: series/reps/duración/zona por bloque) y cruzarla con sRPE +
+>   feedback + completitud, NO la media del FIT. (C) **NO prescribir por debajo de la dosis que el atleta YA ejecuta = REGRESIÓN**:
+>   anclar la recomendación a su capacidad real (ya mete 4×15' Z3 → una clave de 3×12' es para atrás); partir de lo que domina y
+>   progresar UNA palanca. (D) **FITs vacíos puntuales no generalizan**: un FIT sin FC/datos no significa que el device no capture
+>   FC — revisar varios (la mayoría de los de Martín SÍ traían FC media/máx).
 > - **Test vs. entrenamientos:** comparar el test (1000/5'/vVO2) con los ritmos de las sesiones. Ej. caso
 >   Damiana (2026-11-17): test 1000 a 5:17 vs 5×1000 a ~5:39 con sRPE 7 → un 1000 máx suele estar 15-25"/km
 >   bajo el ritmo de 5K, así que 5:39 (ritmo 5K) → 5:17 es coherente; lo descalibrado era la ETIQUETA: ese
