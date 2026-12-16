@@ -1,0 +1,83 @@
+{
+  "id": "ciclismo-eo-zonas",
+  "titulo": "Ciclismo EO-IEG — Zonas de entrenamiento, perfil de potencia y baremo",
+  "sistema": "Entrenamiento Óptimo (EO) / International Endurance Group (IEG)",
+  "disciplina": "ciclismo",
+  "fecha_guardado": "2026-12-16",
+  "fuentes": ["Zonas_Ciclismo.xlsx (coach)", "Plantilla Seguimiento Hombres.xlsx — hoja Zonas (coach)"],
+  "nota_coach": [
+    "Base para DERIVAR las zonas de todo ciclista del sistema EO-IEG. Tenerla siempre presente cuando se trabaja ciclismo, igual que el corpus de running.",
+    "REGLA MADRE (confirmada coach 2026-12-16): las zonas se determinan SIEMPRE del TEST DE CAMPO. El crono de 5' = 100% de la pVO2máx; las 8 zonas son % de ese valor (p5min). El crono de 20' solo se usa para estimar más fino el VT2 / Zona 4 cuando el dato está, pero en ~90% de los casos la prescripción se basa solo en el crono de 5'.",
+    "Laboratorio (incremental, MLSS, analítica) = SEGUIMIENTO LONGITUDINAL, NO para determinar las zonas de entrenamiento.",
+    "FTP (20') y CP/AWC quedan como REFERENCIA / VALIDACIÓN, no como ancla de prescripción (el ancla es %p5min).",
+    "OJO: los valores numéricos del ejemplo en Zonas_Ciclismo.xlsx (p5min 225 < pVO2máx 250 < FTP 285) son PLACEHOLDERS ROTOS (físicamente el 5' debe ser >= FTP). Lo válido es la ESTRUCTURA (% de p5min), no esos números."
+  ],
+  "regla_zonas": {
+    "ancla": "p5min = potencia media del crono de 5' = 100% pVO2máx",
+    "definicion": "cada zona es un rango de % de p5min (pVO2máx). Prescripción en potencia = %p5min aplicado a la p5min actual del atleta.",
+    "excepcion_20min": "si hay crono de 20', se puede afinar el límite de VT2 (techo Z4) con mayor precisión; opcional.",
+    "revalidacion": "retest de campo cada meso / 4-6 semanas o ante señal de progresión; ET no recalcula zonas solo (el coach testea y recarga)."
+  },
+  "zonas_porcentaje_p5min": [
+    {"z": 1, "nombre": "Recuperación", "pct_min": 0,   "pct_max": 40,  "fase_base": "LIT"},
+    {"z": 2, "nombre": "Resistencia",  "pct_min": 40,  "pct_max": 60,  "fase_base": "LIT"},
+    {"z": 3, "nombre": "Tempo",        "pct_min": 60,  "pct_max": 70,  "fase_base": "LIT/ThT (techo Z2-piso Z3 = Fat Max)"},
+    {"z": 4, "nombre": "Umbral",       "pct_min": 70,  "pct_max": 80,  "fase_base": "ThT", "nota": "~VT2; afinable con crono 20'"},
+    {"z": 5, "nombre": "Supraumbral",  "pct_min": 80,  "pct_max": 95,  "fase_base": "HIT"},
+    {"z": 6, "nombre": "VO2 máx.",     "pct_min": 95,  "pct_max": 105, "fase_base": "HIT", "nota": "100% = p5min = pVO2máx"},
+    {"z": 7, "nombre": "Glucolítica",  "pct_min": 105, "pct_max": 150, "fase_base": "HIT"},
+    {"z": 8, "nombre": "Neuromuscular","pct_min": 150, "pct_max": 300, "fase_base": "HIT"}
+  ],
+  "fases_resumen": {
+    "LIT": "Z1-Z2 (y piso Z3 / Fat Max)",
+    "ThT": "Z3-Z4 (tempo / umbral)",
+    "HIT": "Z5-Z8 (supraumbral, VO2máx, glucolítica, neuromuscular)"
+  },
+  "marcadores_perfil": {
+    "de_campo": ["p5seg", "p30seg", "p1min (crono 1')", "p5min (crono 5' = 100% pVO2máx)", "p20min (crono 20' → FTP, opcional)", "CP + AWC (de varios cronos)"],
+    "de_laboratorio_seguimiento": ["pVO2máx", "VO2máx (mL/kg/min)", "VT1 / pVT1 (primer umbral)", "VT2 / pVT2 (segundo umbral)", "FC máx", "HRR"],
+    "aclaracion": "pVO2máx/pVT1/pVT2 del lab son para seguimiento; las ZONAS de entrenamiento salen del p5min de campo."
+  },
+  "tests_de_campo_protocolo": {
+    "dia_1": "p5seg + p30seg + p60seg (1') — potencia máxima / corta",
+    "dia_2": "crono 5' (→ pVO2máx / p5min) y crono 20' (→ FTP, cuando se toma)",
+    "nota": "protocolo de power profile en 2 días (está en ET)."
+  },
+  "criterio_de_nivel": {
+    "ciclismo": "pVO2máx",
+    "niveles": ["Inicial", "Intermedio", "Avanzado"]
+  },
+  "perfiles_de_ciclista": {
+    "lista": ["Esprinter", "Baja Cilindrada", "Persecucionista", "Contrarrelojista"],
+    "marcadores_discriminan": ["p5seg", "p1min", "p5min", "FTP"],
+    "uso": "ubicar el perfil (fuerte/débil por marcador) para elegir qué estímulo priorizar en cada período."
+  },
+  "baremo_0a10": {
+    "descripcion": "Puntúa 0-10 al ciclista en 5 ejes vs referencia (Hombres y Mujeres). Permite leer fortalezas/debilidades tras evaluar.",
+    "ejes": ["Esprint (W/kg p5seg)", "Potencia Glucolítica (W/kg p1min)", "p5min (W/kg)", "FTP (W/kg)", "%p5min en FTP (FTP/p5min)"],
+    "hombres": {
+      "escala_W_kg_puntuacion_10_a_0": {
+        "Esprint":        [25.2, 23.69, 22.18, 20.67, 19.16, 17.65, 16.14, 14.63, 13.12, 11.61, 10.1],
+        "Pot_Glucolitica":[11.5, 10.91, 10.32, 9.73, 9.14, 8.55, 7.96, 7.37, 6.78, 6.19, 5.6],
+        "p5min":          [7.6, 7.07, 6.54, 6.01, 5.48, 4.95, 4.42, 3.89, 3.36, 2.83, 2.3],
+        "FTP":            [6.4, 5.95, 5.5, 5.05, 4.6, 4.15, 3.7, 3.25, 2.8, 2.35, 1.9],
+        "pct_p5min_en_FTP":[90, 88, 86, 84, 82, 80, 78, 76, 74, 72, 70]
+      },
+      "nota": "fila 0 = puntuación 10 (superior); última = 0 (inferior). Incremento por punto: Esprint 1.51 · Glucolítica 0.59 · p5min 0.53 · FTP 0.45 · %FTP 2."
+    },
+    "mujeres": {
+      "escala_W_kg_puntuacion_10_a_0": {
+        "Esprint":        [19.4, 17.4, 16.4, 15.4, 14.4, 13.4, 12.4, 11.4, 10.4, 9.4, 8.4],
+        "Pot_Glucolitica":[9.3, 8.464, 8.045, 7.627, 7.209, 6.791, 6.373, 5.955, 5.536, 5.118, 4.7],
+        "p5min":          [6.7, 5.827, 5.391, 4.955, 4.518, 4.082, 3.645, 3.209, 2.773, 2.336, 1.9],
+        "FTP":            [5.7, 4.936, 4.555, 4.173, 3.791, 3.409, 3.027, 2.645, 2.264, 1.882, 1.5],
+        "pct_p5min_en_FTP":[90, 86.36, 84.55, 82.73, 80.91, 79.09, 77.27, 75.45, 73.64, 71.82, 70]
+      }
+    }
+  },
+  "modelos_de_zona_comparados": {
+    "nota": "la plantilla de seguimiento compara 4 modelos de zona lado a lado; el nuestro es EO (anclado a %p5min).",
+    "modelos": ["Allen/Coggan Modificado", "IEG", "EO", "Noruego"]
+  },
+  "mapeo_a_modelo_base_Z1_Z8": "las 8 zonas EO ya coinciden 1:1 con el modelo base Z1-Z8 del proyecto (Recuperación/Resistencia/Tempo/Umbral/Supraumbral/VO2máx/Glucolítica/Neuromuscular)."
+}

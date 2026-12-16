@@ -1,0 +1,100 @@
+{
+  "id": "ciclismo-eo-progresiones",
+  "titulo": "Ciclismo EO-IEG — Progresiones por zona",
+  "sistema": "Entrenamiento Óptimo (EO) / International Endurance Group (IEG)",
+  "disciplina": "ciclismo",
+  "fecha_guardado": "2026-12-16",
+  "fuentes": ["Progresiones_por_Zona_1.xlsm (coach)"],
+  "nota_coach": [
+    "Complementario #2 del sistema de ciclismo (el #1 es ciclismo-eo-sistema). Marco referencial de progresiones específicas POR ZONA sobre el cual trabajar. Tenerlo presente SIEMPRE que se trabaje ciclismo.",
+    "A diferencia del sistema (que sí divide por subniveles Inicial/Intermedio/Avanzado), estas progresiones NO están divididas por subnivel: son una escalera general de referencia por zona.",
+    "Intensidad anclada a % pVO2máx (crono 5') — coherente con ciclismo-eo-zonas. Se ignoraron las columnas de running (distancias en metros / %VAM) del archivo original (confirmado coach 2026-12-16): acá solo ciclismo.",
+    "Formato de cada escalón: S (series) × R (reps) × t (duración del rep) a %pVO2máx, con recuperación (micro entre reps, macro entre series) también en %pVO2máx y/o pasiva."
+  ],
+  "leyenda": {
+    "S": "series", "R": "reps por serie", "t": "duración del rep",
+    "pct_pVO2max": "intensidad del trabajo como fracción de pVO2máx (crono 5' = 1.0)",
+    "rec_micro": "recuperación entre reps", "rec_macro": "recuperación entre series",
+    "pct_rec": "intensidad de la recuperación activa (fracción de pVO2máx)",
+    "t_total": "tiempo total de la sesión (min) incluyendo recuperaciones"
+  },
+  "progresiones": {
+    "Z3_Tempo": {
+      "unidad_t": "min", "unidad_rec": "min",
+      "escalones": [
+        {"S":1,"R":4,"t":10,"t_trabajo":40,"pct_pVO2max":0.60,"rec_micro":5,"rec_macro":0,"pct_rec":0.5,"t_total":60},
+        {"S":1,"R":4,"t":12,"t_trabajo":48,"pct_pVO2max":0.60,"rec_micro":5,"rec_macro":0,"pct_rec":0.5,"t_total":68},
+        {"S":1,"R":4,"t":15,"t_trabajo":60,"pct_pVO2max":0.65,"rec_micro":5,"rec_macro":0,"pct_rec":0.5,"t_total":80},
+        {"S":1,"R":4,"t":18,"t_trabajo":72,"pct_pVO2max":0.65,"rec_micro":7,"rec_macro":0,"pct_rec":0.5,"t_total":100},
+        {"S":1,"R":4,"t":20,"t_trabajo":80,"pct_pVO2max":0.68,"rec_micro":8,"rec_macro":0,"pct_rec":0.5,"t_total":112},
+        {"S":1,"R":5,"t":20,"t_trabajo":100,"pct_pVO2max":0.70,"rec_micro":8,"rec_macro":0,"pct_rec":0.5,"t_total":140},
+        {"S":1,"R":6,"t":18,"t_trabajo":108,"pct_pVO2max":0.68,"rec_micro":8,"rec_macro":0,"pct_rec":0.5,"t_total":156},
+        {"S":1,"R":5,"t":22,"t_trabajo":110,"pct_pVO2max":0.68,"rec_micro":10,"rec_macro":0,"pct_rec":0.5,"t_total":160},
+        {"S":1,"R":4,"t":25,"t_trabajo":100,"pct_pVO2max":0.68,"rec_micro":10,"rec_macro":0,"pct_rec":0.5,"t_total":140},
+        {"S":1,"R":4,"t":30,"t_trabajo":120,"pct_pVO2max":0.68,"rec_micro":10,"rec_macro":0,"pct_rec":0.5,"t_total":160}
+      ]
+    },
+    "Z4_Umbral": {
+      "unidad_t": "min", "unidad_rec": "min",
+      "escalones": [
+        {"S":1,"R":6,"t":5,"t_trabajo":30,"pct_pVO2max":0.70,"rec_micro":2,"pct_rec":0.5,"t_total":42},
+        {"S":1,"R":8,"t":5,"t_trabajo":40,"pct_pVO2max":0.70,"rec_micro":2,"pct_rec":0.5,"t_total":56},
+        {"S":1,"R":9,"t":5,"t_trabajo":45,"pct_pVO2max":0.70,"rec_micro":2,"pct_rec":0.5,"t_total":63},
+        {"S":1,"R":6,"t":8,"t_trabajo":48,"pct_pVO2max":0.75,"rec_micro":2,"pct_rec":0.5,"t_total":60},
+        {"S":1,"R":5,"t":10,"t_trabajo":50,"pct_pVO2max":0.75,"rec_micro":4,"pct_rec":0.5,"t_total":70},
+        {"S":1,"R":4,"t":12,"t_trabajo":48,"pct_pVO2max":0.75,"rec_micro":4,"pct_rec":0.5,"t_total":64},
+        {"S":1,"R":5,"t":12,"t_trabajo":60,"pct_pVO2max":0.75,"rec_micro":4,"pct_rec":0.5,"t_total":80},
+        {"S":1,"R":4,"t":14,"t_trabajo":56,"pct_pVO2max":0.80,"rec_micro":5,"pct_rec":0.5,"t_total":76},
+        {"S":1,"R":4,"t":15,"t_trabajo":60,"pct_pVO2max":0.80,"rec_micro":5,"pct_rec":0.5,"t_total":80},
+        {"S":1,"R":1,"t":60,"t_trabajo":60,"pct_pVO2max":0.75,"rec_micro":0,"pct_rec":0.5,"t_total":60,"nota":"crono continuo 60' (race pace sostenible)"}
+      ]
+    },
+    "Z6_VO2max": {
+      "unidad_t": "min", "unidad_rec": "min",
+      "nota": "reps de 30\" a 3' (t en min: 0.5=30\")",
+      "escalones": [
+        {"S":2,"R":10,"t":0.5,"t_trabajo":10,"pct_pVO2max":0.95,"rec_micro":0.5,"rec_macro":5,"pct_rec":0.4,"t_total":30},
+        {"S":2,"R":10,"t":0.75,"t_trabajo":15,"pct_pVO2max":0.95,"rec_micro":1,"rec_macro":5,"pct_rec":0.4,"t_total":45},
+        {"S":3,"R":5,"t":1,"t_trabajo":15,"pct_pVO2max":0.95,"rec_micro":1.5,"rec_macro":5,"pct_rec":0.4,"t_total":52.5},
+        {"S":3,"R":6,"t":1,"t_trabajo":18,"pct_pVO2max":1.05,"rec_micro":1.5,"rec_macro":5,"pct_rec":0.4,"t_total":60},
+        {"S":2,"R":6,"t":1.5,"t_trabajo":18,"pct_pVO2max":1.05,"rec_micro":2,"rec_macro":5,"pct_rec":0.4,"t_total":52},
+        {"S":2,"R":7,"t":1.5,"t_trabajo":21,"pct_pVO2max":1.05,"rec_micro":2,"rec_macro":5,"pct_rec":0.4,"t_total":59},
+        {"S":2,"R":5,"t":2,"t_trabajo":20,"pct_pVO2max":1.05,"rec_micro":2,"rec_macro":5,"pct_rec":0.4,"t_total":50},
+        {"S":1,"R":10,"t":2,"t_trabajo":20,"pct_pVO2max":1.05,"rec_micro":2,"rec_macro":0,"pct_rec":0.4,"t_total":40},
+        {"S":2,"R":4,"t":2.5,"t_trabajo":20,"pct_pVO2max":1.00,"rec_micro":2.5,"rec_macro":5,"pct_rec":0.4,"t_total":50},
+        {"S":2,"R":4,"t":3,"t_trabajo":24,"pct_pVO2max":1.00,"rec_micro":2,"rec_macro":5,"pct_rec":0.4,"t_total":50}
+      ]
+    },
+    "Z7_Glucolitica": {
+      "unidad_t": "seg", "unidad_rec_micro": "seg", "unidad_rec_macro": "min",
+      "escalones": [
+        {"S":2,"R":5,"t":20,"t_trabajo_seg":200,"pct_pVO2max":1.05,"rec_micro":45,"rec_macro":4,"pct_rec":0.5},
+        {"S":2,"R":8,"t":20,"t_trabajo_seg":320,"pct_pVO2max":1.10,"rec_micro":45,"rec_macro":4,"pct_rec":0.5},
+        {"S":2,"R":10,"t":20,"t_trabajo_seg":400,"pct_pVO2max":1.15,"rec_micro":60,"rec_macro":5,"pct_rec":0.5},
+        {"S":3,"R":5,"t":30,"t_trabajo_seg":450,"pct_pVO2max":1.20,"rec_micro":90,"rec_macro":4,"pct_rec":0.5},
+        {"S":3,"R":6,"t":30,"t_trabajo_seg":540,"pct_pVO2max":1.25,"rec_micro":90,"rec_macro":4,"pct_rec":0.5},
+        {"S":2,"R":6,"t":45,"t_trabajo_seg":540,"pct_pVO2max":1.30,"rec_micro":120,"rec_macro":5,"pct_rec":0.5},
+        {"S":2,"R":8,"t":45,"t_trabajo_seg":720,"pct_pVO2max":1.35,"rec_micro":120,"rec_macro":5,"pct_rec":0.5},
+        {"S":3,"R":4,"t":60,"t_trabajo_seg":720,"pct_pVO2max":1.40,"rec_micro":120,"rec_macro":5,"pct_rec":0.5},
+        {"S":3,"R":3,"t":80,"t_trabajo_seg":720,"pct_pVO2max":1.45,"rec_micro":180,"rec_macro":6,"pct_rec":0.5},
+        {"S":2,"R":4,"t":90,"t_trabajo_seg":720,"pct_pVO2max":1.50,"rec_micro":180,"rec_macro":6,"pct_rec":0.5}
+      ]
+    },
+    "Z8_Neuromuscular": {
+      "unidad_t": "seg", "unidad_rec_micro": "seg", "unidad_rec_macro": "min",
+      "nota": "intensidad fija 150% pVO2máx (esfuerzos neuromusculares); progresa por duración/pausa.",
+      "escalones": [
+        {"S":2,"R":5,"t":5,"t_trabajo_seg":50,"pct_pVO2max":1.5,"rec_micro":45,"rec_macro":4,"pct_rec":0.5},
+        {"S":2,"R":6,"t":7,"t_trabajo_seg":84,"pct_pVO2max":1.5,"rec_micro":45,"rec_macro":4,"pct_rec":0.5},
+        {"S":2,"R":7,"t":10,"t_trabajo_seg":140,"pct_pVO2max":1.5,"rec_micro":60,"rec_macro":5,"pct_rec":0.5},
+        {"S":2,"R":8,"t":10,"t_trabajo_seg":160,"pct_pVO2max":1.5,"rec_micro":60,"rec_macro":4,"pct_rec":0.5},
+        {"S":1,"R":8,"t":15,"t_trabajo_seg":120,"pct_pVO2max":1.5,"rec_micro":120,"pct_rec":0.5},
+        {"S":1,"R":7,"t":20,"t_trabajo_seg":140,"pct_pVO2max":1.5,"rec_micro":180,"pct_rec":0.5},
+        {"S":1,"R":6,"t":25,"t_trabajo_seg":150,"pct_pVO2max":1.5,"rec_micro":240,"pct_rec":0.5},
+        {"S":1,"R":5,"t":30,"t_trabajo_seg":150,"pct_pVO2max":1.5,"rec_micro":300,"pct_rec":0.5},
+        {"S":1,"R":6,"t":30,"t_trabajo_seg":180,"pct_pVO2max":1.5,"rec_micro":300,"pct_rec":0.5},
+        {"S":1,"R":7,"t":30,"t_trabajo_seg":210,"pct_pVO2max":1.5,"rec_micro":300,"pct_rec":0.5}
+      ]
+    }
+  }
+}

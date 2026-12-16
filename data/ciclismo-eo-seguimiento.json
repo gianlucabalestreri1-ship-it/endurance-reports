@@ -1,0 +1,36 @@
+{
+  "id": "ciclismo-eo-seguimiento",
+  "titulo": "Ciclismo EO-IEG — Plantilla de seguimiento (perfil de potencia + valoraciones de laboratorio)",
+  "sistema": "Entrenamiento Óptimo (EO) / International Endurance Group (IEG)",
+  "disciplina": "ciclismo",
+  "fecha_guardado": "2026-12-16",
+  "fuentes": ["Plantilla - Seguimiento Hombres.xlsx (coach)"],
+  "nota_coach": [
+    "Plantilla para llevar un control A LO LARGO DEL TIEMPO del perfil de potencia y las valoraciones de laboratorio de cada ciclista, basado en los tests de campo (5seg/30seg/60seg + 5' + 20') + el test incremental de laboratorio.",
+    "Versión Hombres (existe la de Mujeres). El laboratorio es para SEGUIMIENTO longitudinal, NO para determinar zonas (las zonas salen del campo, ver ciclismo-eo-zonas).",
+    "Estructura de referencia: qué se trackea y con qué test. No se guardan datos de atletas acá (eso es sensible → va a su planilla/Drive)."
+  ],
+  "tests_que_alimentan": {
+    "campo_power_profile": "p5seg, p30seg, p60seg (día 1) + crono 5' (→pVO2máx/p5min) y crono 20' (→FTP) (día 2). CP/AWC de varios cronos.",
+    "lab_incremental": "pVO2máx, VO2máx (mL/kg/min, directa o indirecta), FC máx, HRR, VT1 (potencia/FC/RPE), VT2 (potencia/FC/RPE), duración.",
+    "lab_submaximo": "MLSS: 30' a potencia constante (mFTP) con lactato en min 10 y 30.",
+    "composicion_corporal": "masa corporal, muscular, adiposa; sumatorias/índices.",
+    "analitica": "Citológico, Ferritina, Testosterona, Cortisol, Vitamina D."
+  },
+  "hojas_de_seguimiento": {
+    "Seguimiento Power Profile": ["Fecha", "Test Nro", "Condición", "Masa corporal/muscular/adiposa", "pVO2máx (W y W/kg)", "VO2máx", "HRR", "FC máx", "AWC (kJ)", "p5seg/p30seg/p1min/p5min/p20min (W y W/kg)", "FTP (W y W/kg)", "CP (W y W/kg)", "FTP/p5min (%)"],
+    "Seguimiento Incremental": ["Fecha", "Test Nro", "Determinación VO2máx (directa/indirecta)", "masa corporal", "pVO2máx (W y W/kg)", "VO2máx", "HRR", "FC máx", "Duración", "Potencia/FC/RPE Primer Umbral (VT1)", "Potencia/FC/RPE Segundo Umbral (VT2)"],
+    "otras": ["Seguimiento Test Ahumada-Tur", "Seguimiento Comp Corp", "Seguimiento Analítica", "Baremo Hombres/Mujeres P.Profile", "CP (modelo Critical Power)", "Modelo Peronet-Thibault (curva potencia-tiempo)", "HIIT", "Competición", "Zonas (comparación de modelos de zona)"]
+  },
+  "modelos_de_zona_comparados_en_plantilla": {
+    "nota": "la hoja Zonas muestra 4 modelos lado a lado para una misma p5min; el del sistema es EO (anclado a %p5min).",
+    "modelos": ["Allen/Coggan Modificado", "IEG", "EO", "Noruego"],
+    "columnas_por_modelo": ["Potencia (mín/máx)", "FC", "% FC máx.", "RPE"],
+    "zonas_EO_confirmadas": "Recovery 0-40% · Endurance 40-60% · Tempo 60-70% · Umbral 70-80% · Supraumbral 80-95% · pVO2máx 95-105% · Glucolítica I 105-150% · Glucolítica II / Neuromuscular >150% (todo % de p5min)."
+  },
+  "modelos_de_potencia": {
+    "Critical_Power": "CP + AWC a partir de cronos (ej. 1', 5', 20'); potencia sostenible asintótica + reserva anaeróbica.",
+    "Peronet_Thibault": "curva potencia vs log(tiempo) para modelar el perfil de potencia-duración."
+  },
+  "baremo": "puntúa 0-10 el perfil (Esprint, Pot. Glucolítica, p5min, FTP, %p5min-en-FTP) vs referencia Hombres/Mujeres — ver ciclismo-eo-zonas (baremo_0a10)."
+}

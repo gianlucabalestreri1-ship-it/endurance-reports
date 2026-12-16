@@ -1,0 +1,103 @@
+{
+  "id": "ciclismo-eo-sistema",
+  "titulo": "Ciclismo EO-IEG — Sistema de entrenamiento (periodización anual + biblioteca de sesiones)",
+  "sistema": "Entrenamiento Óptimo (EO) / International Endurance Group (IEG)",
+  "disciplina": "ciclismo",
+  "fecha_guardado": "2026-12-16",
+  "fuentes": ["Sistema_de_Entrenamiento_EO-IEG.xlsx (coach)"],
+  "nota_coach": [
+    "Complementario #1 del sistema de ciclismo (el #2 es ciclismo-eo-progresiones). Tenerlo presente SIEMPRE que se trabaje ciclismo.",
+    "El archivo trae un calendario anual EJEMPLO de 12 mesos para un ciclista MTB-XCO con carreras argentinas (VAC, Pinto, C.Paz, Argentino XCO, Transmontana, Sta Rosa, Revancha, Tandil, La Falda). ESE CALENDARIO ES ESPECÍFICO de ese atleta/región y NO es mandato: cada ciclista compite distinto según su calendario y región.",
+    "Lo que SÍ es transversal y útil para todos: los LINEAMIENTOS GENERALES POR TIPO DE PERÍODO (Base / Específico / Competitivo / Transición) y por NIVEL (Inicial/Intermedio/Avanzado). Ubicar al ciclista en su fase según SUS carreras A y aplicar la dosis del tipo de período a su nivel.",
+    "Zonas e intensidades expresadas en el modelo base Z1-Z8 (ver ciclismo-eo-zonas: ancla %p5min)."
+  ],
+  "unidades_periodizacion": {
+    "jerarquia": ["Sesión", "Micro", "Meso", "Plan"],
+    "define_sesion": ["Deporte", "Especialidad", "Nivel", "Contenido", "Volumen", "Carga", "t-in-zone objetivo"],
+    "define_micro": ["Deporte", "Especialidad", "Nivel", "Contenido", "Volumen", "Carga", "TID (distribución intensidad)"],
+    "define_meso": ["Deporte", "Especialidad", "Perfil", "Nivel", "Contenido", "Volumen", "Carga", "TID"],
+    "define_plan": ["Deporte", "Especialidad", "Perfil", "Nivel", "Contenido", "Duración (semanas)", "Volumen", "Carga"]
+  },
+  "tipos_de_periodo": {
+    "Base Training": {
+      "objetivo": "volúmenes de entrenamiento altos; base oxidativa / Fat Max; techo Z2 - piso Z3.",
+      "volumen": "Alto",
+      "intensidad": "Baja → Baja/Intermedia",
+      "claves_semanales": "1 clave en Z3 (meso 1); 1-2 claves (meso 2), la intensidad depende del perfil. Iniciales: Fat Max + Z3. Contrarrelojistas/Baja Cilindrada: viable HIIT corto Z6. Sprinters con FTP baja: Z3-Z4 eventual.",
+      "hiit_tipo": "Reps en Z3 (meso 1) → Reps en Z4 (meso 2)",
+      "fuerza": "Circuito, foco core + ejercicios principales, 8-12 reps, subir carga/velocidad progresivo; corregir movilidad/disbalances.",
+      "nutricion": "Periodizar CHO; solo agua en el entreno a Fat Max; en el clave sí aumentar CHO (sobre todo si >FTP o Z6).",
+      "ergogenicos": "Cafeína (+ Beta-alanina al entrar trabajo intenso).",
+      "valoraciones": "Analítica al inicio del año. Primer diagnóstico al finalizar el base training (batería lab estandarizada + power profile en campo, protocolo ET en 2 días)."
+    },
+    "Específico": {
+      "objetivo": "tras ~8 sem de base, desarrollar pVO2máx con progresión controlada de Z6 (4-6 sem) — mejora significativa; en avanzados hasta 3 entrenos/sem (periodización por bloques). Luego mayor especificidad (Z5 / Race Pace).",
+      "volumen": "Intermedio → Alto",
+      "intensidad": "Alta",
+      "hiit_tipo": "Corto/Largo → Largo → Largo/Race Pace",
+      "fuerza": "Alta intensidad; cargas altas + alta velocidad; unilaterales; saltos por progresión (cajón → mayor dificultad).",
+      "nutricion": "Periodizar CHO (bajar en Z2, subir en claves); muchos entrenos solo agua; entrenar el intestino con CHO intra-esfuerzo en los clave.",
+      "ergogenicos": "Cafeína + Beta-alanina.",
+      "valoraciones": "A 8 sem de los primeros test: cronos de 5' y 20' o validación de FTP en lab; repetir analítica si el Doc lo indicó."
+    },
+    "Competitivo": {
+      "objetivo": "entrenar el RACE PACE (error recurrente no hacerlo); en avanzados programar la crono de 1h al mejor ritmo sostenible. Según perfil, volver a Z6/Z5 entre competencias priorizando CALIDAD sobre cantidad.",
+      "volumen": "Intermedio (Alto en picos)",
+      "intensidad": "Intermedia/Alta",
+      "hiit_tipo": "Race Pace (Z4/Race Pace)",
+      "taper": "1-2 semanas según la prueba.",
+      "fuerza": "Mantenimiento 1 sesión/sem 2-3 sem antes de la A; unilaterales, saltos, sprint específico (continuum RST → SIT al acercarse a pruebas A).",
+      "nutricion": "Periodizar CHO + entrenar intestino en los clave.",
+      "ergogenicos": "Cafeína + Beta-alanina."
+    },
+    "Transición": {
+      "objetivo": "recuperar frescura tras competencia A: 7-10 días sin alta intensidad (puede ser transición de 2 sem).",
+      "volumen": "Bajo",
+      "intensidad": "Intermedia",
+      "hiit_tipo": "Corto/Largo suave",
+      "fuerza": "Bajar intensidad; el atleta suele tomar días off y pierde sesiones → corta re-adaptación (2-4 sesiones) antes de volver a subir.",
+      "ergogenicos": "Descanso."
+    }
+  },
+  "volumen_horas_por_nivel_ejemplo_12mesos": {
+    "nota": "horas por mesociclo (~4 sem) del ejemplo MTB-XCO; referencia de magnitud, no mandato. Secuencia tipo: Base,Base,Específico,Específico,Competitivo,Transición,Específico,Específico,Competitivo,Competitivo,Competitivo,Transición.",
+    "Avanzado":   [60, "60-70", 50, 60, 50, 40, 50, 50, 60, 50, 50, 50],
+    "Intermedio": [50, "50-55", 45, 50, 45, 35, 45, 45, 50, 45, 45, 45],
+    "Inicial":    ["30-40", 40, 35, 40, 40, 30, 40, 40, 40, 40, 40, 40]
+  },
+  "intensidad_t_en_zona_por_sesion_por_nivel": {
+    "nota": "tiempo en zona objetivo por sesión clave, por nivel, según el estímulo del período.",
+    "Base_Z3": {"Avanzado": "Z3: 90 min", "Intermedio": "Z3: 75 min", "Inicial": "Z3: 45-60 min"},
+    "Base_Z4_Z6": {"Avanzado": "Z4: 60 min + Z6: 20 min (reps ≤1')", "Intermedio": "Z4: 45 min + Z6: 15 min (reps ≤1')", "Inicial": "Z4: 30 min + Z6: 15 min (reps ≤30\")"},
+    "Especifico_Z6": {"Avanzado": "Z6: 20-24 min (reps ≤2.5')", "Intermedio": "Z6: 16-20 min (reps ≤1.5')", "Inicial": "Z6: 14-16 min (reps ≤1')"},
+    "Especifico_Z5": {"Avanzado": "Z5: 40-50 min (reps ≤12')", "Intermedio": "Z5: 30-40 min (reps ≤10')", "Inicial": "Z5: 20-30 min (reps ≤5-8')"},
+    "Competitivo_Z4_RacePace": {"Avanzado": "Z4/Race Pace: 60-90 min (reps ≤60')", "Intermedio": "Z4/Race Pace: 45-60 min (reps ≤20')", "Inicial": "Z4/Race Pace: 30-45 min (reps ≤15')"}
+  },
+  "metricas_por_deporte_ciclismo": ["Velocidad", "RPE", "FC", "Potencia", "Distancia", "Tiempo", "IF", "NP", "Gasto Energético", "Desnivel Acumulado", "Cadencia"],
+  "valoraciones_catalogo": {
+    "analitica": ["Citológico", "Ferritina", "Testosterona", "Cortisol", "Vitamina D"],
+    "lab": "batería estandarizada + incremental (MLSS: 30' a potencia constante con lactato en min 10 y 30) — SOLO seguimiento, no define zonas.",
+    "campo": "power profile en 2 días (ver ciclismo-eo-zonas).",
+    "estrategias_nutricionales_avanzadas": ["Zero cals / only water rides", "Entreno en ayunas", "Bloques con baja concentración de glucógeno muscular", "Trabajo a intensidad Fat Max"]
+  },
+  "biblioteca_sesiones_bike": {
+    "nota": "sesiones HIIT estructuradas por NIVEL × PROGRESIÓN (1→2→3). Series(S)×Reps(R)×Duración, densidad (trabajo:recuperación), t-en-zona y carga (sRPE/IF/TRIMP/TSS/ECOS). Volumen total de sesión en min. Pausa activa en Z2, calentamiento ~20' Z1.",
+    "Z5_HIIT_Largo": {
+      "zona": 5,
+      "progresiones": {
+        "Inicial":    [{"S":1,"R":4,"dur_min":4,"dens":1.0,"sRPE":4,"IF":0.75,"vol_min":105},{"S":1,"R":5,"dur_min":4.5,"dens":1.125,"sRPE":4,"IF":0.75,"vol_min":105},{"S":1,"R":5,"dur_min":5,"dens":1.25,"sRPE":4,"IF":0.75,"vol_min":105}],
+        "Intermedio": [{"S":1,"R":4,"dur_min":5,"dens":1.0,"sRPE":5,"IF":0.77,"vol_min":120},{"S":1,"R":4,"dur_min":6,"dens":1.5,"sRPE":5,"IF":0.77,"vol_min":120},{"S":1,"R":4,"dur_min":7,"dens":1.75,"sRPE":5,"IF":0.77,"vol_min":120}],
+        "Avanzado":   [{"S":1,"R":4,"dur_min":7,"dens":1.4,"sRPE":6,"IF":0.78,"vol_min":150},{"S":1,"R":4,"dur_min":8,"dens":2.0,"sRPE":6,"IF":0.80,"vol_min":150},{"S":1,"R":5,"dur_min":8,"dens":2.0,"sRPE":6,"IF":0.82,"vol_min":150}]
+      }
+    },
+    "Z6_HIIT_Corto": {
+      "zona": 6,
+      "progresiones": {
+        "Inicial":    [{"S":3,"R":8,"dur_seg":30,"dens":0.5,"sRPE":4,"IF":0.75,"vol_min":105},{"S":3,"R":10,"dur_seg":30,"dens":0.5,"sRPE":4,"IF":0.75,"vol_min":105},{"S":3,"R":12,"dur_seg":30,"dens":1.0,"sRPE":4,"IF":0.75,"vol_min":105}],
+        "Intermedio": [{"S":3,"R":10,"dur_seg":30,"dens":0.5,"sRPE":5,"IF":0.77,"vol_min":120},{"S":3,"R":12,"dur_seg":30,"dens":1.0,"sRPE":5,"IF":0.77,"vol_min":120},{"S":3,"R":14,"dur_seg":30,"dens":1.0,"sRPE":5,"IF":0.77,"vol_min":120}],
+        "Avanzado":   [{"S":3,"R":12,"dur_seg":30,"dens":1.5,"sRPE":6,"IF":0.78,"vol_min":150},{"S":3,"R":14,"dur_seg":30,"dens":1.5,"sRPE":6,"IF":0.78,"vol_min":150},{"S":3,"R":16,"dur_seg":30,"dens":2.0,"sRPE":6,"IF":0.78,"vol_min":150}]
+      }
+    },
+    "aclaracion": "el archivo trae más variantes (reps de 1' en Z6, HIIT Largo en series de 1.5-2.5' Z6). La escalera fina por zona vive en ciclismo-eo-progresiones; acá queda el molde de sesión con carga."
+  }
+}
