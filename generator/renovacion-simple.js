@@ -103,13 +103,16 @@ function microTable(mc){
 function anaB(d){
   const a=lookupAna(d.athlete);
   if(!a) return `<p class="mut">Análisis pendiente (lo completo si el formato te cierra).</p>`;
-  const row=(lab,v)=>v?`<div class="ar"><div class="al">${lab}</div><div class="av">${esc(v).replace(/\n/g,"<br>")}</div></div>`:"";
   const join=(...xs)=>xs.filter(Boolean).join("\n");
-  return row("Objetivo / carreras",a.objetivo)
-    +row("Qué hizo este mes",join(a.km,a.mes))
-    +row("Próximo paso",join(a.paso,a.estimulos))
-    +(a.microciclo?microTable(a.microciclo):row("Microciclo recomendado",a.micro))
-    +row("Qué comunicarle",a.comunicar);
+  const rows=[];
+  const R=(lab,v,raw)=>{if(!v)return;const cell=raw?v:esc(v).replace(/\n/g,"<br>");rows.push(`<tr><th>${lab}</th><td>${cell}</td></tr>`);};
+  R("Objetivo / carreras",a.objetivo);
+  R("Qué hizo este mes",join(a.km,a.mes));
+  R("Próximo paso",join(a.paso,a.estimulos));
+  if(a.microciclo)R("Microciclo recomendado",microTable(a.microciclo),true);
+  else R("Microciclo recomendado",a.micro);
+  R("Qué comunicarle",a.comunicar);
+  return `<table class="ana"><tbody>${rows.join("")}</tbody></table>`;
 }
 function groupBlock(u){
   const G=(ANA.__grupos||{})[u.title]||{};
@@ -193,6 +196,11 @@ table.ex thead th{background:#f2f2f2;font-weight:700;text-align:center}
 th.wk{width:58px;background:#f8f8f8;font-weight:700;color:#333;text-align:center;font-size:12px}
 .sx{margin:0 0 6px}.sx:last-child{margin:0}.st{font-weight:600}.dt{color:#222}.bl{margin:1px 0}
 .ar{display:flex;gap:10px;margin:0 0 7px}.al{flex:0 0 150px;font-weight:700;color:#333;font-size:12px}.av{flex:1}
+table.ana{border-collapse:collapse;width:100%;font-size:13px;margin:2px 0}
+table.ana th{width:158px;text-align:left;vertical-align:top;background:#eef2f7;color:#1f3a5f;font-weight:700;font-size:12px;border:1px solid #cbd3dc;padding:7px 9px;line-height:1.35}
+table.ana td{vertical-align:top;border:1px solid #cbd3dc;padding:7px 10px;color:#1a2430}
+table.ana td .micro{margin:0}
+@media(max-width:640px){table.ana th{width:110px}}
 .micro{margin:9px 0 2px}
 .microt{font-weight:700;color:#1f3a5f;font-size:12.5px;margin-bottom:4px}
 table.mc{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}
