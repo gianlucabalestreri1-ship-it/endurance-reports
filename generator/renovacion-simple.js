@@ -158,6 +158,24 @@ for(const t of Object.keys(byTitle)){const members=byTitle[t];
 // orden por URGENCIA: vencidos primero (más vencido arriba), luego por vencer (más cercano arriba)
 units.sort((a,b)=>b.urg-a.urg || String((a.f||a.members[0]).athlete).localeCompare(String((b.f||b.members[0]).athlete),"es"));
 
+// ---- shell: índice de triage + panel de UN atleta + modo foco ----
+function statsOf(d){let due=0,exec=0,pain=false;for(const m of (d.micros||[]))for(const s of (m.sessions||[])){if(s.strength)continue;if(s.painClass==="active")pain=true;if(s.due&&!s.future){due++;if(s.executed)exec++;}}return{adh:due?Math.round(exec/due*100):null,pain};}
+units.forEach((u,i)=>{u.id="u"+i;});
+const indexItems=units.map(u=>{
+  const g=u.type==="group";
+  const f=u.f||u.members[0];
+  const name=g?(u.titleRaw||"Grupo"):String(f.athlete).trim();
+  const od=u.urg;
+  const urg=od<=-9999?"":(od>0?`<span class="ic ov">venc ${od}d</span>`:od===0?`<span class="ic ov">hoy</span>`:`<span class="ic">en ${-od}d</span>`);
+  const st=g?null:statsOf(f);
+  let adhChip="";if(st&&st.adh!=null){const cl=st.adh>=80?"a-hi":st.adh>=50?"a-mid":"a-lo";adhChip=`<span class="ic ${cl}">${st.adh}%</span>`;}
+  const painChip=(st&&st.pain)?'<span class="ic pn">molestia</span>':"";
+  const cnt=g?`<span class="ic">${u.members.length} atl</span>`:"";
+  const key=g?("grp:"+name):name;
+  return `<li class="ixli" data-ov="${od>0?1:0}" data-pain="${(st&&st.pain)?1:0}"><button class="ix" data-tgt="${u.id}"><span class="ixn">${g?"👥 ":""}${esc(name)}</span><span class="ixc">${urg}${adhChip}${cnt}${painChip}</span></button><input type="checkbox" class="dn" data-key="${esc(key)}" title="marcar decidido"></li>`;
+}).join("");
+const panelHtml=units.map(u=>`<article class="unit" id="${u.id}">`+(u.type==="group"?groupBlock(u):block(u.f))+`</article>`).join("\n");
+
 const css=`*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
 .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:19px;margin:0 0 16px;border-bottom:2px solid #111;padding-bottom:6px}
@@ -197,12 +215,60 @@ table.vt th,table.vt td{border:1px solid #cbd3dc;padding:3px 10px;text-align:cen
 table.vt thead th{background:#eef2f7;color:#1f3a5f;font-weight:700}
 th.vk{background:#f8f8f8;text-align:left;font-weight:700;color:#333}
 .volnote{color:#333;font-size:12px;margin-top:4px}
-@media(max-width:640px){.ar{flex-direction:column;gap:1px}.al{flex-basis:auto}table.ex,table.mc{font-size:11px}}`;
+@media(max-width:640px){.ar{flex-direction:column;gap:1px}.al{flex-basis:auto}table.ex,table.mc{font-size:11px}}
+#app{display:flex;max-width:1280px;margin:0 auto;align-items:flex-start}
+#index{flex:0 0 274px;position:sticky;top:0;max-height:100vh;overflow:auto;border-right:1px solid #e3e3e3;padding:14px 10px 50px;background:#fafbfc}
+#panel{flex:1;min-width:0;max-width:1000px;padding:14px 24px 80px}
+body.focus #index{display:none}
+.ihead{font-size:16px;font-weight:800;color:#1f3a5f;padding:0 4px 8px;border-bottom:2px solid #1f3a5f;margin-bottom:8px}
+.ihead .icount{font-size:11px;font-weight:600;color:#777;margin-left:6px}
+.filters{display:flex;gap:4px;margin:0 2px 8px}
+.flt{font:600 11px sans-serif;border:1px solid #cdd5de;background:#fff;color:#44525f;border-radius:12px;padding:3px 9px;cursor:pointer}
+.flt.on{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+.ixul{list-style:none;margin:0;padding:0}
+.ixli{display:flex;align-items:center;gap:4px;border-bottom:1px solid #eef0f2}
+.ixli.sel{background:#e9f0f8}
+.ixli.done .ixn{text-decoration:line-through;color:#aab}
+.ix{flex:1;min-width:0;text-align:left;background:none;border:0;cursor:pointer;padding:7px 5px;font:inherit;color:#1a2430}
+.ixn{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ixc{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.ic{font-size:10px;font-weight:700;color:#55606c;background:#eceff2;border-radius:4px;padding:1px 5px}
+.ic.ov{background:#c0392b;color:#fff}
+.ic.a-hi{background:#e3f3e8;color:#1f7a3d}.ic.a-mid{background:#fff3da;color:#8a6500}.ic.a-lo{background:#fde3df;color:#b23}
+.ic.pn{background:#f3e3fb;color:#7b2fb0}
+.dn{flex:0 0 auto;margin:0 4px;width:15px;height:15px;cursor:pointer}
+.pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #e3e3e3;margin:-14px -24px 12px;padding:8px 24px}
+#cnt{font-weight:800;color:#1f3a5f;font-size:14px}
+.pbar .hint{color:#99a2ab;font-size:11px}
+#focusBtn{margin-left:auto;font:600 12px sans-serif;border:1px solid #1f3a5f;background:#fff;color:#1f3a5f;border-radius:6px;padding:4px 12px;cursor:pointer}
+body.focus #focusBtn{background:#1f3a5f;color:#fff}
+.unit{display:none}.unit.active{display:block}
+.unit .at{margin:0;border-bottom:none}
+.unit .athead{margin-top:4px}
+@media print{#index{display:none}.pbar{display:none}.unit{display:block!important;page-break-after:always}#panel{max-width:none}}
+@media(max-width:820px){#app{flex-direction:column}#index{flex-basis:auto;position:static;max-height:260px;width:100%;border-right:0;border-bottom:1px solid #e3e3e3}}`;
 
+const script=`<script>(function(){
+var pu=[].slice.call(document.querySelectorAll('#panel .unit'));
+var items=[].slice.call(document.querySelectorAll('#index .ixli'));
+function idxOf(id){for(var k=0;k<pu.length;k++)if(pu[k].id===id)return k;return 0;}
+var cur=0;
+function show(i){i=Math.max(0,Math.min(pu.length-1,i));pu.forEach(function(u,k){u.classList.toggle('active',k===i);});items.forEach(function(it,k){it.classList.toggle('sel',k===i);});cur=i;var pc=document.getElementById('cnt');if(pc)pc.textContent=(i+1)+' / '+pu.length;if(items[i])items[i].scrollIntoView({block:'nearest'});var p=document.getElementById('panel');if(p)p.scrollTop=0;window.scrollTo(0,0);}
+document.querySelectorAll('#index .ix').forEach(function(b){b.addEventListener('click',function(){show(idxOf(b.getAttribute('data-tgt')));});});
+document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='j'){show(cur+1);e.preventDefault();}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='k'){show(cur-1);e.preventDefault();}else if(e.key==='f'){document.body.classList.toggle('focus');}});
+var fb=document.getElementById('focusBtn');if(fb)fb.addEventListener('click',function(){document.body.classList.toggle('focus');});
+document.querySelectorAll('.flt').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.flt').forEach(function(x){x.classList.remove('on');});b.classList.add('on');var f=b.getAttribute('data-f');items.forEach(function(it){var ok=f==='all'||(f==='ov'&&it.getAttribute('data-ov')==='1')||(f==='pain'&&it.getAttribute('data-pain')==='1');it.style.display=ok?'':'none';});});});
+try{document.querySelectorAll('.dn').forEach(function(c){var k='renov-done:'+c.getAttribute('data-key');if(localStorage.getItem(k)==='1'){c.checked=true;c.closest('.ixli').classList.add('done');}c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0');}catch(e){}c.closest('.ixli').classList.toggle('done',c.checked);});});}catch(e){}
+show(0);
+})();</script>`;
 const html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renovación (simple)</title><style>${css}</style></head><body><div class="wrap">
-<h1>Renovación — ${files.length} atletas</h1>
-${units.map(u=>u.type==="group"?groupBlock(u):block(u.f)).join("\n")}
-</div></body></html>`;
+<title>Renovación (simple)</title><style>${css}</style></head><body>
+<div id="app">
+<aside id="index"><div class="ihead">Renovación<span class="icount">${files.length} atletas</span></div>
+<div class="filters"><button class="flt on" data-f="all">Todos</button><button class="flt" data-f="ov">Vencidos</button><button class="flt" data-f="pain">Molestia</button></div>
+<ul class="ixul">${indexItems}</ul></aside>
+<main id="panel"><div class="pbar"><span id="cnt"></span><span class="hint">← → cambia de atleta · f = foco</span><button id="focusBtn">Foco</button></div>
+${panelHtml}</main>
+</div>${script}</body></html>`;
 fs.writeFileSync(DIR+"/Renovacion-Simple.html",html);
 console.log("OK -> report/Renovacion-Simple.html |",files.length,"atletas |",html.length,"bytes");
