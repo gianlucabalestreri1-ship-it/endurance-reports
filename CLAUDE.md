@@ -692,6 +692,13 @@ Reyes `1PU3bQ_t75m5gjOZ3AdGZa_TSgVFhwzT8`, Martin Sueta `1RFdIHPn1L5OXrXiT65FAaE
   apagar el motor aeróbico, velocidad, sets&reps, extensión) y MATRIZ DE DECISIÓN (elegir 2 métodos por la debilidad del atleta).
   Mapeado a Z1-Z8, RE-CALIBRAR por distancia (ejemplos a 5K 5:00/milla). OJO: transcripción IA. Para recreacionales respetar el
   principio con dosis baja (cruzar con `magness-amateur-volumen-limitado`)),
+  **`magness-no-responders-estancamiento`** (masterclass de Magness 'There Are No Non-Responders' — YouTube, cargada 2026-12-21:
+  framework DIAGNÓSTICO de estancamientos. Tesis 'la dosis hace al veneno' (Montero & Lundby 2017: los 'no-respondedores' caen a
+  0% al sumar volumen) → 4 causas reales (dosis insuficiente · estímulo agotado · dirección equivocada · fatiga que enmascara el
+  fitness, Banister) y 4 PROTOCOLOS (1 más volumen aeróbico sostenido 4-6 sem tipo Lydiard · 2 empujar intensidad progresiva ·
+  3 cambiar el estímulo manipulando pausa/longitud/macro-series · 4 dirección OPUESTA = 'kink in the pipe', el cuello de botella
+  se desplaza → PUSH↔PULL + refresh period 7-10 días). + MATRIZ de diagnóstico por síntoma. Mapeado a Z1-Z8. OJO: transcripción
+  IA. Para recreacionales el protocolo #1 (volumen) suele ser el de mayor retorno y el más desatendido),
   **`magness-amateur-volumen-limitado`** (masterclass de Magness para AMATEURS con <50 millas/80 km semanales —
   cargada 2026-11-16: el coach lo marca como **EL SISTEMA QUE YA USA** con mejoras, y aplica a la MAYORÍA de sus
   atletas. Diagnóstico de 3 restricciones reales (lesión/tolerancia tisular · tiempo/estilo de vida · carga

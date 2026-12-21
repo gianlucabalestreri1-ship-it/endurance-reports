@@ -1,0 +1,64 @@
+{
+  "id": "magness_no_responders_estancamiento",
+  "titulo": "Diagnóstico de 'no-responders' y ruptura de estancamientos — Steve Magness",
+  "fuente": "Steve Magness — 'There Are No Non-Responders (You're Just Training Wrong)' (YouTube: youtube.com/watch?v=CwiVfAAK2YI). Transcripción asistida por IA (Gemini, PUEDE contener errores). Sin imágenes adjuntas (queda la URL).",
+  "aviso": "Redacción IA sobre el video → verificar datos/estructuras ante dudas. Es el framework DIAGNÓSTICO: por qué un atleta se estanca y qué intervención toca. Complementa `magness-umbral-lactato` (PUSH/PULL), `magness-diseno-sesiones-4-metodos` (cómo evolucionar la sesión) y `magness-periodizacion-masterclass` (el mapa). Todo en modelo base Z1-Z8.",
+  "uso": "Cuando un atleta 'no mejora' / está estancado: NO aceptar la etiqueta de 'no-responder'. Auditar 4 variables y elegir la intervención. Base de decisión directa para feedback y renovación (detectar el estancamiento + qué palanca).",
+  "premisa_no_hay_no_responders": {
+    "mito": "Estudios clásicos (HERITAGE Family Study) sugerían que ~20% (1 de cada 5) son 'no-respondedores' al entrenamiento de resistencia/intensidad/altitud.",
+    "evidencia": "Montero & Lundby 2017 (J Physiol): 6 semanas, volúmenes 60-300 min/sem. No-respondedores iniciales: 60 min/sem → 69%; 120 min/sem → 40%; 4-5 sesiones/sem (~300 min) → 0%. Intervención: a los no-respondedores se les sumaron 2 sesiones (+120 min/sem) por otras 6 semanas → la tasa cayó a 0%: TODOS mejoraron.",
+    "tesis": "'La dosis hace al veneno'. No existen los no-respondedores reales; existe: (1) DOSIS insuficiente (no se llega al umbral mínimo de adaptación); (2) ESTÍMULO incorrecto (el cuerpo ya se adaptó a esa señal); (3) DIRECCIÓN equivocada (se golpea un sistema que ya no es el cuello de botella); (4) FATIGA/sobreentrenamiento (modelo Fitness-Fatiga de Banister: SÍ ganó forma, pero la fatiga acumulada la enmascara)."
+  },
+  "protocolos_intervencion": {
+    "1_mas_volumen_sostenido": {
+      "cuando": "Novatos/intermedios/amateurs con bajo kilometraje (ej. maratonistas de ~3:00h que promedian 40-50 millas/64-80 km por restricciones laborales/familiares — datos Strava/Muniz-Pumares 2025). Ese volumen mantiene la forma pero rara vez rompe un techo de resistencia.",
+      "accion": "Ventana sostenida de 4-6 semanas dedicada a elevar el volumen aeróbico total (enfoque Lydiard).",
+      "analogia": "Los grandes saltos de nivel en juveniles rara vez pasan haciendo series intensas, sino en el VERANO, cuando tienen tiempo de acumular millas sostenidas.",
+      "mapeo": "[≈ base Z1-Z3, subir volumen · cruzar con Roces `progresion-volumen-anual` como rumbo, progresar DESDE donde está]"
+    },
+    "2_empujar_intensidad": {
+      "logica": "Un entrenamiento repetido sin evolución deja de ser estímulo y pasa a MANTENIMIENTO (ej. siempre 10x200 en 35\" con 200 trote).",
+      "referencia": "Franz Stampfl con Bannister (40s-50s): otoño arrancó 10x400 en 70\", sobrecargó progresivo a 60-61\", metió descarga, volvió y corrió los 10x400 por DEBAJO de 60\" (~3' rec).",
+      "advertencia": "Subir la velocidad es SOLO UNA perilla. Seguir intentando correr siempre más rápido suele llevar a un muro → por eso existen los protocolos 3 y 4."
+    },
+    "3_cambiar_el_estimulo": {
+      "idea": "Si golpeás siempre 'la misma puerta de adaptación' no exprimís más. En vez de solo bajar el tiempo de las series, manipular otras variables:",
+      "A_recuperacion": {
+        "acortar_pausa": "Arrancar la rep siguiente con menos disipación de fatiga → más carga aeróbica; con pausas largas la FC y el VO2 caen y el PCr/anaeróbico se recarga del todo, perdiendo tiempo en 'revolucionar' el motor aeróbico de nuevo. Con pausa corta el atleta cabalga la línea del VO2máx. SEÑAL DE ALERTA: si se acorta demasiado o arranca muy rápido, las últimas reps colapsan (aeróbico no sostiene, anaeróbico agotado).",
+        "cambiar_tipo": "Parado → trote suave → steady (alternancias de Canova / flux). Referencia Bowerman/Dellinger: en vez de 200 rápido + 200 trote lento, 200 en 30\" recuperando 200 a ritmo exigente (40\")."
+      },
+      "B_extender_rep": "Mismo ritmo objetivo, intervalo más largo: de 400 en 75\" a 500 al mismo ritmo (75\"/400). El objetivo ya no es más rápido sino SOSTENER el ritmo más tiempo (resistencia específica).",
+      "C_macro_series": "Cuando el salto directo (10x400 → 10x500) es muy agresivo, fragmentar: 3x(4x400) desc corto ~1' + 1 vuelta suave entre macro-series → evoluciona a 2x(6x400) (mismo volumen, menos macro-pausas). Sube volumen sin perder intensidad.",
+      "nota": "Es el mismo set de palancas de CLAUDE.md §0.1 (progresión del HIT: dosis/reps · frecuencia · reps más largas a misma intensidad · bajar la pausa) y de `magness-diseno-sesiones-4-metodos`."
+    },
+    "4_direccion_opuesta_kink_in_the_pipe": {
+      "modelo": "El rendimiento es una tubería de varios sistemas (VO2máx, mitocondrias, capilares, velocidad neuromuscular, tolerancia anaeróbica). El factor limitante (cuello de botella) NO es estático: se DESPLAZA con el entrenamiento. Si destapás el cuello aeróbico con una gran base, el agua ahora choca contra un NUEVO cuello en el extremo opuesto (velocidad/reserva neuromuscular).",
+      "escenarios": {
+        "exceso_aerobico": "Base grande / doble umbral controlado y se siente 'diésel', sin chispa → INTERVENCIÓN: el lado opuesto — cuestas cortas (sprints), 200 de ritmo (rhythm 200s) a ritmo milla o más rápido, resistencia a la velocidad. Suele destrabar de inmediato.  [≈ meter Z7-Z8]",
+        "exceso_intenso": "Muchas semanas de series intensas/VO2 y se estancó o quemado → INTERVENCIÓN: REFRESH PERIOD de 7-10 días de aeróbico de gama alta (rodajes largos, buen volumen, umbral/tempo controlado, progresivos) para ABSORBER el trabajo intenso y gatillar el salto.  [≈ volver a Z1-Z4]"
+      },
+      "tie_in": "Es exactamente el PUSH ↔ PULL de `magness-umbral-lactato`: si abusó de un lado, cambiar la dirección de la fuerza. Y el 'refresh period' = permitir que la fatiga del modelo Banister se disipe para expresar el fitness."
+    }
+  },
+  "matriz_diagnostico": [
+    "Amateur/intermedio estancado con bajo km (<60-80k en maratón) → DOSIS insuficiente → bloque 4-6 sem subiendo volumen aeróbico.",
+    "Hace las mismas series al mismo ritmo hace meses sin mejorar → ESTÍMULO agotado (pasó a mantenimiento) → manipular pausa/longitud/macro-series (o subir intensidad progresiva).",
+    "Las reps se sienten fáciles pero se derrumba en la 2ª mitad de la carrera → falta EXTENSIÓN específica / aeróbico en fatiga → alargar reps a mismo ritmo (400→500) o acortar/activar la pausa.",
+    "Entrenó duro semanas y ahora se siente pesado, ritmos peores → FATIGA enmascara el fitness (Banister) → descarga breve o PACIENCIA para asimilar.",
+    "Meses de base/umbral y se siente 'diésel' sin chispa → el kink se movió al lado NEUROMUSCULAR → dirección opuesta: cuestas cortas, 200 rítmicos, velocidad controlada.",
+    "Muchas semanas de series anaeróbicas/VO2, estancado/quemado → el kink se movió a la ABSORCIÓN aeróbica → refresh period 7-10 días de volumen + largos + umbral/tempo suave."
+  ],
+  "instrucciones_para_programar": [
+    "1. NUNCA aceptar 'no-responder': si el atleta 'no mejora', auditar 4 variables — (a) volumen/dosis semanal, (b) estancamiento del estímulo en las claves, (c) fatiga acumulada que enmascara el fitness, (d) dirección del entrenamiento vs los últimos meses.",
+    "2. Priorizar cambios de RESTRICCIÓN antes que solo 'correr más rápido': ofrecer al menos una opción de recuperación (acortar/activar), extensión o macro-series.",
+    "3. Aplicar el KINK IN THE PIPE: preguntar qué enfatizó el atleta las últimas 6-12 semanas para sugerir un bloque de dirección OPUESTA o un refresh de 7-10 días.",
+    "4. PACIENCIA biológica: si la carga y la dirección son correctas pero el estímulo lleva < 4-6 semanas aplicado, sostenerlo y dar tiempo de adaptación antes de cambiar todo.",
+    "5. Para RECREACIONALES (la mayoría): el protocolo #1 (más volumen sostenido) suele ser el de mayor retorno y el más desatendido; respetar dosis tolerable (cruzar `magness-amateur-volumen-limitado`)."
+  ],
+  "mapeo_modelo_base": {
+    "mas volumen aerobico sostenido": "Z1-Z3 (protocolo 1)",
+    "empujar intensidad / cambiar estimulo": "la zona de la clave (Z4-Z6 según sesión) manipulando pausa/longitud/densidad",
+    "direccion opuesta — lado velocidad": "Z7-Z8 (cuestas cortas, 200 rítmicos)",
+    "refresh period — lado aerobico": "Z1-Z4 (largos, volumen, umbral/tempo controlado)"
+  }
+}
