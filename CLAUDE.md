@@ -683,6 +683,15 @@ Reyes `1PU3bQ_t75m5gjOZ3AdGZa_TSgVFhwzT8`, Martin Sueta `1RFdIHPn1L5OXrXiT65FAaE
   con puentes, regla del 60-70% de MANTENIMIENTO, y criterios de ajuste por feedback (70-80% acierto). Es el 'CÓMO' arma el
   macrociclo por especificidad; RE-MAPEAR por distancia, no copiar los ritmos de 5K. Fotos del pizarrón = original en Drive.
   OJO: transcripción asistida por IA → verificar contra las fotos),
+  **`magness-diseno-sesiones-4-metodos`** (masterclass de Magness 'Workout Design' — YouTube, cargada 2026-12-21: el COMPLEMENTO
+  operativo del anterior — cómo EVOLUCIONAR una sesión en el tiempo, no la sesión aislada ('no buscar la sesión mágica = oro de
+  tontos'; el entrenamiento es un estímulo que muta al adaptarse). Los 4 MÉTODOS de progresión con sus escaleras exactas:
+  **Bottom-Up** (corto a ritmo meta → alargar, para EXTENDER), **Top-Down/Bridging** (volumen a ritmo lento → acelerar, puente
+  desde lo aeróbico, para los de base fuerte), **Alternancias** (Canova: ritmo meta / steady continuo sin pausa, para 10K-Cross
+  y foco), **Blends & Combos** (dos ritmos en una sesión, para romper estancamientos). + manipulación de variables (pausa/PCr vs
+  apagar el motor aeróbico, velocidad, sets&reps, extensión) y MATRIZ DE DECISIÓN (elegir 2 métodos por la debilidad del atleta).
+  Mapeado a Z1-Z8, RE-CALIBRAR por distancia (ejemplos a 5K 5:00/milla). OJO: transcripción IA. Para recreacionales respetar el
+  principio con dosis baja (cruzar con `magness-amateur-volumen-limitado`)),
   **`magness-amateur-volumen-limitado`** (masterclass de Magness para AMATEURS con <50 millas/80 km semanales —
   cargada 2026-11-16: el coach lo marca como **EL SISTEMA QUE YA USA** con mejoras, y aplica a la MAYORÍA de sus
   atletas. Diagnóstico de 3 restricciones reales (lesión/tolerancia tisular · tiempo/estilo de vida · carga

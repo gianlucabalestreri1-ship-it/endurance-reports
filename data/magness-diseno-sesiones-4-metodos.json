@@ -1,0 +1,110 @@
+{
+  "id": "magness_diseno_sesiones_4_metodos",
+  "titulo": "Diseño y progresión de sesiones — Masterclass de Steve Magness (Bottom-Up / Top-Down / Alternancias / Blends & Combos)",
+  "fuente": "Steve Magness — 'Workout Design Masterclass: Top-Down, Bottom-Up, Alternations & Blends' (YouTube: youtube.com/watch?v=Z5hHRE4w_zU). Transcripción asistida por IA (Gemini, PUEDE contener errores). Eje de los ejemplos: 5K a 5:00/milla (75\"/400m). Sin fotos adjuntas (no hay original visual que subir; queda la URL).",
+  "aviso": "Redacción IA sobre el video → verificar ritmos/estructuras ante dudas. Es el COMPLEMENTO operativo de `magness-periodizacion-masterclass` (ese arma el MAPA del macrociclo; este dice cómo EVOLUCIONAR una sesión en el tiempo). Todo se expresa en el modelo base Z1-Z8 y se RE-MAPEA por distancia/nivel.",
+  "uso": "Framework para diseñar la PROGRESIÓN de una sesión clave (una secuencia evolutiva de 4-6 sesiones, no un entrenamiento aislado), eligiendo 2 de 4 métodos según la debilidad del atleta. Base de decisión al programar/renovar. Cruzar con `magness-amateur-volumen-limitado` (bajar dosis a recreacionales), `magness-umbral-lactato` (PUSH/PULL) y el esqueleto por distancia de `noruego-una-sesion-diaria-macrociclos`.",
+  "filosofia": {
+    "no_a_la_sesion_magica": "Buscar EL entrenamiento perfecto (el 4x4' noruego de VO2, doble umbral, cruise intervals, tempo 20', 4x1 milla) es 'oro de tontos' (fool's gold). Un entrenamiento es solo un ESTÍMULO para provocar una ADAPTACIÓN; cuando el cuerpo se adapta, el estímulo pierde efecto y debe MUTAR. La clave no es la sesión aislada sino CÓMO la evolucionás en el tiempo.",
+    "entrenador_artista_informado": "Para evolucionar una sesión se manipulan variables con impacto fisiológico preciso.",
+    "variables": {
+      "recuperacion_pausa": "Alargar la pausa → más recuperación del sistema de fosfocreatina (PCr) y anaeróbico antes de la próxima rep. PERO pausa DEMASIADO larga → el sistema aeróbico se 'apaga' (baja VO2 y FC) y en el inicio de la rep siguiente se pierde tiempo 'revolucionando' de nuevo el motor aeróbico → menos tiempo real cerca del VO2máx. (Palanca #4 de CLAUDE.md §0.1: bajar la pausa = la más cercana al ahogo, última y de a poco.)",
+      "velocidad": "El ritmo de la rep.",
+      "sets_reps": "Estructura en series y repeticiones.",
+      "extension": "Subir nº total de reps (10→12) o alargar la distancia de cada intervalo (400→500m)."
+    }
+  },
+  "metodos": {
+    "1_bottom_up": {
+      "logica": "Parte de lo más simple y corto YA a ritmo objetivo (o apenas más lento, 75-77\"/400m) y lo alarga para construir la capacidad de SOSTENER/extender ese ritmo.",
+      "ventaja": "Expone al ritmo y la biomecánica objetivo desde el día 1.",
+      "desventaja": "Al alargar las reps a veces choca contra una pared (roadblock) y no logra extender.",
+      "cuando": "Fuerte en velocidad/fuerza, débil en EXTENDER el ritmo.",
+      "escalera_5K_meta_4x1milla_a_5:00": [
+        "3x(4x400) desc 60\"  (3 millas fraccionadas)",
+        "2x(6x400) mismo volumen, menos descansos de macro-serie",
+        "3x(4x500)  (2000m/serie; se baja de 5 a 4 reps para no excederse)",
+        "3x(4x600) — intervalo más largo",
+        "3x(3x800) — más densidad por rep",
+        "2x escalera descendente (1200-800-400)",
+        "5-6x1000 — transición a reps largas",
+        "4x1 milla a 5:00 (objetivo)"
+      ]
+    },
+    "2_top_down_bridging": {
+      "logica": "Opuesto al bottom-up: ya tiene resistencia y volumen, pero corre MÁS LENTO que el objetivo. Es el PUENTE desde la fase aeróbica (umbral 20' o 5x6' a velocidad crítica / ~10K-15K) hacia la especificidad.",
+      "ventaja": "Ideal para atletas con fuerte base aeróbica; la resistencia está cubierta desde el principio.",
+      "critica_a_lineal": "Repetir la misma sesión bajando el ritmo (tipo Banister: 400s de 66\"→59\") funciona, pero Magness prefiere VARIAR la longitud del intervalo para 'probar' el ritmo objetivo en bloques manejables antes del volumen total.",
+      "cuando": "Fuerte en resistencia/aeróbico, le cuesta BAJAR el ritmo.",
+      "escalera_5K_meta_4x1milla_a_5:00": [
+        "puente: 15' umbral + 2-3x5' a 5:10-5:15/milla  (ritmo específico sobre fatiga aeróbica)",
+        "5x5' progresivo/sostenido 5:15→5:10/milla  (volumen completo, ritmo sub-específico)",
+        "5x5' de 5:15 cerrando en 5:05/milla",
+        "escalera (6'-5'-4'-3') bajando de 5:10 a 5:00 en los tramos de 3'  (sentir 5:00 sin quemarse)",
+        "4x5' de 5:05→5:00/milla",
+        "4x1 milla a 5:00 (objetivo)"
+      ],
+      "diagnostico_bloqueo": "'Kink in the pipe': si el ritmo se estanca y no baja hacia 5:00, falta COMODIDAD de velocidad → meter trabajo secundario de 200/300/400/800 más rápidos."
+    },
+    "3_alternancias_canova": {
+      "logica": "Inspirado en Renato Canova. Mantener el ritmo objetivo en dosis chicas e ir alargándolas, pero SIN recuperación pasiva: el 'descanso' se corre a STEADY (entre ritmo maratón y tempo/umbral; más rápido que trote suave pero sostenible).  [≈ base: tramo Z5-Z6 alternando con Z3]",
+      "por_que_funciona": "En intervalos tradicionales el atleta 'apaga el cerebro' en la pausa y dosifica. En carrera NO podés apagarlo: las alternancias obligan a mantenerse conectado y dejan lactato/fatiga ('junk') continuo en las piernas.",
+      "cuando": "Pierde foco / se acomoda en las pausas, o corre 10K y Cross-Country (especialmente potente ahí).",
+      "escalera_5K_a_5:00_(75\"/400, 37.5\"/200)": [
+        "prep en rodaje: 8x30\" a ritmo 5K con 90\"-2' suave (aceleraciones glorificadas)",
+        "200 a 37.5\" / 1200 steady  (ciclo continuo)",
+        "300 a ritmo 5K / 1100 steady",
+        "400 a 75\" / 1000 steady  (tope de volumen ~4 millas si no recupera entre tramos)",
+        "2x[2.5 millas alternando 600 a 5K / 800 steady], 3-4' pausa entre series",
+        "2x[600 a 5K / 600 steady]  (durísimo: relación 1:1 rápido/steady)",
+        "cierre: 4x1 milla o 6-8x1000 a ritmo 5K"
+      ],
+      "advertencias": "Modelo AVANZADO: exige gran base aeróbica para recuperar corriendo a steady. Si falla, distinguir error del corredor (se pasó de ritmo) vs de diseño (carga inasimilable). Para recreacionales → bajar mucho la dosis."
+    },
+    "4_blends_y_combos": {
+      "idea": "En vez de toda la sesión a un único estímulo (todo VO2 / todo umbral / todo 5K), combinar DOS ritmos (algo más lento/aeróbico + algo más rápido/específico) para romper bloqueos y entrenar cambios de marcha en fatiga.",
+      "cuando": "Estancamiento en sesiones lineales de un solo ritmo.",
+      "blends_mezclado_en_la_misma_serie": {
+        "caso": "Atleta que se bloquea si corre todo el volumen apenas más rápido que su ritmo actual.",
+        "secuencia_5K": [
+          "4x[1K a 5:15/milla + 400 en 73\"]  (tramo aeróbico + cambio más rápido que 5K; pausa ~90\" entre tramos, ~3' entre series)",
+          "4x[1K a 5:10 + 400 en 73\"]",
+          "4x[1K a 5:10 + 600 a 73\"/400]  (~1 milla/bloque, fraccionado)",
+          "check opcional: 4x1 milla",
+          "inversión: 1200 a 75\"/400 (5:00) + 400 en 71\"  (cambio agresivo con piernas cargadas)",
+          "escalera mezclada: 1 milla@5:05+400@73\" / 1200@5:00+300@<73\" / 1K@<4:58+200@34-35\" / 800@2:26+150 a tope"
+        ]
+      },
+      "combos_en_bloques_separados": {
+        "diferencia": "No va y viene en cada serie: primero completa TODO el bloque largo/aeróbico y después el bloque rápido en fatiga residual.",
+        "secuencia_5K": [
+          "4x1 milla a 5:10 + 6x200 en 35-36\"",
+          "5x1K a 5:00-5:05 + 5x300 a 72\"/400"
+        ]
+      }
+    }
+  },
+  "matriz_de_decision": {
+    "regla": "Rara vez se usan los 4 métodos en una temporada: elegir 2 COMPLEMENTARIOS para resolver el rompecabezas fisiológico del corredor.",
+    "casos": [
+      "Fuerte en velocidad/fuerza, débil en extender → Bottom-Up + Blend (empieza corto/rápido cómodo y alarga tolerancia al ritmo).",
+      "Fuerte en aeróbico, le cuesta bajar el ritmo → Top-Down + Blend (usa su ventaja aeróbica + microdosis rápidas para destrabar el kink).",
+      "Pierde foco / se acomoda en pausas / Cross-10K → Alternancias (impide apagar el cerebro, fatiga residual continua).",
+      "Estancado en sesiones lineales de un ritmo → Blends o Combos (rompe la monotonía combinando soporte aeróbico + velocidad)."
+    ]
+  },
+  "instrucciones_para_programar": [
+    "1. NO buscar la sesión mágica: presentar una SECUENCIA evolutiva de 4-6 sesiones, mostrando qué variable cambia (pausa, duración, ritmo o densidad) y por qué.",
+    "2. Elegir solo 2 métodos: deducir/preguntar la debilidad (extensión, velocidad, foco/táctica o base aeróbica) y justificar la combinación.",
+    "3. RE-CALIBRAR ritmos: los ejemplos son 5K a 5:00/milla (75\"/400). Ajustar ritmos/distancias/steady a la distancia y marca del corredor, y ubicarlos en SUS zonas (CLAUDE.md intensidad relativa).",
+    "4. Controlar la fatiga en alternancias: especificar el rango del steady (más rápido que trote suave, por debajo del umbral) y poner tope de volumen/pausa en macro-series si el atleta es intermedio.",
+    "5. Para RECREACIONALES: estas progresiones son de referencia de élite en su dosis — respetar el PRINCIPIO (evolucionar el estímulo, 2 métodos) con la carga que el atleta tolera (cruzar `magness-amateur-volumen-limitado` + `microciclos-recreativos`)."
+  ],
+  "mapeo_modelo_base": {
+    "ritmo 5K objetivo (ejemplo 5:00/milla)": "Z5-Z6 para un corredor entrenado; en perfiles lentos cae ≥1 zona abajo (ver intensidad relativa)",
+    "steady de las alternancias (entre maratón y tempo/umbral)": "Z3 (recuperación activa exigente)",
+    "umbral / velocidad crítica del puente top-down": "Z3-Z4 / Z5",
+    "ritmo 10K-15K (sub-específico del top-down)": "Z4-Z5",
+    "remates/200-400 rápidos de blends y combos": "Z6-Z7 (ritmo 3K-milla)"
+  }
+}
