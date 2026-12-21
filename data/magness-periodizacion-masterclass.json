@@ -1,0 +1,152 @@
+{
+  "id": "magness_periodizacion_masterclass",
+  "titulo": "Periodización y diseño de entrenamientos — Masterclass de Steve Magness (triángulo de especificidad / stepping stones)",
+  "fuente": "Steve Magness — 'How to Build a Training Program: Your Periodization Masterclass' (YouTube: youtube.com/watch?v=mwT592SpZiI). Transcripción asistida por Google Gemini en 2 pasadas (base + versión EXHAUSTIVA, esta última es la que se usó de primaria; PUEDE contener errores de IA) + 2 fotos del pizarrón donde Magness dibuja en vivo el MAPA del 5K (guardadas como original visual en la carpeta de Drive de metodología). Nivel: diseño de entrenamiento / coaching de élite.",
+  "aviso": "La redacción vino de IA (Gemini) sobre el video → ante cualquier duda de ritmo/estructura, verificar contra las fotos del pizarrón (son la fuente autoritativa del mapa). Marcado qué es del video (documentado) vs inferencia del coach/asistente.",
+  "uso": "Es el 'CÓMO' arma Magness un macrociclo alrededor de la ESPECIFICIDAD de la carrera: un MAPA flexible (stepping stones), no un guion. Se usa para (1) diseñar la progresión DUAL de la clave específica y la progresión de UNA dirección de cada soporte, (2) chequear congruencia entre pilares, (3) saber cuánto baja un sistema al pasar a mantenimiento (60-70%), (4) decidir desvíos según feedback. Complementa `magness-sistema` (periodización general + tipos), `magness-amateur-volumen-limitado` (bajada a recreacionales), `magness-umbral-lactato` (PUSH/PULL) y el esqueleto por distancia de `noruego-una-sesion-diaria-macrociclos`. Todo se expresa SIEMPRE en el modelo base Z1-Z8.",
+  "filosofia_y_proceso": {
+    "arte_mas_que_ciencia": "Diseñar un plan NO es 'pintar por números' (paint by numbers): es el proceso de trasladar una idea mental a un mapa en papel. Más arte que ciencia exacta.",
+    "inputs_obligatorios": [
+      "EL EVENTO objetivo: qué demandas fisiológicas y de ritmo exige esa distancia.",
+      "EL ATLETA que tenés enfrente: perfil fisiológico (fibras rápidas vs lentas) y QUÉ le cuesta más — sostener el ritmo en el tiempo (extensión/resistencia), tolerar la velocidad pura (el ritmo en sí), o asimilar volumen."
+    ],
+    "stepping_stones": {
+      "idea": "El mapa inicial NO predice milimétricamente cada sesión del ciclo: visualiza cómo encajan, se apoyan y se CONECTAN las piezas, para saber hacia dónde se apunta (Magness lo dibuja como triángulo / 'árbol de Navidad' con la prueba en la cima).",
+      "tasa_acierto": "Un buen entrenador ejecuta tal cual el 70-80% de lo mapeado; el 20-30% se modifica sobre la marcha según el feedback en pista/ruta/cross.",
+      "logica_de_desvio": "Si aparece un eslabón débil inesperado (ej. se planeó bottom-up para ganar extensión pero el feedback muestra que falta reserva de velocidad), se desvía el plan SABIENDO exactamente qué se sacrifica y qué se prioriza. El valor del mapa es ese: desviarse con criterio, no a ciegas."
+    }
+  },
+  "triangulo_de_especificidad": {
+    "idea": "La PRUEBA va en el centro/cima (ejemplo del video: 5K). De ahí bajan dos flancos jerarquizados de lo más específico (cerca del ritmo meta) a lo más general (lejos).",
+    "ejemplo_5K": {
+      "lado_aerobico": [
+        "Soporte aeróbico DIRECTO: el estímulo aeróbico más cercano al ritmo meta → ritmo ~10K (±)  [≈ base Z4-Z5 según nivel]",
+        "Soporte aeróbico: UMBRAL de lactato (base metabólica media)  [≈ base Z3-Z4]",
+        "Soporte aeróbico GENERAL: base amplia — rodajes suaves, steady, ritmo maratón hasta trote lento  [≈ base Z1-Z3]"
+      ],
+      "lado_velocidad": [
+        "Soporte DIRECTO de velocidad: el estímulo rápido más cercano al ritmo meta → ritmo ~3K  [≈ base Z6]",
+        "Soporte anaeróbico: ritmos 1500m(milla)-800m (crea margen de velocidad)  [≈ base Z6-Z7]",
+        "Soporte GENERAL (velocidad pura): sprints cortos ≤400m, rectas, cuestas  [≈ base Z7-Z8]"
+      ]
+    },
+    "regla_de_congruencia": "El vértice (especificidad) NO se sostiene en el aire: los pisos inferiores tienen que estar alineados fisiológica y 'matemáticamente' con el objetivo. EJEMPLO del video: no podés pretender 6x800 a 2:30 si tu soporte de velocidad apenas da 10x400 a 73\" (o un toque más rápido) y tu lado aeróbico apenas corre 4x1 milla a 5:30. Ambos flancos tienen que converger para habilitar la clave.",
+    "ojo_mapear_por_distancia": "Para OTRA prueba hay que RE-MAPEAR los 6 pilares relativos a esa distancia (NO copiar los ritmos del 5K): para 10K/21K/42K el triángulo se desplaza hacia lo aeróbico; para 1500/milla, hacia lo veloz. La ZONA la define la DURACIÓN del esfuerzo para ESE atleta (ver CLAUDE.md intensidad relativa)."
+  },
+  "progresiones_sesion_especifica": {
+    "regla": "Hay varias perillas (ritmo, distancia total, longitud de rep, recuperación). Para la clave ESPECÍFICA Magness elige DOS direcciones según la necesidad del atleta y las ALTERNA semana a semana (o cada ~10 días).",
+    "A_bottom_up": {
+      "logica": "Arranca con reps CORTAS (ritmo 5K actual/'date pace' o un toque más rápido) para familiarizar cuerpo y biomecánica con el ritmo, y progresivamente alarga la rep y sube la DENSIDAD. El volumen total puede BAJAR hacia el final, pero la intensidad sube y se vuelve específica (de 'date pace' a 'goal pace').",
+      "escalera_5K": [
+        "5x(4x400) desc ~1' o menos, ritmo 5K actual o apenas más rápido  (~8000m fraccionado)",
+        "4x(4x600) — una serie menos, rep más larga  (~9600m)",
+        "3x(3x800) — menos series/reps, acercándose al ritmo meta 5K  (~7200m)",
+        "2x(1200-800-600) — menos pausa entre series = más densidad, ritmo meta 5K  (~5200m de altísima especificidad)"
+      ]
+    },
+    "B_blended_top_down": {
+      "logica": "Parte de un volumen LARGO desde el inicio a ritmo un toque más lento, pero en vez de 'correr las millas cada vez más rápido' (progresión lineal), MEZCLA ritmos (cambios de marcha / changing gears) para preparar a COMPETIR y responder a cambios de ritmo, no solo a correr rápido.",
+      "escalera_5K": [
+        "5x1 milla, apenas más rápido que 10K  (tolerancia al volumen largo)",
+        "4x(1 milla + 400m) — 1' entre milla y 400, 3' entre bloques; milla a >10K + 400 a ritmo 3K  (introduce cambios de marcha)",
+        "4x(1200 + 400) — 1200 a ritmo 5K (o apenas más lento) + 400 a ritmo 3K",
+        "4x1 milla a ritmo meta 5K  (clásico/estándar)",
+        "4x(1 milla + 300m) — milla a 5K + 300 a ritmo 3K o milla  (especificidad + remate rápido)"
+      ]
+    }
+  },
+  "progresiones_soportes": {
+    "regla": "En los SOPORTES hay menos sesiones disponibles → se elige UNA sola dirección por sistema (bottom-up, top-down o alternancias).",
+    "aerobico": {
+      "soporte_directo_10K_alternancias": {
+        "idea": "Alternancias CONTINUAS (sin parar): la 'recuperación' se corre a ritmo maratón/steady. Conecta con el trabajo previo de umbral y genera un estrés aeróbico brutal. [≈ base: tramo Z4-Z5 alternando con Z3]",
+        "escalera": [
+          "5x(400 @10K / 1200 @maratón)  — tramo rápido corto, exigente aeróbico",
+          "5x(600 @10K / 1000 @MP)",
+          "5x(800 @10K / 800 @MP)  — INFLEXIÓN: al llegar al 50/50 la recuperación se vuelve insuficiente y la sesión se pone durísima",
+          "4-5x(1000 @10K / 600 @MP)  — muy específico y duro para 10K",
+          "puente al específico: 5-6x1 milla a ritmo 10K"
+        ],
+        "solapamiento": "NO se espera a terminar toda la escalera de alternancias para arrancar el 5K: a mitad de camino (tras 800/800 o 1000/600) el atleta ya puede insertar la 1ª sesión del Blended Top-Down (5x1 milla a >10K) como PUENTE al trabajo específico."
+      },
+      "soporte_umbral_lactato": {
+        "idea": "[≈ base Z3-Z4]. Progresa por tiempo total, luego fracciona, después puentea a velocidad crítica.",
+        "escalera": [
+          "rodajes steady con final rápido (informal)",
+          "15' continuos a umbral → 20' continuos",
+          "fraccionado 25': 10+10+5' a umbral",
+          "fraccionado 30': 15+10+5' a umbral  (al llegar a 25-30' no hace falta seguir extendiendo el volumen de umbral para esta prueba)",
+          "puente: 15+10' umbral + 5' a velocidad crítica/'10K minus' [≈ Z5]"
+        ],
+        "mantenimiento": "En base el umbral es 'la estrella'; luego pasa a segundo plano como combo de mantenimiento: 20' umbral + 2x5' a ritmo 10K."
+      },
+      "soporte_base_general": {
+        "idea": "[≈ base Z1-Z3]. Sin complejidad: km/volumen, steady, toques de ritmo maratón, y progresivos.",
+        "ejemplos": ["10 millas con las últimas 5 en progresión → 12 millas con las últimas 6 en progresión"]
+      }
+    },
+    "velocidad": {
+      "velocidad_pura_base": {
+        "idea": "[≈ base Z7-Z8]. En paralelo a la base se prepara el sistema neuromuscular.",
+        "escalera": [
+          "rectas (strides) y aceleraciones (pickups)",
+          "cuestas cortas ~8\": tras rodaje suave, 6x8\" → 7x8\" → 8x8\"",
+          "puente a cuestas largas: 6x cortas(8\") + 2-3x 30\" (algo más lentas) → conecta con el soporte anaeróbico"
+        ],
+        "nota": "Para un FONDISTA los sprints en llano no siempre son necesarios (sí para mediofondista): se pueden omitir o usar con cautela."
+      },
+      "soporte_anaerobico_1500_800": {
+        "idea": "[≈ base Z6-Z7, ritmo milla-800]. NO se busca trabajo anaeróbico profundo y agotador temprano, sino construir un PUENTE de ritmo y reserva de velocidad (speed gap) entre milla, 3K y 5K.",
+        "escalera_base": [
+          "6-8x 30\" en cuesta a ritmo milla",
+          "crucero 200m: 12x200 a ritmo milla (200 trote) → 16x200 o 2x(8x200)"
+        ],
+        "extension_opcional_sharpening": "SOLO si el atleta necesita afinamiento para ampliar su brecha de velocidad: 10x300 @milla → 3x(4x400 @milla) → 3x(400+400+300) combinando ritmo milla y 800, descanso largo entre series."
+      },
+      "soporte_directo_3K_bottom_up": {
+        "idea": "[≈ base Z6]. Generar margen por arriba para que el ritmo 5K se sienta relativamente cómodo. Bottom-up hacia el puente con la clave de 800 a ritmo 5K.",
+        "escalera": [
+          "12x300 (o en series) a ritmo 3K  (conecta con los 200 @milla previos)",
+          "3-4x escalera (400-300-200-100) a ritmo 3K",
+          "3x(600-300-200) a ritmo 3K",
+          "puente clásico: 6x800 a ritmo 3K → al dominarlo queda listo para los 800 a ritmo 5K del núcleo"
+        ]
+      }
+    }
+  },
+  "sincronizacion_fases": {
+    "principio": "La periodización NO es en bloques aislados (no se espera a terminar una fase al 100% para empezar la otra): es INTEGRADA y SOLAPADA, con micro-dosis del nivel siguiente antes de cerrar el anterior (puentes).",
+    "tabla": {
+      "base_pura": "Aeróbico: volumen, steady, progresivos. Velocidad: strides, pickups, cuestas cortas 8\". Núcleo específico: inexistente.",
+      "base_plus_transicion": "Aeróbico: umbral 15→30' y transición a CV. Velocidad: cuestas largas 30\" + 200 a ritmo milla. Núcleo: inexistente.",
+      "precompetitiva_soporte": "Aeróbico: alternancias continuas (10K/MP) → millas a 10K. Velocidad: bottom-up a ritmo 3K (300 → escaleras → 6x800). Núcleo: se INICIAN las 1as sesiones suaves (5x1 milla >10K o 400 a 5K) porque no estresan.",
+      "especifica_ultimas_6_sem": "Aeróbico: mantenimiento (umbral+10K). Velocidad: mantenimiento (ritmo/fartlek). Núcleo: se CLAVAN las últimas claves del vértice (ambas direcciones A y B)."
+    },
+    "nota_recreacional": "INFERENCIA coach/asistente: para amateurs de 4-5 días y bajo volumen NO se copia literal — se comprimen pilares, el HIT se mantiene en dosis baja desde la general y se progresa UNA palanca por vez (cruzar con `magness-amateur-volumen-limitado` + `microciclos-recreativos` + CLAUDE.md §0.1 progresión del HIT)."
+  },
+  "regla_mantenimiento_60_70": {
+    "regla": "Es mucho más fácil MANTENER una capacidad ya construida que seguir desarrollándola. Cuando un sistema pasa de foco principal a soporte secundario, se baja a 60-70% del volumen/estrés de su pico (se mantiene vivo, no se abandona).",
+    "ejemplos": [
+      "velocidad/ritmo: 12-20x200 progresivos de ritmo 3K a milla; fartlek 60/45/30\" descendiendo de 3K a milla",
+      "aeróbico: 20' umbral + 2x5' a ritmo 10K"
+    ],
+    "tie_in": "Es el 'énfasis que ROTA' de Magness: nunca abandonás una cualidad, la sostenés con dosis mínima mientras otra sube (ver CLAUDE.md §0.1 énfasis rotativo + `magness-sistema`)."
+  },
+  "instrucciones_para_programar": [
+    "1. Identificar (o PREGUNTAR) la distancia objetivo + el perfil/debilidad del atleta (¿le falta extensión, ritmo puro o volumen? ¿techo vs piso? — ver CLAUDE.md estimar ritmo de carrera).",
+    "2. RE-MAPEAR los 6 pilares relativos a esa distancia — no copiar los ritmos de 5K; desplazar el triángulo proporcionalmente.",
+    "3. Justificar cada sesión por su ROL: núcleo específico / construcción de soporte / mantenimiento (60-70%).",
+    "4. Fase específica: progresión DUAL (bottom-up + blended top-down). Cada soporte: UNA dirección.",
+    "5. Respetar el SOLAPAMIENTO: micro-dosis del nivel siguiente antes de cerrar el anterior (puentes); nunca eliminar del todo lo construido, bajarlo a mantenimiento.",
+    "6. Criterio de ajuste por feedback: si TOLERA el ritmo pero no la extensión → priorizar bottom-up + soporte aeróbico; si aguanta el VOLUMEN pero le falta cambio de marcha → enfatizar blended top-down + speed gap. Chequear congruencia: la clave no se habilita si los soportes no están al nivel."
+  ],
+  "mapeo_modelo_base": {
+    "ritmo maraton / steady": "Z3 (soporte aeróbico general)",
+    "umbral de lactato": "Z3-Z4 (soporte aeróbico)",
+    "ritmo 10K": "Z4-Z5 según nivel (soporte directo aeróbico)",
+    "velocidad critica / 10K minus": "Z5",
+    "ritmo 3K": "Z6 (soporte directo de velocidad)",
+    "ritmo 1500-800 / milla": "Z6-Z7 (soporte anaeróbico)",
+    "sprints cortos / rectas / cuestas": "Z7-Z8 (velocidad pura)"
+  }
+}

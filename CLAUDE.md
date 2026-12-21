@@ -675,6 +675,14 @@ Reyes `1PU3bQ_t75m5gjOZ3AdGZa_TSgVFhwzT8`, Martin Sueta `1RFdIHPn1L5OXrXiT65FAaE
   Valida la estructura base fácil + tempo del catálogo),
   `libreria-et` (catálogo de plantillas del coach), **`magness-sistema`** (Steve Magness — periodización
   base/precomp/competición/pico, tabla de tipos, ejemplos de sesiones con progresión, semanas de descarga),
+  **`magness-periodizacion-masterclass`** (masterclass de Magness 'How to Build a Training Program' — YouTube, cargada
+  2026-12-21: el TRIÁNGULO DE ESPECIFICIDAD / stepping-stones. La prueba en el centro + 6 pilares de soporte (3 aeróbicos:
+  directo 10K / umbral / base; 3 de velocidad: directo 3K / anaeróbico 1500-800 / velocidad pura) mapeados al modelo base;
+  progresión DUAL de la clave específica (bottom-up + blended top-down, con las escaleras exactas para 5K) y UNA dirección
+  por soporte (alternancias 10K/MP, umbral 15→30', cuestas, 3K bottom-up); regla de CONGRUENCIA, fases INTEGRADAS/solapadas
+  con puentes, regla del 60-70% de MANTENIMIENTO, y criterios de ajuste por feedback (70-80% acierto). Es el 'CÓMO' arma el
+  macrociclo por especificidad; RE-MAPEAR por distancia, no copiar los ritmos de 5K. Fotos del pizarrón = original en Drive.
+  OJO: transcripción asistida por IA → verificar contra las fotos),
   **`magness-amateur-volumen-limitado`** (masterclass de Magness para AMATEURS con <50 millas/80 km semanales —
   cargada 2026-11-16: el coach lo marca como **EL SISTEMA QUE YA USA** con mejoras, y aplica a la MAYORÍA de sus
   atletas. Diagnóstico de 3 restricciones reales (lesión/tolerancia tisular · tiempo/estilo de vida · carga
