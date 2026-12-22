@@ -1,0 +1,37 @@
+{
+  "id": "progresiones_10k",
+  "titulo": "10K — progresiones y trabajos específicos (RunningFront / Runner's World)",
+  "fuente": "Google Sheet del coach '10K Progresiones e información' (pestañas: 3 ingredientes, trabajos específicos, 8 semanas progresión). Fuentes citadas: runningfront.com/10k-advanced-training-plan y runnersworld.com. Extraído 2026-12-22. Ritmos expresados en % vVO2máx (1609 m = test) y en ritmo de carrera (5K/10K/21K).",
+  "tres_ingredientes": {
+    "1_resistencia_general": "para correr un 10K rápido primero hay que poder correrlo lento: km semanal 30+ (intermedios), long run ≥10 mi (16+ avanzados), tempo de 2→5 mi 1×/sem. Se construye por AÑOS, consistencia.",
+    "2_correr_rapido_seguido": {"nota":"velocidad para economía + fuerza; 3 formas:",
+      "strides":"1×(4-6)×100m @150% vVO2 (95% vMAX) / pausa 60-90\" · 2×/sem",
+      "hill_sprints":"1×(8-10)×8-12\" @95-98% vMAX / caminar 60-90\" · 3×/sem",
+      "short_reps":"1×(10-20)×200-400m @ritmo 5K-800m / pausa 1:1"},
+    "3_resistencia_especifica": {"nota":"a ritmo meta 10K, con volumen cercano al de la carrera (~6 mi/10K):",
+      "3xMile":"3×1500m @90% (ritmo 10K) / 2' pausa",
+      "4x2000":"4×2000m @90% (ritmo 10K) / 1:30 pausa"}
+  },
+  "trabajos_especificos_10k": [
+    {"nombre":"3×3000m","dosis":"3×3000 @85-90% (21K/10K pace) / 500m trote","nota":"la sesión de intervalos más larga del build-up; regularidad; si lo hacés a ritmo meta 10K, lo corrés el día de carrera."},
+    {"nombre":"15×400m","dosis":"15×400 @95% (5K pace) / pausa 1:1","nota":"over-speed: fuerza + resistencia; primeros 5 fáciles, últimos 5 mantener forma."},
+    {"nombre":"8×1000m","dosis":"8×1000 @90% (10K pace) / pausa 3:1","nota":"fundamental; deberías poder completarlos al ritmo que esperás correr la carrera."},
+    {"nombre":"Tempo 15'→30'","dosis":"continuo 15' progresando a 30' @ ritmo entre 10K y HM (LT)","nota":"sin esconderse en pausas; el LT es el mejor indicador de fitness de fondo."},
+    {"nombre":"Test 5K","dosis":"5000 @95% (5K pace) / a tope","nota":"1-2 semanas antes del 10K; correr algo más rápido que ritmo meta 10K; da la medida real."}
+  ],
+  "progresion_8_semanas": {
+    "_nota":"Cuenta regresiva al 10K (RunnersWorld). Ritmos en % vVO2máx / ritmo de carrera. Es la referencia 'Prog 8 semanas' cargada en la app.",
+    "semanas":[
+      {"cuando":"8 sem","sesion":"6×1500 @90% (10K) / 3-4'"},
+      {"cuando":"7 sem","sesion":"10-12×400 @95% (5K) / 200m trote"},
+      {"cuando":"6 sem","sesion":"1×3000 @90% / 5' + 4×1500 @90% / 3-4'"},
+      {"cuando":"5 sem","sesion":"1×5000 @95% (5K)"},
+      {"cuando":"4 sem","sesion":"2×3000 @90% / 5' + 2×1500 @90% / 3'"},
+      {"cuando":"3 sem","sesion":"20-24×200 @95% (5K) / 200m trote"},
+      {"cuando":"12 días","sesion":"3×3000 @90% (10K) / 5'"},
+      {"cuando":"día de carrera","sesion":"10000 @90% (10K) = la carrera"}
+    ]
+  },
+  "mapeo_modelo_base": {"ritmo 10K (90% vVO2)":"Z5 (para entrenado; perfiles lentos ≥1 zona abajo)","ritmo 5K (95%)":"Z5-Z6","tempo 10K-HM":"Z3-Z4","strides/hills/short reps":"Z7-Z8"},
+  "uso_para_coach": "Progresión concreta y específica para el período competitivo de 10K: reps largas a ritmo 10K (90%) + reps cortas a 5K (95%) + tempo. OJO intensidad relativa: el '90% = ritmo 10K = Z5' es para un corredor entrenado; en perfiles lentos el 10K cae en Z4/umbral (ver CLAUDE.md), así que re-ubicar el ritmo meta en SUS zonas antes de aplicar."
+}

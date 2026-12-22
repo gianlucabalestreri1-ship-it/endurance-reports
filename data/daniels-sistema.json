@@ -1,0 +1,21 @@
+{
+  "id": "daniels_sistema",
+  "titulo": "Sistema de entrenamiento — Jack Daniels (VDOT: zonas E/M/T/I/R)",
+  "fuente": "Jack Daniels, 'Daniels' Running Formula'. PDFs del coach en Drive (carpeta Jack Daniels): Zonas, Threshold, Interval, Repetition, Marathon pace. Extraído 2026-12-22.",
+  "uso": "Marco por ZONAS basado en VDOT (del test/carrera reciente). Cada zona tiene su propósito, %VO2máx, duración por rep y TOPE de volumen semanal. Complementa el corpus noruego y a Magness. Mapeado al modelo base Z1-Z8. Filosofía Daniels: 'máximo beneficio con el MENOR esfuerzo posible', no el mayor.",
+  "zonas": {
+    "E_easy": {"pct_vo2max":"59-74%","duracion":"30-150'","proposito":"construcción aeróbica, recuperación","volumen":"25-30% del km semanal","base":"Z1-Z2"},
+    "M_marathon": {"pct_vo2max":"75-84%","duracion":"40-110' (tope 110' o 29 km)","proposito":"ritmo de maratón, economía, confianza mental","volumen":"≤20% del km semanal","base":"Z3","nota":"M ≈ ritmo 10K + ~3'/10K más lento. Fisiológicamente similar a E; su valor es específico/mental. Se mezcla con E y T."},
+    "T_threshold": {"pct_vo2max":"83-88% (86-88% entrenados; 88-90% FCmáx)","duracion":"tempo continuo ~20' / cruise intervals 5-20' con pausa corta","proposito":"subir umbral de lactato, resistencia ('cómodamente duro')","volumen":"≤10% del km semanal (mín 30' si se fracciona)","base":"Z3-Z4","nota":"Dos formatos: TEMPO continuo (~20') y CRUISE INTERVALS (fracciones a ritmo T con pausa corta). No correr los cruise más rápido: si falta estímulo, acortar la pausa."},
+    "I_interval": {"pct_vo2max":"95-100% (vVO2máx)","duracion":"3-5' por rep (máx ~5'), pausa 1:1","proposito":"potencia aeróbica máxima (VO2máx)","volumen":"menor entre 10K u 8% del km semanal","base":"Z6","nota":"Se tolera ~11' total a VO2máx; por eso reps de 3-5' con pausa que no deja recuperar del todo (se llega antes al VO2máx en la rep siguiente). NO correr por encima de vVO2máx. Variante H (por tiempo/sensación): correr 'duro' lo sostenible ~10-12', ej. 6×3' H / 2' jg."},
+    "R_repetition": {"pct_vo2max":"105-120%","duracion":"≤2' por rep (200-600m), pausa 1:2-3 (recuperación casi completa)","proposito":"economía, velocidad, potencia anaeróbica","volumen":"menor entre 8 km o 5% del km semanal","base":"Z7-Z8","nota":"Recuperación AMPLIA para mantener técnica (correr rápido con buena mecánica). Pensar en TIEMPO, no distancia, para igualar el estrés entre corredores de distinto nivel."}
+  },
+  "sesiones_tipo": {
+    "T_threshold": ["Tempo continuo ~20'", "Cruise 5×1600 / 1' pausa", "Cruise 3×3000 / 2' pausa", "Escalera avanzada: 8k T +5' / 6k T +4' / 6k T +3' / 3k T +2' / 1k T (hasta ~24 km T en 240 km/sem)", "Para maratón: 8mi M + 1mi T + 4mi M + 1mi T + 1mi M (sin parar)"],
+    "I_interval": ["5×(3-5') @vVO2máx / pausa 1:1", "series de 400 con pausa ~45\" (acumular tiempo a VO2máx)", "6×3' H / 2' jg (por sensación)", "20×200 saliendo cada minuto (días de viento)"],
+    "R_repetition": ["reps de 200-400 @R / pausa 1:2-3 (trotar misma distancia)", "strides / rectas", "cuenta de pasos 10-100-10 duro/trote (~24-25', 3-4 mi)"],
+    "M_marathon": ["40-110' a ritmo M", "combos: 60'E + 50'M + 10'E", "con T intercalada: 15'E + 30'M + 5'T + 30'M + 5'T + ..."]
+  },
+  "mapeo_modelo_base": {"E":"Z1-Z2","M":"Z3","T (tempo/cruise)":"Z3-Z4","I (VO2máx)":"Z6","R (repetición/velocidad)":"Z7-Z8"},
+  "uso_para_coach": "VDOT da los ritmos de todas las zonas desde UN test/carrera reciente — encaja con 'estimar el ritmo de carrera antes de definir zonas' (CLAUDE.md). Los TOPES de volumen por zona (T≤10%, I≤8%, R≤5% del semanal) son una guía de dosis muy útil para no pasarse. Para recreacionales la filosofía 'menor esfuerzo' calza con Magness-amateur."
+}

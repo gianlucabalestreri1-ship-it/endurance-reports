@@ -1,0 +1,29 @@
+{
+  "id": "pfitzinger_sistema",
+  "titulo": "Sistema de entrenamiento — Pete Pfitzinger (zonas + progresión de umbral LT2)",
+  "fuente": "Pete Pfitzinger ('Advanced Marathoning' / 'Faster Road Racing'). PDFs del coach en Drive (carpeta Pfitzinger): Zonas, Umbral-progresión. Extraído 2026-12-22.",
+  "uso": "Enfoque de fondo/maratón: volumen aeróbico ordenado por tipo de rodaje + un trabajo de UMBRAL (LT2) muy desarrollado (tempo clásico, cambios de ritmo, LT intervals, LT hills), con progresiones por kilometraje. Las zonas van por %FCmáx. Mapeado al modelo base.",
+  "zonas": {
+    "recovery": {"desc":"recuperación, muy suave","intensidad":"< ~76% FCmáx / 2'/milla más lento que 15K","dur":"30-50'","base":"Z1"},
+    "general_aerobic": {"desc":"base aeróbica general","intensidad":"~70-76% FCmáx","base":"Z2"},
+    "long_run": {"desc":"rodaje largo, base","intensidad":"70-81% FCmáx","dur":"40-90'+","base":"Z2","nota":"los medium-long y long son el corazón del volumen"},
+    "lactate_threshold": {"desc":"umbral de lactato (LT2)","intensidad":"74-84% FCmáx; ritmo ≈ 15K-10mi (élite: HM) / recreacional: 10-15\"/milla más lento que 10K","dur":"continuo 20-40' o fraccionado; long progresivo 16-32 km con final en zona","base":"Z3-Z4"},
+    "vo2max": {"desc":"VO2máx, 'cómodamente duro' sostenido","intensidad":"~94-98% esfuerzo; reps 2-6' (3-5 km total)","base":"Z5-Z6"},
+    "speed": {"desc":"economía/velocidad","intensidad":"reps 100-300m rápidas, ritmo 800m-milla","base":"Z7-Z8"}
+  },
+  "umbral_LT2_metodos": {
+    "classic_tempo": "continuo 20-40' a ritmo LT (o hasta 10\"/milla más rápido que LT). Calentar 10-20' + enfriar.",
+    "change_of_pace_tempo": "ALTERNANCIAS: 20-45' alternando tramos 5-15\"/milla MÁS rápido que LT (≥4' el primero, luego 1-4') con tramos a LT o hasta 10\"/milla más lento (≥4'). El rápido sube el lactato; el lento enseña a usarlo de combustible. (≈ idea de Canova; base Z4↔Z3.)",
+    "lt_intervals": "cruise intervals (Daniels): fraccionar el tempo. Ej. 3×8'/3' jg = 24' a LT; o 16'+12'+8' / 4' jg = 36' a LT. Suma más tiempo a LT con menos carga mental.",
+    "lt_hills": "cuestas largas manteniendo intensidad LT en la subida (o repeticiones), trotando la bajada; seguir 30-60\" pasando la cima para entrenar transiciones."
+  },
+  "progresiones_umbral_por_distancia": {
+    "_nota": "Del PDF 'Umbral-progresión' (por banda de kilometraje semanal, workout principal + km adicional). Resumen de la lógica; los detalles finos están en el PDF original en Drive.",
+    "5K": "de 4×6'/2'jg y 3×8'/3'jg → 2×(10')/3' + 8' → 3×10' / 22' continuo, según km/sem (48→111 km).",
+    "10K": "de 3×8'/3'jg y 2×10'/3'jg+8' → 10'+2×8' → 1×4'+2×10' según km (48→122 km).",
+    "15K-HM": "bloques más largos (2×12', 16'+12', 2×16', etc.) + long run progresivo con 3-5 km finales en zona; cambios de ritmo 4' supra / 4' umbral.",
+    "maraton": "medium-long runs con tramos a ritmo maratón y LT; subir volumen del long."
+  },
+  "mapeo_modelo_base": {"recovery":"Z1","general aerobic":"Z2","long run":"Z2","lactate threshold":"Z3-Z4","vo2max":"Z5-Z6","speed":"Z7-Z8"},
+  "uso_para_coach": "Fuerte para 10K-maratón donde el UMBRAL es el motor. Los 4 métodos de LT (tempo / cambios de ritmo / cruise intervals / cuestas) dan variedad al mismo estímulo = aplica la idea de Magness de 'evolucionar el estímulo'. El 'change-of-pace' es prácticamente las alternancias de Canova. Para recreacionales, bajar volumen y frecuencia."
+}
