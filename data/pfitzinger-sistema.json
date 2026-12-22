@@ -18,11 +18,27 @@
     "lt_hills": "cuestas largas manteniendo intensidad LT en la subida (o repeticiones), trotando la bajada; seguir 30-60\" pasando la cima para entrenar transiciones."
   },
   "progresiones_umbral_por_distancia": {
-    "_nota": "Del PDF 'Umbral-progresión' (por banda de kilometraje semanal, workout principal + km adicional). Resumen de la lógica; los detalles finos están en el PDF original en Drive.",
-    "5K": "de 4×6'/2'jg y 3×8'/3'jg → 2×(10')/3' + 8' → 3×10' / 22' continuo, según km/sem (48→111 km).",
-    "10K": "de 3×8'/3'jg y 2×10'/3'jg+8' → 10'+2×8' → 1×4'+2×10' según km (48→122 km).",
-    "15K-HM": "bloques más largos (2×12', 16'+12', 2×16', etc.) + long run progresivo con 3-5 km finales en zona; cambios de ritmo 4' supra / 4' umbral.",
-    "maraton": "medium-long runs con tramos a ritmo maratón y LT; subir volumen del long."
+    "_nota": "Tablas completas del PDF 'Umbral-progresión' (transcritas 2026-12-22), por DISTANCIA objetivo y BANDA de km/sem. Formato: workout (tiempos en min; /Nr = N' jg de recuperación). '+Nk' = km total adicional del día. Cargadas en la app en 'Pfitzinger · Umbral (LT2)'.",
+    "5K": {
+      "48-63 km": ["4×6'/2'jg","3×8'/3'jg"],
+      "71-88 km": ["3×8'/3'jg (+13k)","2×10'/3'+8' (+14k)","20' continuo (+14k)"],
+      "94-111 km": ["10'+2×8' (/3')(+14k)","3×10' (+16k)","22' continuo (+16k)"]
+    },
+    "10K": {
+      "48-67 km": ["3×8'/3'jg","2×10'/3'+8'","12'+2×10' (/4')"],
+      "72-91 km": ["10'+2×8' (/3')(+13k)","12'+10'+8' (/4')(+14k)","14'+2×10' (/4')(+16k)"],
+      "96-122 km": ["2×10'+8' (/3')(+16k)","12'+2×10' (/4')(+16k)","14'+12'+10' (/4')(+18k)"]
+    },
+    "15K": {
+      "50-72 km": ["2×12'/4'","16'+12'/4'","2×16'/4'","16'+12'+8'/4'","36' acumulado"],
+      "73-95 km": ["15'+12'/4'(+13k)","18'+12'/4'(+14k)","20'+14'/4'(+14k)","18'+12'+8'/4'(+16k)","38' acumulado"],
+      "98-130 km": ["16'+12'/4'(+16k)","18'+14'/4'(+18k)","2×18'/4'(+18k)","18'+12'+10'","38' cambios de ritmo (4 supra/4 umbral + 5×2' supra x 4' umbral)"]
+    },
+    "media_maraton": {
+      "50-76 km": ["14'+12'/4'(+11k)","18'+12'/4'(+13k)","18'+15'/4'(+13k)","19k L prog (3k en zona)","19k L prog (5k en zona)","21k L prog (5k en zona)"],
+      "73-102 km": ["15'+12'/4'(+13k)","18'+14'/4'(+14k)","20'+16'/4'(+16k)","22'+18'/4'(+18k)","40' acumulado (+16k)"],
+      "98-135 km": ["16'+13'(+16k)","18'+16'","20'+18'","24'+18'","44' cambios de ritmo (4 supra x 4 umbral + 6×2' supra + 4' umbral)"]
+    }
   },
   "mapeo_modelo_base": {"recovery":"Z1","general aerobic":"Z2","long run":"Z2","lactate threshold":"Z3-Z4","vo2max":"Z5-Z6","speed":"Z7-Z8"},
   "uso_para_coach": "Fuerte para 10K-maratón donde el UMBRAL es el motor. Los 4 métodos de LT (tempo / cambios de ritmo / cruise intervals / cuestas) dan variedad al mismo estímulo = aplica la idea de Magness de 'evolucionar el estímulo'. El 'change-of-pace' es prácticamente las alternancias de Canova. Para recreacionales, bajar volumen y frecuencia."
