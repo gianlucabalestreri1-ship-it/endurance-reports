@@ -51,6 +51,22 @@ optimizada. **La vía optimizada es HTTP puro (sin navegador).**
 >   anclar la recomendación a su capacidad real (ya mete 4×15' Z3 → una clave de 3×12' es para atrás); partir de lo que domina y
 >   progresar UNA palanca. (D) **FITs vacíos puntuales no generalizan**: un FIT sin FC/datos no significa que el device no capture
 >   FC — revisar varios (la mayoría de los de Martín SÍ traían FC media/máx).
+> - **RITMO DE UN FIT = `avg_speed.format` / tiempo en MOVIMIENTO, NUNCA `total_elapsed_time` (REGLA FIJA, caso Natividad 2026-12-23):**
+>   para CUALQUIER ritmo de lap (test, bloque, carrera) usar el **`lap.avg_speed.format`** que ET ya entrega (o `total_timer_time`),
+>   **NO calcular `total_elapsed_time / distancia`**: el elapsed es reloj de pared e **incluye las pausas/parado dentro de la lap** →
+>   infla el ritmo (una lap de 1 km corrida a 5'13" con una pausa adentro da elapsed 7'47"). Caso: el Test 1K de Natividad (12/11)
+>   se leyó **6'19"** cuando el real era **5'13"** por DOS errores combinados: (A) se tomó la **lap 1 (entrada en calor)** como si
+>   fuera el test, y (B) se computó por elapsed en vez de avg_speed. Corrección: el test era la **L12** (1 km, FC 184/194), y el
+>   ritmo real sale de `avg_speed.format`. **El TEST NO es la lap 1:** en un FIT mixto (calentamiento + piques + test) el esfuerzo
+>   de test es la **mejor lap de la distancia objetivo** (la más rápida ≈ esa distancia, con FC cerca de máx), que suele estar al
+>   medio/final. **Protocolo:** (1) NO asumir que una lap suelta es el test; (2) listar las laps (dist · `avg_speed.format` · FC) y
+>   **elegir la de la distancia del test con mejor ritmo**; (3) ante ambigüedad, MOSTRAR las laps y que confirme el coach; (4) nunca
+>   reportar un ritmo calculado desde elapsed. (El `scratchpad/test-results.js` que usaba `total_elapsed_time` quedó MAL por esto.)
+> - **REGISTRAR SIEMPRE LAS CARRERAS DEL PLAN, AUNQUE NO TENGAN RESULTADO (REGLA FIJA, instrucción coach 2026-12-23):** toda
+>   carrera que figure en el plan (`plan.competitions[]`) se **asienta en el perfil del atleta** (tabla Competencias) aunque NO
+>   tenga resultado, FIT ni feedback. **Nunca descartar una sesión de carrera por falta de datos** — a veces corren y no dejan
+>   feedback o no se sube el FIT, y una sesión de esa importancia no se puede perder. Si no hay resultado: cargar **fecha + nombre
+>   + distancia** y dejar el resultado **vacío** (lo completa el coach a mano después). Aplica a **TODOS los corredores**.
 > - **Test vs. entrenamientos:** comparar el test (1000/5'/vVO2) con los ritmos de las sesiones. Ej. caso
 >   Damiana (2026-11-17): test 1000 a 5:17 vs 5×1000 a ~5:39 con sRPE 7 → un 1000 máx suele estar 15-25"/km
 >   bajo el ritmo de 5K, así que 5:39 (ritmo 5K) → 5:17 es coherente; lo descalibrado era la ETIQUETA: ese
