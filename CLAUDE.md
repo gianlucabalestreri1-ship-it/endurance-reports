@@ -881,6 +881,17 @@ Encarna el PRINCIPIO RECTOR (§0): trabajar por bloques, lo urgente primero, tod
 
 - Routine durable `Endurance — tabla de feedback (Lun–Vie)` (`trig_01NG5NSPkccbikqnNypUD8Wp`) —
   sesión nueva Lun–Vie **11:57 UTC (8:57 AR)** en `env_01DhayXXCk1WNRKQwpcp6SNe` (tiene ET_EMAIL/ET_PASSWORD).
+- **Routine `Planificación — refresco Inicio (Lun–Vie)` (`trig_01LNzZZGceGRHMXrXXpFtZPX`)** — sesión nueva
+  Lun–Vie **7:37 AR** (`CRON_TZ=America/Argentina/Buenos_Aires 37 7 * * 1-5`) en `env_01DhayXXCk1WNRKQwpcp6SNe`.
+  Refresca el panel **Inicio** del artifact "Planificación de corredores" (`https://claude.ai/artifact/Mmivm5LaqsA6HZ7yjv7TEg`):
+  clona el repo (rama `claude/endurance-tool-feedback-table-1gybwt`), corre **`node generator/inicio-snapshot.js --carry report/_cur`**
+  y escribe con **ArtifactData** (batch, pinneado por versión) los 3 docs que lee Inicio: `meta/estado`
+  (por cuenta: roster/activos/off/por_vencer/vencidos + fila Total), `meta/vencimientos` (vencidos + por vencer ≤7d),
+  `meta/retention` (>7 días sin señal). **RUNNING se refresca en vivo** (ET_EMAIL/ET_PASSWORD del env); **CICLISMO
+  NO está en el env a propósito (no hardcodear, repo público) → se ARRASTRA del volcado actual** (`--carry`, los ~5
+  activos no cambian seguido). Para refrescar ciclismo en vivo: correr en sesión con `ET_EMAIL2`/`ET_PASSWORD2`
+  (scratchpad `cyc.env`) seteadas y luego escribir los `report/inicio-*.json` al artifact. Los análisis de renovación
+  (colección `renov`) y los perfiles los sigo escribiendo yo en sesión; la rutina SOLO toca `meta/estado|vencimientos|retention`.
 - **NUNCA embeber código en el prompt como base64**: el clasificador de seguridad lo bloquea (con razón).
   La rutina **clona el repo público** `https://github.com/gianlucabalestreri1-ship-it/endurance-reports`
   (rama `main`) y corre el código legible: feedback diario + `plans.js --report --dossiers` +
