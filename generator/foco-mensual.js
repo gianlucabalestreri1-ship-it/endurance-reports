@@ -30,6 +30,7 @@ const rosterF = opt('--roster', null);
 const propsF = opt('--props', path.join(REPORT, 'foco-propuestas.json'));
 const ids = args.filter((a, i) => /^\d+$/.test(a) && !['--today'].includes(args[i - 1]));
 
+const SEP = '\n\n'; // una línea en blanco entre ítems (alertas, sesiones, semanas…): leer por bloques
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/\s+/g, ' ');
 const tokMatch = (a, b) => { const A = norm(a).split(' ').filter((t) => t.length > 1), B = norm(b).split(' ').filter((t) => t.length > 1);
   return A.filter((t) => B.some((u) => u === t || (t.length >= 3 && u.startsWith(t)) || (u.length >= 3 && t.startsWith(u)))).length; };
@@ -99,8 +100,8 @@ function buildFor(d, plan, form, props) {
     vol.push(dm(m.start) + ': ' + (prog ? prog.toFixed(1) : '0') + ' → ' + ejTxt + ' km (' + m.doneSessions + '/' + m.progSessions + ' ses.)');
   }
   const adh = ts ? Math.round(100 * td / ts) : null;
-  C.volEjec = (byTime ? '(plan por tiempo: km orientativos)\n' : '') + vol.join('\n') + '\nMes: ' + tp.toFixed(0) + ' → ' + (te ? te.toFixed(0) : 's/d') + ' km · prom ' + (te ? (te / win.length).toFixed(1) : 's/d') + ' km/sem · adherencia ' + (adh == null ? 's/d' : adh + '% (' + td + '/' + ts + ')')
-    + (anyManual ? '\n(incluye km cargados a mano sin reloj)' : '');
+  C.volEjec = (byTime ? '(plan por tiempo: km orientativos)' + SEP : '') + vol.join(SEP) + SEP + 'Mes: ' + tp.toFixed(0) + ' → ' + (te ? te.toFixed(0) : 's/d') + ' km · prom ' + (te ? (te / win.length).toFixed(1) : 's/d') + ' km/sem · adherencia ' + (adh == null ? 's/d' : adh + '% (' + td + '/' + ts + ')')
+    + (anyManual ? SEP + '(incluye km cargados a mano sin reloj)' : '');
   if (adh != null && adh < 60) alerts.push('Adherencia ' + adh + '% — confirmar si es falta de REGISTRO antes de leerlo como "no entrenó"');
 
   // ---- Sesiones de referencia
@@ -134,7 +135,7 @@ function buildFor(d, plan, form, props) {
     lines.push(head + ' · ' + bits.join(' · '));
     if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) alerts.push(dm(s.date) + ' ' + s.title + ': sRPE ' + s.sRPE + ' vs ' + s.progRpe + ' prog → posible margen para progresar (quedó corto)');
   }
-  C.refs = lines.length ? lines.join('\n') : 'Sin sesiones de calidad registradas en el mes';
+  C.refs = lines.length ? lines.join(SEP) : 'Sin sesiones de calidad registradas en el mes';
   if (missing) alerts.push(missing + ' sesión(es) de calidad sin FIT ni ritmos en el feedback');
   if (oneLap) alerts.push(oneLap + ' FIT de una sola vuelta: la media NO refleja los bloques (leer estructura + sRPE)');
 
@@ -155,7 +156,7 @@ function buildFor(d, plan, form, props) {
   if (hmax) val.push('FC máx registrada en el mes: ' + hmax.v + ' (' + dm(hmax.d) + ' ' + hmax.t + ') → comparar con la FCmáx de sus zonas');
   const lastTest = ((plan && plan.tests) || []).filter((t) => t.resultado).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
   if (lastTest) val.push('Último test con resultado: ' + lastTest.tipo + ' ' + lastTest.resultado + ' (' + lastTest.fecha + ')');
-  C.valoraciones = val.join('\n');
+  C.valoraciones = val.join(SEP);
 
   // ---- Formulario: estado + comentarios
   const fr = form; const qa = fr ? Object.fromEntries(fr.qa || []) : {};
@@ -169,19 +170,19 @@ function buildFor(d, plan, form, props) {
     const triv = (v) => !v || /^(no|nada|ninguno|ninguna|sin|-|ok)\b\.?$/i.test(String(v).trim());
     const cm = [['Cambios', 'Cambios'], ['Molestia', 'Molestias'], ['Carreras', 'Carreras'], ['Motivación', 'Motivación'], ['Sensación', 'Sensación'], ['Nota', 'Nota']]
       .filter(([k]) => qa[k] && !(k !== 'Motivación' && triv(qa[k]))).map(([k, l]) => l + ': ' + snippet(qa[k], 160));
-    C.comentarios = cm.join('\n');
+    C.comentarios = cm.join(SEP);
     if (qa.Molestia && !triv(qa.Molestia) && !/^(no|nada|ning|sin)/i.test(String(qa.Molestia).trim())) alerts.push('Formulario — molestia: "' + snippet(qa.Molestia, 80) + '"');
   } else {
     C.estado = 'Sin formulario de renovación en la ventana';
   }
   const sc = sess.filter((s) => s.executed && s.comment && snippet(s.comment, 400).length > 40 && !QUAL_TITLE.test(s.title) && s.cat === 'LIT').slice(-2);
-  if (sc.length) C.comentarios = (C.comentarios ? C.comentarios + '\n' : '') + sc.map((s) => dm(s.date) + ' ' + s.title + ': "' + snippet(s.comment, 110) + '"').join('\n');
+  if (sc.length) C.comentarios = (C.comentarios ? C.comentarios + SEP : '') + sc.map((s) => dm(s.date) + ' ' + s.title + ': "' + snippet(s.comment, 110) + '"').join(SEP);
 
-  C.alertas = [...new Set(alerts)].map((a) => '• ' + a).join('\n');
+  C.alertas = [...new Set(alerts)].map((a) => '• ' + a).join(SEP);
 
   // ---- Plantilla de librería en curso (dato) — la de próximo mes la propone el asistente
   const lib = d.libMeso;
-  if (lib && lib.name) C.plantilla = 'Venía: ' + lib.name + (lib.next ? '\nSiguiente en la carpeta: ' + lib.next : '');
+  if (lib && lib.name) C.plantilla = 'Venía: ' + lib.name + (lib.next ? SEP + 'Siguiente en la carpeta: ' + lib.next : '');
   return { ym, cells: C };
 }
 
@@ -228,7 +229,7 @@ for (const f of files) {
   const P = pr && pr.s >= 2 ? pr.v : null;
   const propMonths = P ? (P.meses ? Object.keys(P.meses) : [P.ym || next]) : [];
   const meses = [...new Set([...(prev.meses || []), r.ym, next, ...propMonths, ...Object.keys(cbm).filter((k) => k <= ymAdd(r.ym, 3))])].sort();
-  for (const ym of meses) if (cbm[ym]) put(ym, 'competencias', cbm[ym].join('\n'), 'auto');
+  for (const ym of meses) if (cbm[ym]) put(ym, 'competencias', cbm[ym].join(SEP), 'auto');
   if (P) { const list = P.meses || { [P.ym || next]: P.cells || {} }; for (const [ym, cs] of Object.entries(list)) for (const [k, v] of Object.entries(cs)) put(ym, k, v, 'prop'); }
   const body = { foco: { meses, cells, auto, updated: new Date().toISOString() } };
   const out = path.join(REPORT, 'foco-' + key + '.json'); fs.writeFileSync(out, JSON.stringify(body, null, 1));

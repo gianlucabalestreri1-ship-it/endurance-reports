@@ -885,6 +885,12 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   la zona** (¿FIT mal vinculado/rodaje o no hizo el estímulo?) · FIT de 1 vuelta (la media no refleja bloques) · calidad sin
   FIT ni ritmos · adherencia <60% (confirmar falta de REGISTRO) · estado en rojo.
 - Probado headless con datos reales (Valentina, Gianluca) a 960 y 1366 px: abre mostrando el mes ejecutado + los 2 siguientes.
+- **EXTRACCIÓN = ESTÁNDAR APROBADO (coach 2026-12-27: "EXCELENTE, mantené exactamente el mismo trabajo"):** en TODA extracción
+  futura (Foco, renovación, feedback) mantener el mismo nivel: laps por rep desde `avg_speed`, reps prog vs ejec, sRPE prog vs ejec,
+  tendencia de ritmo y de FC entre reps, pausas fuera, alertas de zona/FIT mal vinculado. No simplificar.
+- **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
+  test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
+  para leer por bloques/sesión. Aplica también a las propuestas que escribe el asistente y a cualquier texto en la planificación.
 
 ### TRIAGE de renovaciones por ARQUETIPO (`generator/triage.js` + `make_triage_xlsx.py`)
 Encarna el PRINCIPIO RECTOR (§0): trabajar por bloques, lo urgente primero, todo de un pantallazo.
