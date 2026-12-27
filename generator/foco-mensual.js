@@ -77,6 +77,30 @@ function workReps(s, t) { // laps de trabajo del bloque principal (sin pausas/re
   return null;
 }
 
+// VDOT de Daniels (data/daniels-sistema): equivalencias de marca desde un esfuerzo máximo.
+function vdotOf(m, sec) { const t = sec / 60, v = m / t; const vo2 = -4.6 + 0.182258 * v + 0.000104 * v * v;
+  const pc = 0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.exp(-0.1932605 * t); return vo2 / pc; }
+function predSec(V, m) { let lo = 5, hi = 400; for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (vdotOf(m, mid * 60) > V) lo = mid; else hi = mid; } return (lo + hi) / 2 * 60; }
+const fmtT = (sec) => { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), x = sec % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+
+// Esfuerzo A TOPE no programado (carrera/test "encubierto" dentro de una sesión de base o suelta — caso Gianluca 4K 19/12):
+// tramo continuo ≥2 km de vueltas ≥0,4 km, ≥20"/km más rápido que el techo de la zona programada, y FC máx del tramo
+// ≥95% de la FC máx del mes. Devuelve {dist, sec, pace, paces, hm} o null.
+function allOutSegment(s, monthMaxHr, z4fast) {
+  if (!s.executed || !s.hasFit || TEST_TITLE.test(s.title || '')) return null;
+  const t = workTarget(s);
+  // umbral de "a tope": sesión con zona programada → ≥20"/km más rápido que su techo; sin zona (actividad suelta) → más rápido
+  // que el techo de Z4 (umbral) del mes
+  const thr = t && t.fast != null ? t.fast - 20 : z4fast; if (thr == null) return null;
+  const laps = (s.laps || []).filter((l) => (l.distKm || 0) >= 0.05).map((l) => ({ p: paceSec(l.pace), d: l.distKm || 0, hm: l.hrM || null }));
+  let best = null, cur = [];
+  const close = () => { const d = cur.reduce((a, l) => a + l.d, 0); if (d >= 2 && (!best || d > best.dist)) { const sec = cur.reduce((a, l) => a + l.p * l.d, 0);
+    best = { dist: d, sec, pace: sec / d, paces: cur.map((l) => l.p), hm: Math.max(0, ...cur.map((l) => l.hm || 0)) || null }; } cur = []; };
+  for (const l of laps) { if (l.p && l.p < 480 && l.d >= 0.4 && l.p <= thr) cur.push(l); else close(); } close();
+  if (!best) return null; if (best.hm && monthMaxHr && best.hm < 0.95 * monthMaxHr) return null;
+  return best;
+}
+
 function snippet(c, n) { c = String(c || '').replace(/\s+/g, ' ').replace(/(\s*-\s*){2,}/g, ' ').trim(); return c.length > n ? c.slice(0, n - 1) + '…' : c; }
 
 function buildFor(d, plan, form, props) {
@@ -139,6 +163,17 @@ function buildFor(d, plan, form, props) {
   if (missing) alerts.push(missing + ' sesión(es) de calidad sin FIT ni ritmos en el feedback');
   if (oneLap) alerts.push(oneLap + ' FIT de una sola vuelta: la media NO refleja los bloques (leer estructura + sRPE)');
 
+  // ---- Esfuerzos a tope no programados → referencia (alerta + sesiones de referencia + valoraciones)
+  let mMax = 0; for (const s of sess) for (const l of s.laps || []) if (l.hrM > mMax) mMax = l.hrM;
+  const tops = [];
+  let z4fast = null; for (const s of sess) for (const t of s.targets || []) if (t.zone === 4 && t.range) { const f = paceSec(String(t.range).split(/[–-]/)[1]); if (f && (z4fast == null || f < z4fast)) z4fast = f; }
+  for (const s of sess) { const e = allOutSegment(s, mMax, z4fast); if (!e) continue;
+    const V = vdotOf(e.dist * 1000, e.sec); const p5 = predSec(V, 5000), p10 = predSec(V, 10000);
+    const txt = dm(s.execDate || s.date) + ' ESFUERZO A TOPE no programado (en "' + s.title + '"): ' + e.dist.toFixed(1) + ' km en ' + fmtT(e.sec) + ' a ' + fmtP(e.pace) + '/km · vueltas ' + e.paces.map(fmtP).join(' ') + (e.hm ? ' · FC máx ' + e.hm : '')
+      + ' → equivale (VDOT ' + V.toFixed(1) + ', Daniels) a 5K ' + fmtT(p5) + ' (' + fmtP(p5 / 5) + ') · 10K ' + fmtT(p10) + ' (' + fmtP(p10 / 10) + ')';
+    tops.push(txt); alerts.unshift('★ ' + txt + ' — MARCA DE REFERENCIA: confirmar si fue carrera/test y cargarla en la ficha'); }
+  if (tops.length) { C.refs = tops.map((x) => '★ ' + x).join(SEP) + SEP + C.refs; }
+
   // ---- Dolor
   for (const s of sess) if (s.painClass === 'active') alerts.push('Dolor ' + dm(s.date) + ' ' + s.title + ': "' + snippet(s.comment, 80) + '"');
 
@@ -152,10 +187,11 @@ function buildFor(d, plan, form, props) {
     else val.push(dm(s.date) + ' ' + s.title + ' — sin splits (resultado a cargar)');
   }
   let hmax = null;
-  for (const s of sess) for (const l of s.laps || []) if (l.hrM && (!hmax || l.hrM > hmax.v)) hmax = { v: l.hrM, d: s.date, t: s.title };
+  for (const s of sess) for (const l of s.laps || []) if (l.hrM && (!hmax || l.hrM > hmax.v)) hmax = { v: l.hrM, d: s.execDate || s.date, t: s.title };
   if (hmax) val.push('FC máx registrada en el mes: ' + hmax.v + ' (' + dm(hmax.d) + ' ' + hmax.t + ') → comparar con la FCmáx de sus zonas');
   const lastTest = ((plan && plan.tests) || []).filter((t) => t.resultado).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
   if (lastTest) val.push('Último test con resultado: ' + lastTest.tipo + ' ' + lastTest.resultado + ' (' + lastTest.fecha + ')');
+  if (tops.length) val.unshift(...tops.map((x) => '★ ' + x));
   C.valoraciones = val.join(SEP);
 
   // ---- Formulario: estado + comentarios

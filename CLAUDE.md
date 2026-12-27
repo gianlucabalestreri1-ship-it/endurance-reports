@@ -888,6 +888,18 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
 - **EXTRACCIÓN = ESTÁNDAR APROBADO (coach 2026-12-27: "EXCELENTE, mantené exactamente el mismo trabajo"):** en TODA extracción
   futura (Foco, renovación, feedback) mantener el mismo nivel: laps por rep desde `avg_speed`, reps prog vs ejec, sRPE prog vs ejec,
   tendencia de ritmo y de FC entre reps, pausas fuera, alertas de zona/FIT mal vinculado. No simplificar.
+- **ESFUERZOS A TOPE NO PROGRAMADOS = marca de referencia (coach 2026-12-27, caso Gianluca 4K 19/12 a 3:47 dentro de una
+  "Base"):** el script los detecta solo en CUALQUIER sesión (aunque sea de base o una actividad suelta): tramo continuo ≥2 km de
+  vueltas ≥0,4 km, ≥20"/km más rápido que el techo de la zona programada (sin zona: más rápido que el techo de Z4 del mes) y FC
+  máx ≥95% de la máx del mes. Sale ★ primero en Alertas, en Sesiones de referencia y en Valoraciones, con **equivalencias VDOT
+  (Daniels `daniels-sistema`) a 5K/10K** para leer el ritmo meta. Cargarlo como marca en la ficha (PRs) tras confirmarlo con el coach.
+- **FECHA DE FIT EN UTC (fix 2026-12-27):** ET guarda `session_date` en UTC → una corrida nocturna (después de las 21 h AR) caía
+  al día siguiente. `SB.localDay()` (lib/session-blocks.js) la pasa a hora argentina (env `ET_TZ` para otra zona); lo usan
+  renewal.js y el cross-day del feedback.
+- **RELOJ QUE PARTE LA SALIDA EN VARIOS ARCHIVOS (fix 2026-12-27):** entrada en calor + carrera/test + vuelta a la calma = FITs
+  distintos el mismo día; ET pega UNO solo. Antes, el resto se descartaba como "ya representado" y se perdía el esfuerzo clave.
+  Ahora solo se descarta si la distancia coincide (±25%) con el FIT ya pegado; si no, sigue al emparejamiento cross-day o queda
+  como fila "(actividad sin sesión programada)".
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
   para leer por bloques/sesión. Aplica también a las propuestas que escribe el asistente y a cualquier texto en la planificación.

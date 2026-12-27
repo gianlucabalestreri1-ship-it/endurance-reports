@@ -210,7 +210,7 @@ async function pairCrossDayFits(session, microId, sessions, rawRun) {
     if (!realDevice(dev) || !/run/i.test(f.sport_code || '')) continue;
     const km = parseFloat(dev.distance) || 0;
     if (km < 1) continue;                      // fragmentos <1km (artefactos GPS / pausas de relojes que parten la corrida)
-    fits.push({ id: f.id, date: d10(f.session_date), km });
+    fits.push({ id: f.id, date: SB.localDay(f.session_date), km });
   }
   // de-dup (misma corrida subida por 2 fuentes: misma fecha ±1 y distancia ~igual)
   const kept = [];
@@ -221,7 +221,11 @@ async function pairCrossDayFits(session, microId, sessions, rawRun) {
   const assigned = new Set(), usedFit = new Set(), matchedDates = new Set();
   for (const f of kept) {
     // si ya hay una sesión con FIT en esa fecha, ese fit ya está representado (ET lo pegó)
-    if (sessions.some((ss) => ss.date === f.date && ss.hasFit)) { usedFit.add(f.id); matchedDates.add(f.date); continue; }
+    // OJO: solo si ESE archivo es el mismo (distancia ~igual). Relojes que parten la salida en varios archivos (entrada en calor +
+    // carrera/test + vuelta a la calma) dejan FITs DISTINTOS el mismo día; ET pega uno solo (caso Gianluca 19/12: pegó la entrada
+    // en calor de 2,15 km y el 4K a tope se perdía). El resto sigue al emparejamiento / fila "(actividad sin sesión programada)".
+    const kmOf = (x) => parseFloat(String(x || '').replace(',', '.')) || 0;
+    if (sessions.some((ss) => ss.date === f.date && ss.hasFit && (!f.km || !kmOf(ss.realDist) || Math.abs(kmOf(ss.realDist) - f.km) / Math.max(kmOf(ss.realDist), f.km) <= 0.25))) { usedFit.add(f.id); matchedDates.add(f.date); continue; }
     let best = null, bs = 1e9;
     for (const x of rawRun) {
       const ss = sessions[x.idx];
@@ -250,7 +254,7 @@ async function pairCrossDayFits(session, microId, sessions, rawRun) {
   for (const slot of (micro.fits || [])) if (Array.isArray(slot)) for (const f of slot) if (f && f.id) {
     const dev = f.device_info || {};
     if (!realDevice(dev) || !/cycl|bike|bici|mtb|ride|velo|ciclis|ruta|gravel/i.test(f.sport_code || '')) continue;
-    const date = d10(f.session_date), km = parseFloat(dev.distance) || 0;
+    const date = SB.localDay(f.session_date), km = parseFloat(dev.distance) || 0;
     if (!bikeByDate[date] || km > (bikeByDate[date].km || 0)) bikeByDate[date] = { id: f.id, date, km };
   }
   const usedBikeDate = new Set();
