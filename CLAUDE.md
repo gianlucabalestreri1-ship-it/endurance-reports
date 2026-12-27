@@ -855,6 +855,37 @@ Reyes `1PU3bQ_t75m5gjOZ3AdGZa_TSgVFhwzT8`, Martin Sueta `1RFdIHPn1L5OXrXiT65FAaE
   agrupa por zona. Ej.: `NOR Z3-4 Umbral · 3×10'/90"`. El coach tenía 16 plantillas de Z1 (cada 5', 30-105') en una
   sola carpeta "Sesiones de entrenamiento - Noruegas" → **colapsar a 3-4 canónicas** y ajustar duración al soltarlas.
 
+### FOCO MENSUAL — capa de DECISIÓN de la renovación en la app (decisión coach 2026-12-27)
+El perfil de cada atleta en la app de Planificación (artifact `Mmivm5LaqsA6HZ7yjv7TEg`) se trabaja en **Foco mensual**
+(meses en columnas, filas = foco) en vez de la grilla semanal (que queda como toggle "Grilla semanal", por navegador).
+Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 renovaciones en 2 h).
+- **Filas (orden fijo):** ⚠ Alertas · Estado/carga (form) · Competencias · Mesociclo/mes · Tipo · Ritmo meta + qué le falta ·
+  Comentarios del atleta · Sesiones de referencia · Volumen ejecutado · Volumen semanal objetivo · Obs. entrenador ·
+  Intensidad prioritaria · Valoraciones/tests · Tipos de entrenamiento · Taper · **Plantilla ET a cargar (última)**.
+- **Modelo:** `plans/<key>.foco = {meses:["YYYY-MM"], cells:{ym:{fila:texto}}, auto:{"ym|fila":"auto"|"prop"}, updated}`.
+  Celda `auto` = dato extraído (celeste) · `prop` = propuesta del asistente (ámbar) · sin marca = del coach (blanco).
+  Editar una celda le saca la marca → pasa a ser del coach y el script **nunca la pisa**.
+- **Flujo:** (1) form con ventana **35 días** (`node build-form-responses.js <csv> 35`; la de 14 suele dar 0 a fin de mes) →
+  (2) `node renewal.js <ids>` → (3) volcar la ficha de la app (ArtifactData get `plans/<key>` con out_dir) →
+  (4) escribir `report/foco-propuestas.json` = `{<nombre_norm>:{meses:{"YYYY-MM":{meso,tipo,ritmo,volObj,intensidad,tipos,taper,plantilla}}}}`
+  (lo ESCRIBE EL ASISTENTE razonando y citando fuente, §0.1 — el script no decide) → (5)
+  `node generator/foco-mensual.js <planIds> --plans-dir <volcado> --roster <meta/roster.json>` → `report/foco-<key>.json` →
+  (6) ArtifactData `update` de `plans/<key>` con ese archivo (**pinneado** a la versión leída) → avisar al coach que **recargue**.
+- **Qué autocompleta** (mes ejecutado = microciclos que arrancaron ≤31 días atrás): volumen por semana prog→ejec (km de
+  reloj + km manuales sin reloj; "s/d" si entrenó sin km) + adherencia; sesiones de referencia (HIT/ThT/clave/fondo/test):
+  reps prog vs ejec (si las vueltas superan 1,3× las reps = **autolap**, no se cuentan como reps), ritmos por rep desde
+  `avg_speed` (sin pausas >8'/km ni recuperos: solo vueltas dentro del rango de la zona −25"/+15"), tendencia de ritmo entre
+  reps (cayó/se mantuvo/se aceleró) y de FC (`hrSeq` por rep en `lib/session-blocks.js`: ascendente ≥+5 / estable / descendente),
+  sRPE (solo si lo cargó), comentario; valoraciones (laps candidatas del test "confirmar cuál es", FC máx registrada del mes,
+  último test con resultado); estado del form con semáforo (energía/motivación ≤5 🔴, ≤7 🟡); comentarios del form
+  (Cambios/Molestias/Carreras/Motivación/Nota); competencias por mes (comp[] de la ficha + fechas de Objetivos); plantilla
+  de librería que venía (`libMeso`).
+- **Alertas automáticas:** dolor activo · molestia en el form · corrió POR ENCIMA de la zona (mediana > 5" más rápida que el
+  techo) · reps incompletas (≤80% → no progresar dosis) · sRPE ≤ prog−2 en calidad (quedó corto) · **FIT sin ninguna vuelta en
+  la zona** (¿FIT mal vinculado/rodaje o no hizo el estímulo?) · FIT de 1 vuelta (la media no refleja bloques) · calidad sin
+  FIT ni ritmos · adherencia <60% (confirmar falta de REGISTRO) · estado en rojo.
+- Probado headless con datos reales (Valentina, Gianluca) a 960 y 1366 px: abre mostrando el mes ejecutado + los 2 siguientes.
+
 ### TRIAGE de renovaciones por ARQUETIPO (`generator/triage.js` + `make_triage_xlsx.py`)
 Encarna el PRINCIPIO RECTOR (§0): trabajar por bloques, lo urgente primero, todo de un pantallazo.
 - `node plans.js --report` → `report/plans-expiry-data.json` (vencidos + por vencer ≤7d).
