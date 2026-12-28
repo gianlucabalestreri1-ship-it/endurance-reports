@@ -131,37 +131,36 @@ function buildFor(d, plan, form, props) {
   // ---- Sesiones de referencia
   const qual = sess.filter((s) => s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT' || s.key || QUAL_TITLE.test(s.title || ''));
   const rank = (s) => (s.key ? 0 : 1) + (s.cat === 'HIT' ? 0 : s.cat === 'LIT' ? 2 : 1);
-  const lines = []; let missing = 0; let oneLap = 0;
+  const lines = []; const inRefs = new Set();
   qual.sort((a, b) => (a.execDate || a.date).localeCompare(b.execDate || b.date));
   for (const s of qual) {
     const head = dm(s.execDate || s.date) + ' ' + (s.key ? '★ ' : '') + s.title;
     if (!s.executed) { lines.push(head + ' — no ejecutada'); continue; }
-    const t = workTarget(s); const w = workReps(s, t); const bits = [];
+    const t = workTarget(s); const w = workReps(s, t); const bits = []; const warn = [];
     if (t) bits.push('Z' + t.zone + ' ' + t.range.replace(/'/g, ':'));
     if (w) {
       const med = w.paces.slice().sort((a, b) => a - b)[Math.floor(w.paces.length / 2)];
       let dose = '';
       if (t.reps && t.reps > 1) dose = w.n > t.reps * 1.3 ? t.reps + ' reps prog · ' + w.n + ' vueltas de trabajo (autolap) · ' : t.reps + ' prog → ' + w.n + ' ejec · ';
-      if (t.reps && w.n <= t.reps * 0.8) alerts.push(dm(s.date) + ' ' + s.title + ': ' + w.n + '/' + t.reps + ' reps → no completó (no progresar la dosis)');
+      if (t.reps && w.n <= t.reps * 0.8) warn.push(w.n + '/' + t.reps + ' reps: no completó (no progresar la dosis)');
       const pl = w.paces.length > 12 ? w.paces.slice(0, 4).map(fmtP).join(' ') + ' … ' + w.paces.slice(-4).map(fmtP).join(' ') + ' (media ' + fmtP(avg(w.paces)) + ')' : w.paces.map(fmtP).join(' ');
       bits.push(dose + pl + (w.src !== 'FIT' ? ' (' + w.src + ')' : ''));
       const pt = trend(w.paces, 'pace'); if (pt) bits.push('ritmo ' + pt);
       const hv = (w.hrs || []).filter(Boolean); if (hv.length >= 3) bits.push('FC ' + hv[0] + '→' + hv[hv.length - 1] + ' ' + trend(hv, 'hr'));
-      if (t.fast && med < t.fast - 5) alerts.push(dm(s.date) + ' ' + s.title + ': corrió POR ENCIMA de la zona (mediana ' + fmtP(med) + ' vs Z' + t.zone + ' ' + t.range.replace(/'/g, ':') + ')');
-    } else if (s.hasFit && (s.laps || []).length <= 1) { bits.push('FIT de 1 vuelta (sin splits)'); oneLap++; }
+      if (t.fast && med < t.fast - 5) warn.push('corrió POR ENCIMA de la zona (mediana ' + fmtP(med) + ')');
+    } else if (s.hasFit && (s.laps || []).length <= 1) { bits.push('FIT de 1 vuelta (sin splits)'); warn.push('la media NO refleja los bloques: leer estructura + sRPE'); }
     else if (s.hasFit && t) { const L = (s.laps || []).map((l) => ({ p: paceSec(l.pace), d: l.distKm || 0 })).filter((l) => l.p && l.p < 480 && l.d > 0); const dd = L.reduce((x, l) => x + l.d, 0); const mp = dd ? L.reduce((x, l) => x + l.p * l.d, 0) / dd : null;
-      bits.push('ninguna vuelta en Z' + t.zone + (mp ? ' (' + dd.toFixed(1) + ' km a ' + fmtP(mp) + ' medio)' : '')); alerts.push(dm(s.execDate || s.date) + ' ' + s.title + ': el FIT no tiene vueltas en Z' + t.zone + ' → ¿FIT mal vinculado (rodaje) o no hizo el estímulo? revisar en ET'); }
-    else if (!s.hasFit) { bits.push(s.realPace ? 'medio ' + s.realPace : 'sin datos de ritmo'); if (!s.realPace) missing++; }
+      bits.push('ninguna vuelta en Z' + t.zone + (mp ? ' (' + dd.toFixed(1) + ' km a ' + fmtP(mp) + ' medio)' : '')); warn.push('¿FIT mal vinculado (rodaje) o no hizo el estímulo? revisar en ET'); }
+    else if (!s.hasFit) { bits.push(s.realPace ? 'medio ' + s.realPace : 'sin datos de ritmo'); if (!s.realPace) warn.push('sin FIT ni ritmos en el feedback'); }
     else if (s.realPace) bits.push('medio ' + s.realPace);
     if (s.sRPE != null) bits.push('sRPE ' + s.sRPE + (s.progRpe != null ? '/' + s.progRpe + ' prog' : ''));
-    if (s.painClass === 'active') bits.push('DOLOR');
+    if (s.painClass === 'active') warn.push('DOLOR');
     const cm = snippet(s.comment, 90); if (cm && !/^[\d\s.,:'"\/-]+$/.test(cm)) bits.push('"' + cm + '"');
-    lines.push(head + ' · ' + bits.join(' · '));
-    if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) alerts.push(dm(s.date) + ' ' + s.title + ': sRPE ' + s.sRPE + ' vs ' + s.progRpe + ' prog → posible margen para progresar (quedó corto)');
+    if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) warn.push('sRPE muy por debajo de lo programado → margen para progresar (quedó corto)');
+    lines.push((warn.length ? '⚠ ' : '') + head + ' · ' + bits.join(' · ') + (warn.length ? ' → ' + warn.join(' · ') : ''));
+    inRefs.add(s);
   }
   C.refs = lines.length ? lines.join(SEP) : 'Sin sesiones de calidad registradas en el mes';
-  if (missing) alerts.push(missing + ' sesión(es) de calidad sin FIT ni ritmos en el feedback');
-  if (oneLap) alerts.push(oneLap + ' FIT de una sola vuelta: la media NO refleja los bloques (leer estructura + sRPE)');
 
   // ---- Esfuerzos a tope no programados → referencia (alerta + sesiones de referencia + valoraciones)
   let mMax = 0; for (const s of sess) for (const l of s.laps || []) if (l.hrM > mMax) mMax = l.hrM;
@@ -171,11 +170,10 @@ function buildFor(d, plan, form, props) {
     const V = vdotOf(e.dist * 1000, e.sec); const p5 = predSec(V, 5000), p10 = predSec(V, 10000);
     const txt = dm(s.execDate || s.date) + ' ESFUERZO A TOPE no programado (en "' + s.title + '"): ' + e.dist.toFixed(1) + ' km en ' + fmtT(e.sec) + ' a ' + fmtP(e.pace) + '/km · vueltas ' + e.paces.map(fmtP).join(' ') + (e.hm ? ' · FC máx ' + e.hm : '')
       + ' → equivale (VDOT ' + V.toFixed(1) + ', Daniels) a 5K ' + fmtT(p5) + ' (' + fmtP(p5 / 5) + ') · 10K ' + fmtT(p10) + ' (' + fmtP(p10 / 10) + ')';
-    tops.push(txt); alerts.unshift('★ ' + txt + ' — MARCA DE REFERENCIA: confirmar si fue carrera/test y cargarla en la ficha'); }
-  if (tops.length) { C.refs = tops.map((x) => '★ ' + x).join(SEP) + SEP + C.refs; }
+    tops.push(txt + ' — MARCA DE REFERENCIA: confirmar si fue carrera/test y cargarla en la ficha'); }
 
   // ---- Dolor
-  for (const s of sess) if (s.painClass === 'active') alerts.push('Dolor ' + dm(s.date) + ' ' + s.title + ': "' + snippet(s.comment, 80) + '"');
+  for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s)) alerts.push('Dolor ' + dm(s.date) + ' ' + s.title + ': "' + snippet(s.comment, 80) + '"');
 
   // ---- Valoraciones + FC máx registrada
   const val = [];
@@ -214,7 +212,7 @@ function buildFor(d, plan, form, props) {
   const sc = sess.filter((s) => s.executed && s.comment && snippet(s.comment, 400).length > 40 && !QUAL_TITLE.test(s.title) && s.cat === 'LIT').slice(-2);
   if (sc.length) C.comentarios = (C.comentarios ? C.comentarios + SEP : '') + sc.map((s) => dm(s.date) + ' ' + s.title + ': "' + snippet(s.comment, 110) + '"').join(SEP);
 
-  C.alertas = [...new Set(alerts)].map((a) => '• ' + a).join(SEP);
+  C.alertas = [...new Set(alerts)].map((a) => '• ' + a).join(SEP); // '' si no hay → se borra la celda auto anterior
 
   // ---- Plantilla de librería en curso (dato) — la de próximo mes la propone el asistente
   const lib = d.libMeso;
@@ -256,7 +254,8 @@ for (const f of files) {
   const form = fk && fk.s >= 2 ? forms[fk.k] : null;
   const r = buildFor(d, plan, form, props); if (!r) { console.error('sin microciclos en ventana para', name); continue; }
   const prev = (plan && plan.foco) || {}; const cells = {}; const auto = {}; const pCells = prev.cells || {}; const pAuto = prev.auto || {};
-  const put = (ym, k, v, flag) => { if (!v) return; const cur = (pCells[ym] || {})[k]; if (cur && !pAuto[ym + '|' + k]) return; // celda del coach
+  const put = (ym, k, v, flag) => { const cur = (pCells[ym] || {})[k]; if (cur && !pAuto[ym + '|' + k]) return; // celda del coach: nunca se toca
+    if (!v) { if (cur && pAuto[ym + '|' + k]) { (cells[ym] = cells[ym] || {})[k] = { __delete__: true }; auto[ym + '|' + k] = { __delete__: true }; } return; } // dato que ya no aplica
     (cells[ym] = cells[ym] || {})[k] = v; auto[ym + '|' + k] = flag; };
   for (const [k, v] of Object.entries(r.cells)) put(r.ym, k, v, 'auto');
   const next = ymAdd(r.ym, 1);

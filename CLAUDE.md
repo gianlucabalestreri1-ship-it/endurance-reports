@@ -861,7 +861,9 @@ El perfil de cada atleta en la app de Planificación (artifact `Mmivm5LaqsA6HZ7y
 Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 renovaciones en 2 h).
 - **Filas (orden fijo):** ⚠ Alertas · Estado/carga (form) · Competencias · Mesociclo/mes · Tipo · Ritmo meta + qué le falta ·
   Comentarios del atleta · Sesiones de referencia · Volumen ejecutado · Volumen semanal objetivo · Obs. entrenador ·
-  Intensidad prioritaria · Valoraciones/tests · Tipos de entrenamiento · Taper · **Plantilla ET a cargar (última)**.
+  Intensidad prioritaria · **Microciclo recomendado** (reemplazó a "Tipos de entrenamiento", 2026-12-27: semana tipo Lu…Do con
+  la clasificación de sesiones de ET + fuente al final) · Valoraciones/tests · Taper · **Plantilla ET a cargar (última)**.
+  Las renovaciones viejas quedan al FINAL de la ficha como "Historial de renovaciones" (cerrado); no se escriben más.
 - **Modelo:** `plans/<key>.foco = {meses:["YYYY-MM"], cells:{ym:{fila:texto}}, auto:{"ym|fila":"auto"|"prop"}, updated}`.
   Celda `auto` = dato extraído (celeste) · `prop` = propuesta del asistente (ámbar) · sin marca = del coach (blanco).
   Editar una celda le saca la marca → pasa a ser del coach y el script **nunca la pisa**.
@@ -903,6 +905,11 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
 - **Mesociclo/mes y Tipo (coach 2026-12-27):** "Mesociclo / mes" es del COACH (solo rotula a qué mes/meso corresponde) → el
   asistente NO la propone. "Tipo (período)" = rótulo CORTO en mayúsculas, sin explicación: ej. `ESPECÍFICO PRECOMP / CARRERA 4K`,
   `ESPECÍFICO / TAPER 10K`, `PREPARATORIO → ESPECÍFICO`.
+- **NO DUPLICAR (regla fija, coach 2026-12-27):** cada dato vive en UNA sola fila. Las advertencias de una SESIÓN van en su propia
+  línea de "Sesiones de referencia" con prefijo **⚠** (la app pinta ese párrafo en ROJO) — "Alertas" queda SOLO para lo que no es
+  una sesión (adherencia, molestia/estado del form, dolor en una sesión que no figura en referencias). El ★ esfuerzo a tope va
+  SOLO en Valoraciones. Taper solo en su fila (no repetirlo en el microciclo). Ritmo meta en 2-3 líneas: meta · equivalente
+  actual · qué le falta [fuente]. Las celdas se ven con formato (párrafos, ⚠ rojo, ★ negrita) y pasan a texto al hacer clic.
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
   para leer por bloques/sesión. Aplica también a las propuestas que escribe el asistente y a cualquier texto en la planificación.
