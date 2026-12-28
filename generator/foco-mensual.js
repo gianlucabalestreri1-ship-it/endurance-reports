@@ -112,7 +112,6 @@ function buildFor(d, plan, form, props) {
   const sess = win.flatMap((m) => m.sessions.map((s) => Object.assign({ _m: m }, s))).filter((s) => !s.strength && !s.future);
   const byTime = (d.planPeakKm || 0) < 10;
   const C = {}; // rowKey -> text
-  const alerts = [];
 
   // ---- Volumen ejecutado (COMPACTO, coach 2026-12-28: "con pocas palabras entender qué estoy viendo")
   const wk = []; let tp = 0, te = 0, ts = 0, td = 0;
@@ -125,7 +124,6 @@ function buildFor(d, plan, form, props) {
   const adh = ts ? Math.round(100 * td / ts) : null;
   C.volEjec = (te ? Math.round(tp) + ' → ' + Math.round(te) + ' km (' + Math.round(100 * te / (tp || te)) + '%) · ' + (te / win.length).toFixed(0) + '/sem' : Math.round(tp) + ' km prog · ejec s/d')
     + ' · adh ' + (adh == null ? 's/d' : adh + '%') + (byTime ? ' (plan por tiempo)' : '') + '\nSemanas: ' + wk.join(' · ');
-  if (adh != null && adh < 60) alerts.push('Adherencia ' + adh + '% — ¿falta de registro?');
 
   // ---- Sesiones de referencia: UNA línea por sesión · ⚠ = advertencia (la app la pinta en rojo)
   const qual = sess.filter((s) => s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT' || s.key || QUAL_TITLE.test(s.title || ''));
@@ -152,60 +150,46 @@ function buildFor(d, plan, form, props) {
     if (s.sRPE != null) bits.push('sRPE ' + s.sRPE + (s.progRpe != null ? '/' + s.progRpe : ''));
     if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) warn.push('quedó corto');
     if (s.painClass === 'active') warn.push('DOLOR');
+    if (TEST_TITLE.test(s.title || '')) { const L = (s.laps || []).map((l) => ({ d: l.distKm, p: paceSec(l.pace) })).filter((l) => l.p && l.p < 480 && l.d >= 0.3);
+      if (L.length) bits.push('mejores ' + L.sort((a, b) => a.p - b.p).slice(0, 3).map((l) => l.d.toFixed(1) + 'K ' + fmtP(l.p)).join(' · ') + ' (confirmar)'); else if (!w) bits.push('sin splits (cargar)'); }
     lines.push((warn.length ? '⚠ ' : '') + head + (bits.filter(Boolean).length ? ' · ' + bits.filter(Boolean).join(' · ') : '') + (warn.length ? ' — ' + warn.join(', ') : ''));
   }
-  if (noEx.length) lines.push('No ejecutadas: ' + noEx.join(' · '));
-  C.refs = lines.length ? lines.join(SEP) : 'Sin sesiones de calidad en el mes';
-
-  // ---- Esfuerzos a tope no programados → referencia (alerta + sesiones de referencia + valoraciones)
+  // ---- Esfuerzos a tope no programados (★) — van en Sesiones de referencia, arriba
   let mMax = 0; for (const s of sess) for (const l of s.laps || []) if (l.hrM > mMax) mMax = l.hrM;
   const tops = [];
   let z4fast = null; for (const s of sess) for (const t of s.targets || []) if (t.zone === 4 && t.range) { const f = paceSec(String(t.range).split(/[–-]/)[1]); if (f && (z4fast == null || f < z4fast)) z4fast = f; }
   for (const s of sess) { const e = allOutSegment(s, mMax, z4fast); if (!e) continue;
     const V = vdotOf(e.dist * 1000, e.sec); const p5 = predSec(V, 5000), p10 = predSec(V, 10000);
-    tops.push({ hm: e.hm, txt: dm(s.execDate || s.date) + ' ' + e.dist.toFixed(1) + 'K a tope: ' + fmtT(e.sec) + ' (' + fmtP(e.pace) + ')' + (e.hm ? ' · FC ' + e.hm + (e.hm >= mMax ? ' (máx del mes: ¿FCmáx de zonas al día?)' : '') : '') + ' → VDOT ' + V.toFixed(1).replace('.', ',') + ' ≈ 5K ' + fmtP(p5 / 5) + ' · 10K ' + fmtP(p10 / 10) + ' [Daniels]' }); }
-
-  // ---- Dolor
-  for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s)) alerts.push('Dolor ' + dm(s.date) + ': ' + snippet(s.comment, 50));
-
-  // ---- Valoraciones + FC máx registrada
-  const val = [];
-  for (const s of sess.filter((x) => TEST_TITLE.test(x.title || ''))) {
-    if (!s.executed) { val.push(dm(s.date) + ' ' + s.title + ': no ejecutado'); continue; }
-    const laps = (s.laps || []).map((l) => ({ d: l.distKm, p: paceSec(l.pace), hm: l.hrM })).filter((l) => l.p && l.p < 480 && l.d >= 0.3);
-    if (laps.length) { const best = laps.slice().sort((a, b) => a.p - b.p).slice(0, 3);
-      val.push(dm(s.date) + ' ' + s.title + ': mejores vueltas ' + best.map((l) => l.d.toFixed(1) + 'K ' + fmtP(l.p)).join(' · ') + ' (confirmar)'); }
-    else val.push(dm(s.date) + ' ' + s.title + ': sin splits (cargar)');
-  }
-  let hmax = null;
-  for (const s of sess) for (const l of s.laps || []) if (l.hrM && (!hmax || l.hrM > hmax.v)) hmax = { v: l.hrM, d: s.execDate || s.date, t: s.title };
-  if (hmax && !tops.some((x) => x.hm === hmax.v)) val.push('FC máx del mes: ' + hmax.v + ' (' + dm(hmax.d) + ') → ¿FCmáx de zonas al día?');
+    tops.push({ hm: e.hm, txt: '★ ' + dm(s.execDate || s.date) + ' ' + e.dist.toFixed(1) + 'K a tope: ' + fmtT(e.sec) + ' (' + fmtP(e.pace) + ')' + (e.hm ? ' · FC ' + e.hm + (e.hm >= mMax ? ' (máx del mes: ¿FCmáx de zonas al día?)' : '') : '') + ' → VDOT ' + V.toFixed(1).replace('.', ',') + ' ≈ 5K ' + fmtP(p5 / 5) + ' · 10K ' + fmtP(p10 / 10) + ' [Daniels] (confirmar)' }); }
+  let hmax = null; for (const s of sess) for (const l of s.laps || []) if (l.hrM && (!hmax || l.hrM > hmax.v)) hmax = { v: l.hrM, d: s.execDate || s.date };
   const lastTest = ((plan && plan.tests) || []).filter((t) => t.resultado).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
-  if (lastTest) val.push('Último test: ' + lastTest.tipo + ' ' + lastTest.resultado + ' (' + String(lastTest.fecha).slice(5, 7) + '/' + String(lastTest.fecha).slice(0, 4) + ')');
-  if (tops.length) val.unshift(...tops.map((x) => '★ ' + x.txt + ' (confirmar)'));
-  C.valoraciones = val.join(SEP);
+  const refs = [...tops.map((x) => x.txt), ...lines];
+  if (noEx.length) refs.push('No ejecutadas: ' + noEx.join(' · '));
+  if (hmax && !tops.some((x) => x.hm === hmax.v)) refs.push('FC máx del mes: ' + hmax.v + ' (' + dm(hmax.d) + ') → ¿FCmáx de zonas al día?');
+  if (lastTest) refs.push('Último test: ' + lastTest.tipo + ' ' + lastTest.resultado + ' (' + String(lastTest.fecha).slice(5, 7) + '/' + String(lastTest.fecha).slice(0, 4) + ')');
+  C.refs = refs.length ? refs.join(SEP) : 'Sin sesiones de calidad en el mes';
+  // adherencia baja → arriba del volumen (no hay fila de alertas aparte: cada aviso vive en la fila de su dato)
+  if (adh != null && adh < 60) C.volEjec = '⚠ Adherencia ' + adh + '% — ¿falta de registro?' + SEP + C.volEjec;
 
-  // ---- Formulario: estado + comentarios
+  // ---- Comentarios del atleta: estado del form (semáforo) + sus comentarios + ⚠ molestia/dolor
+  const cw = [];
+  for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s)) cw.push('⚠ Dolor ' + dm(s.date) + ': ' + snippet(s.comment, 50));
   const fr = form; const qa = fr ? Object.fromEntries(fr.qa || []) : {};
   const sem = (k, v) => { const n = parseFloat(v); const s = String(v || '').toLowerCase();
     if (k === 'Estrés') return /alto|much/.test(s) ? '🔴' : /medio|moder/.test(s) ? '🟡' : '🟢';
     if (k === 'Sueño') return /mal|poco|regular/.test(s) ? (/regular/.test(s) ? '🟡' : '🔴') : '🟢';
     if (isFinite(n)) return n <= 5 ? '🔴' : n <= 7 ? '🟡' : '🟢'; return ''; };
+  const com = [];
   if (fr) {
-    C.estado = ['Energía', 'Motivación', 'Sueño', 'Estrés'].filter((k) => qa[k]).map((k) => sem(k, qa[k]) + ' ' + k + ' ' + snippet(qa[k], 14).replace(/\.$/, '')).join(' · ') + ' (' + dm(fr.date) + ')';
-    if (/🔴/.test(C.estado)) alerts.push('Estado en rojo (form) → no sumar densidad');
+    const est = ['Energía', 'Motivación', 'Sueño', 'Estrés'].filter((k) => qa[k]).map((k) => sem(k, qa[k]) + ' ' + k + ' ' + snippet(qa[k], 14).replace(/\.$/, '')).join(' · ') + ' (form ' + dm(fr.date) + ')';
+    com.push((/🔴/.test(est) ? '⚠ ' : '') + est + (/🔴/.test(est) ? ' — no sumar densidad' : ''));
     const triv = (v) => !v || /^(no|nada|ninguno|ninguna|sin|-|ok)\b\.?$/i.test(String(v).trim());
-    const cm = [['Cambios', 'Cambios'], ['Molestia', 'Molestias'], ['Carreras', 'Carreras'], ['Motivación', 'Motivación'], ['Sensación', 'Sensación'], ['Nota', 'Nota']]
-      .filter(([k]) => qa[k] && !(k !== 'Motivación' && triv(qa[k]))).map(([k, l]) => l + ': ' + snippet(qa[k], 70));
-    C.comentarios = cm.join(SEP);
-    if (qa.Molestia && !triv(qa.Molestia) && !/^(no|nada|ning|sin)/i.test(String(qa.Molestia).trim())) alerts.push('Molestia (form): ' + snippet(qa.Molestia, 50));
-  } else {
-    C.estado = 'Sin formulario';
-  }
+    if (qa.Molestia && !triv(qa.Molestia) && !/^(no|nada|ning|sin)/i.test(String(qa.Molestia).trim())) cw.push('⚠ Molestia: ' + snippet(qa.Molestia, 60));
+    for (const [k, l] of [['Cambios', 'Cambios'], ['Carreras', 'Carreras'], ['Sensación', 'Sensación'], ['Nota', 'Nota']]) if (qa[k] && !triv(qa[k])) com.push(l + ': ' + snippet(qa[k], 70));
+  } else com.push('Sin formulario');
   const sc = sess.filter((s) => s.executed && s.comment && snippet(s.comment, 400).length > 40 && !QUAL_TITLE.test(s.title) && s.cat === 'LIT').slice(-2);
-  if (sc.length) C.comentarios = (C.comentarios ? C.comentarios + SEP : '') + sc.map((s) => dm(s.date) + ': "' + snippet(s.comment, 70) + '"').join(SEP);
-
-  C.alertas = [...new Set(alerts)].map((a) => '• ' + a).join(SEP); // '' si no hay → se borra la celda auto anterior
+  for (const s of sc) com.push(dm(s.date) + ': "' + snippet(s.comment, 70) + '"');
+  C.comentarios = [...cw, ...com].join(SEP);
 
   // ---- Plantilla de librería en curso (dato) — la de próximo mes la propone el asistente
   const lib = d.libMeso;
@@ -251,6 +235,8 @@ for (const f of files) {
     if (!v) { if (cur && pAuto[ym + '|' + k]) { (cells[ym] = cells[ym] || {})[k] = { __delete__: true }; auto[ym + '|' + k] = { __delete__: true }; } return; } // dato que ya no aplica
     (cells[ym] = cells[ym] || {})[k] = v; auto[ym + '|' + k] = flag; };
   for (const [k, v] of Object.entries(r.cells)) put(r.ym, k, v, 'auto');
+  const OBSOLETE = ['alertas', 'estado', 'valoraciones', 'meso', 'ritmo', 'intensidad', 'taper'];
+  for (const ym of Object.keys(pCells)) for (const k of OBSOLETE) put(ym, k, '', null);
   const next = ymAdd(r.ym, 1);
   const cbm = compsByMonth(plan);
   const pr = Object.entries(props).map(([k, v]) => ({ v, s: tokMatch(k, name) })).sort((x, y) => y.s - x.s)[0];

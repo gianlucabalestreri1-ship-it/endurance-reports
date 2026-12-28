@@ -859,11 +859,17 @@ Reyes `1PU3bQ_t75m5gjOZ3AdGZa_TSgVFhwzT8`, Martin Sueta `1RFdIHPn1L5OXrXiT65FAaE
 El perfil de cada atleta en la app de Planificación (artifact `Mmivm5LaqsA6HZ7yjv7TEg`) se trabaja en **Foco mensual**
 (meses en columnas, filas = foco) en vez de la grilla semanal (que queda como toggle "Grilla semanal", por navegador).
 Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 renovaciones en 2 h).
-- **Filas (orden fijo):** ⚠ Alertas · Estado/carga (form) · Competencias · Mesociclo/mes · Tipo · Ritmo meta + qué le falta ·
-  Comentarios del atleta · Sesiones de referencia · Volumen ejecutado · Volumen semanal objetivo · Obs. entrenador ·
-  Intensidad prioritaria · **Microciclo recomendado** (reemplazó a "Tipos de entrenamiento", 2026-12-27: semana tipo Lu…Do con
-  la clasificación de sesiones de ET + fuente al final) · Valoraciones/tests · Taper · **Plantilla ET a cargar (última)**.
-  Las renovaciones viejas quedan al FINAL de la ficha como "Historial de renovaciones" (cerrado); no se escriben más.
+- **Estructura (definida por el coach 2026-12-28; la columna = el MESOCICLO, rotulado con el mes):**
+  **OBJETIVOS Y ORGANIZACIÓN MACRO** → Competencias · Tipo de mesociclo (ej. "Específica precompetitiva (+ 4K race)").
+  **EJECUCIÓN ANTERIOR** → Volumen semanal ejecutado vs programado · Sesiones de referencia · Comentarios del atleta · Observaciones (coach).
+  **MESOCICLO SIGUIENTE** → Objetivo prioritario (intensidad/énfasis en una frase, ej. "resistencia a ritmo 10K y mantener umbral";
+  ahí va el ritmo meta) · Volúmenes semanales · Microciclo típico propuesto (7 o 14 días: SOLO la estructura Lu…Do, sin dosis) ·
+  Tipos de entrenamiento = las PROGRESIONES del mes por tipo (ej. "10K pace (Z5): 10×800 → 6×1000 → 4×1500 → 3×2000";
+  "Umbral: 5×5' → 6×5' → 4×8' → 3×10'") · Plantilla ET a cargar.
+  Ya NO existen: Alertas, Estado, Valoraciones, Mesociclo/mes, Ritmo meta, Intensidad, Taper (el script borra esas celdas si eran
+  suyas). Cada aviso vive en la fila de su dato: ⚠ sesión → Sesiones de referencia (rojo); ★ esfuerzo a tope, tests, FC máx y último
+  test → Sesiones de referencia; ⚠ adherencia → Volumen; estado del form, ⚠ molestia/dolor → Comentarios del atleta; taper → Tipo +
+  Volúmenes + Tipos. Las renovaciones viejas quedan al FINAL de la ficha como "Historial de renovaciones" (cerrado).
 - **Modelo:** `plans/<key>.foco = {meses:["YYYY-MM"], cells:{ym:{fila:texto}}, auto:{"ym|fila":"auto"|"prop"}, updated}`.
   Celda `auto` = dato extraído (celeste) · `prop` = propuesta del asistente (ámbar) · sin marca = del coach (blanco).
   Editar una celda le saca la marca → pasa a ser del coach y el script **nunca la pisa**.
@@ -902,14 +908,6 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   distintos el mismo día; ET pega UNO solo. Antes, el resto se descartaba como "ya representado" y se perdía el esfuerzo clave.
   Ahora solo se descarta si la distancia coincide (±25%) con el FIT ya pegado; si no, sigue al emparejamiento cross-day o queda
   como fila "(actividad sin sesión programada)".
-- **Mesociclo/mes y Tipo (coach 2026-12-27):** "Mesociclo / mes" es del COACH (solo rotula a qué mes/meso corresponde) → el
-  asistente NO la propone. "Tipo (período)" = rótulo CORTO en mayúsculas, sin explicación: ej. `ESPECÍFICO PRECOMP / CARRERA 4K`,
-  `ESPECÍFICO / TAPER 10K`, `PREPARATORIO → ESPECÍFICO`.
-- **NO DUPLICAR (regla fija, coach 2026-12-27):** cada dato vive en UNA sola fila. Las advertencias de una SESIÓN van en su propia
-  línea de "Sesiones de referencia" con prefijo **⚠** (la app pinta ese párrafo en ROJO) — "Alertas" queda SOLO para lo que no es
-  una sesión (adherencia, molestia/estado del form, dolor en una sesión que no figura en referencias). El ★ esfuerzo a tope va
-  SOLO en Valoraciones. Taper solo en su fila (no repetirlo en el microciclo). Ritmo meta en 2-3 líneas: meta · equivalente
-  actual · qué le falta [fuente]. Las celdas se ven con formato (párrafos, ⚠ rojo, ★ negrita) y pasan a texto al hacer clic.
 - **FORMATO COMPACTO (regla fija, coach 2026-12-28: "con pocas palabras entender qué estoy viendo", todo de un pantallazo):**
   cada celda en POCAS palabras, como las planillas del coach. Sesión de referencia = UNA línea: `fecha título · reps ejec/prog ·
   ritmo mediano · acelera/parejo/cae · FC deriva/estable/baja · sRPE` + `— motivo` si hay ⚠ (el detalle por lap se CALCULA igual,
