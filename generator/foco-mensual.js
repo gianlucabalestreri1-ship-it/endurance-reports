@@ -101,9 +101,13 @@ function allOutSegment(s, monthMaxHr, z4fast) {
   return best;
 }
 
+// fragmento centrado en la palabra de dolor (no el arranque del comentario, que suele ser 'RPE: 5 Piernas: …')
+function painSnippet(c, n) { c = String(c || '').replace(/\s+/g, ' ').trim(); const m = c.match(/dolor|doler|dol[ií]|molest|duele|contractur|lesi[oó]n|sobrecarg|tir[oó]n|calambr|inflama|pincha/i);
+  if (!m || m.index < n / 3) return snippet(c, n); const a = Math.max(0, m.index - Math.floor(n / 3)); const t = c.slice(a, a + n); return (a ? '…' : '') + t + (a + n < c.length ? '…' : ''); }
 function snippet(c, n) { c = String(c || '').replace(/\s+/g, ' ').replace(/(\s*-\s*){2,}/g, ' ').trim(); return c.length > n ? c.slice(0, n - 1) + '…' : c; }
 
 function buildFor(d, plan, form, props) {
+  if (form && (!form.date || daysBetween(String(form.date).slice(0, 10), TODAY) > 7)) form = null; // form viejo (>7 días) = se descarta (regla coach 2026-12-28)
   const micros = (d.micros || []).filter((m) => m.end <= TODAY || (m.start <= TODAY && !m.future));
   const win = micros.filter((m) => daysBetween(m.start, TODAY) <= 31); // ~4 microciclos = el mes que se renueva
   if (!win.length) return null;
@@ -119,16 +123,17 @@ function buildFor(d, plan, form, props) {
     const prog = km(m.progVol); let man = 0;
     for (const s of m.sessions) if (s.executed && !s.hasFit && !s.strength) man += km(s.realDist);
     const ej = km(m.realVol) + man; tp += prog; te += ej; ts += m.progSessions; td += m.doneSessions;
-    wk.push(ej ? Math.round(ej) : (m.doneSessions ? 's/d' : '0'));
+    wk.push(dm(m.start) + ' ' + Math.round(prog) + '→' + (ej ? Math.round(ej) : (m.doneSessions ? 's/d' : '0')));
   }
   const adh = ts ? Math.round(100 * td / ts) : null;
-  C.volEjec = (te ? (tp ? Math.round(tp) + ' → ' + Math.round(te) + ' km (' + Math.round(100 * te / tp) + '%) · ' : 'ejec ' + Math.round(te) + ' km · ') + (te / win.length).toFixed(0) + '/sem' : Math.round(tp) + ' km prog · ejec s/d')
-    + ' · adh ' + (adh == null ? 's/d' : adh + '%') + (byTime ? ' (plan por tiempo)' : '') + '\nSemanas: ' + wk.join(' · ');
+  // SEMANAL prog → ejec (lo que se lee como 'volumen semanal'); el total del mes va aparte y rotulado
+  C.volEjec = (byTime ? 'Plan por tiempo (km orientativos)\n' : '') + 'Por semana (prog → ejec km): ' + wk.join(' · ')
+    + '\nTotal mes: ' + (tp ? Math.round(tp) + ' → ' : '') + (te ? Math.round(te) + ' km' + (tp ? ' (' + Math.round(100 * te / tp) + '%)' : '') : 's/d km') + ' · sesiones ' + td + '/' + ts + ' (' + (adh == null ? 's/d' : adh + '%') + ')';
 
   // ---- Sesiones de referencia: UNA línea por sesión · ⚠ = advertencia (la app la pinta en rojo)
   const qual = sess.filter((s) => s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT' || s.key || QUAL_TITLE.test(s.title || ''));
   const lines = []; const inRefs = new Set(); const noEx = [];
-  const PT = { 'se aceleró': 'acelera', 'cayó': 'cae', 'se mantuvo': 'parejo' }, HT = { ascendente: 'FC deriva', estable: 'FC estable', descendente: 'FC baja' };
+  const PT = { 'se aceleró': 'más rápido al final', 'cayó': 'más lento al final', 'se mantuvo': 'ritmo parejo' }, HT = { ascendente: 'FC sube', estable: 'FC estable', descendente: 'FC baja' };
   qual.sort((a, b) => (a.execDate || a.date).localeCompare(b.execDate || b.date));
   for (const s of qual) {
     const head = dm(s.execDate || s.date) + ' ' + (s.key ? '★ ' : '') + String(s.title || '').replace(/\s+/g, ' ').trim();
@@ -137,18 +142,18 @@ function buildFor(d, plan, form, props) {
     const t = workTarget(s); const w = workReps(s, t); const bits = []; const warn = [];
     if (w) {
       const med = w.paces.slice().sort((x, y) => x - y)[Math.floor(w.paces.length / 2)];
-      if (t.reps && t.reps > 1 && w.n <= t.reps) bits.push(w.n + '/' + t.reps);
-      if (t.reps && w.n <= t.reps * 0.8) warn.push('no completó');
-      bits.push(fmtP(med) + (w.src !== 'FIT' ? ' (coment.)' : ''));
+      if (t.reps && t.reps > 1 && w.n <= t.reps) bits.push(w.n + ' de ' + t.reps + ' reps en zona');
+      if (t.reps && w.n <= t.reps * 0.8) warn.push('faltan ' + (t.reps - w.n) + ' reps en zona (¿no las hizo o salieron fuera de ritmo?)');
+      bits.push('ritmo ' + fmtP(med) + (w.src !== 'FIT' ? ' (del comentario)' : ''));
       const pt = trend(w.paces, 'pace'); if (pt) bits.push(PT[pt] || pt);
       const hv = (w.hrs || []).filter(Boolean); if (hv.length >= 3) bits.push(HT[trend(hv, 'hr')] || '');
-      if (t.fast && med < t.fast - 5) warn.push('por encima de Z' + t.zone + ' (' + fmtP(t.fast) + ')');
+      if (t.fast && med < t.fast - 5) warn.push('más rápido que Z' + t.zone + ' (techo ' + fmtP(t.fast) + ')');
     } else if (s.hasFit && (s.laps || []).length <= 1) { bits.push('FIT de 1 vuelta'); warn.push('la media no refleja los bloques'); }
     else if (s.hasFit && t) warn.push('sin vueltas en Z' + t.zone + ' (¿FIT mal vinculado?)');
     else if (!s.hasFit) { if (s.realPace) bits.push('medio ' + s.realPace); else if (!byTime) warn.push('sin datos de ritmo'); }
     { const pk = km(s.progDist), fk = km(s.realDist); if (s.hasFit && pk > 3 && fk && fk < 0.4 * pk) warn.push('FIT parcial (' + fk.toFixed(1) + ' de ' + Math.round(pk) + ' km)'); }
     if (s.sRPE != null) bits.push('sRPE ' + s.sRPE + (s.progRpe != null ? '/' + s.progRpe : ''));
-    if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) warn.push('quedó corto');
+    if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) warn.push('sRPE bajo: margen para progresar');
     if (s.painClass === 'active') warn.push('DOLOR');
     if (TEST_TITLE.test(s.title || '')) { const L = (s.laps || []).map((l) => ({ d: l.distKm, p: paceSec(l.pace) })).filter((l) => l.p && l.p < 480 && l.d >= 0.3);
       if (L.length) bits.push('mejores ' + L.sort((a, b) => a.p - b.p).slice(0, 3).map((l) => l.d.toFixed(1) + 'K ' + fmtP(l.p)).join(' · ') + ' (confirmar)'); else if (!w) bits.push('sin splits (cargar)'); }
@@ -173,7 +178,7 @@ function buildFor(d, plan, form, props) {
 
   // ---- Comentarios del atleta: estado del form (semáforo) + sus comentarios + ⚠ molestia/dolor
   const cw = [];
-  const painS = new Set(); for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s) && painS.add(s)) cw.push('⚠ Dolor ' + dm(s.date) + ': ' + snippet(s.comment, 50));
+  const painS = new Set(); for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s) && painS.add(s)) cw.push('⚠ Dolor ' + dm(s.date) + ': ' + painSnippet(s.comment, 70));
   const fr = form; const qa = fr ? Object.fromEntries(fr.qa || []) : {};
   const sem = (k, v) => { const n = parseFloat(v); const s = String(v || '').toLowerCase();
     if (k === 'Estrés') return /alto|much/.test(s) ? '🔴' : /medio|moder/.test(s) ? '🟡' : '🟢';
@@ -189,7 +194,7 @@ function buildFor(d, plan, form, props) {
   } else com.push('Sin formulario');
   // feedback que vale la pena remarcar: sensaciones, fatiga, contexto (no volcados de vueltas)
   const NOTE = /cansad|pesad|fatig|agotad|dur[oa]|cost[oó]|fácil|facil|bien|excelente|mal\b|sueñ|estr[eé]s|viaj|trabaj|enferm|resfr|calor|ánimo|animo|motiv|molest|dolor|pierna|gemel|rodill|tobill/i;
-  const sc = sess.filter((s) => !painS.has(s) && s.executed && s.comment && NOTE.test(s.comment) && snippet(s.comment, 400).length > 25).slice(-3);
+  const sc = sess.filter((s) => !painS.has(s) && s.executed && s.comment && NOTE.test(s.comment) && snippet(s.comment, 400).length > 25).slice(-2);
   for (const s of sc) com.push(dm(s.execDate || s.date) + ' ' + s.title + ': "' + snippet(s.comment, 80) + '"');
   C.comentarios = [...cw, ...com].join(SEP);
 

@@ -923,6 +923,16 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   Propuestas cortas: Tipo tipo "Específica precompetitiva (+ 4K race)"; Ritmo meta 3 líneas cortas; Volumen objetivo
   `80 · 90 · 90 · 70 (4K)`; Microciclo = un día por renglón (`Lu Umbral A 3×10' Z3`) + fuente corta entre []. Las columnas de
   mes reparten todo el ancho de la pantalla (máx 3 visibles).
+- **FORMULARIO SOLO SI TIENE ≤7 DÍAS (regla fija, coach 2026-12-28):** en Comentarios del atleta (y en cualquier análisis)
+  se usa la respuesta del formulario SOLO si es de los últimos 7 días; más vieja se DESCARTA (casos Selva/Mariana: datos de un
+  form del 25/11 aparecían como actuales). El script lo aplica solo (`buildFor`); el asistente tampoco cita forms viejos en sus análisis.
+- **Volumen = POR SEMANA (coach 2026-12-28):** "Por semana (prog → ejec km): 30/11 20→18 · 07/12 20→14 …" + "Total mes: 79 → 60 km
+  (76%) · sesiones 11/13 (85%)". Antes el total del mes aparecía primero y se leía como volumen semanal (Selva "79 km/sem" = falso).
+- **Sesiones de referencia en palabras (coach 2026-12-28):** "15 de 20 reps en zona" (no "15/20"), "ritmo 5:14", "más rápido al final /
+  ritmo parejo / más lento al final" (tendencia del ritmo entre reps), "FC sube / estable / baja", y el ⚠ dice qué falta ("faltan 5
+  reps en zona (¿no las hizo o salieron fuera de ritmo?)"). Las reps se cuentan por vueltas DENTRO del rango de la zona: una rep
+  que no aparece puede ser no hecha, fuera de ritmo o no marcada en el reloj → por eso va como pregunta, no como afirmación.
+- **Inicio → ficha en un clic:** en "Renovaciones — agenda de la semana" y "Sin señal" el nombre del atleta abre su ficha.
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
   para leer por bloques/sesión. Aplica también a las propuestas que escribe el asistente y a cualquier texto en la planificación.
