@@ -910,6 +910,13 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   una sesión (adherencia, molestia/estado del form, dolor en una sesión que no figura en referencias). El ★ esfuerzo a tope va
   SOLO en Valoraciones. Taper solo en su fila (no repetirlo en el microciclo). Ritmo meta en 2-3 líneas: meta · equivalente
   actual · qué le falta [fuente]. Las celdas se ven con formato (párrafos, ⚠ rojo, ★ negrita) y pasan a texto al hacer clic.
+- **FORMATO COMPACTO (regla fija, coach 2026-12-28: "con pocas palabras entender qué estoy viendo", todo de un pantallazo):**
+  cada celda en POCAS palabras, como las planillas del coach. Sesión de referencia = UNA línea: `fecha título · reps ejec/prog ·
+  ritmo mediano · acelera/parejo/cae · FC deriva/estable/baja · sRPE` + `— motivo` si hay ⚠ (el detalle por lap se CALCULA igual,
+  no se vuelca). No ejecutadas = una sola línea al final. Volumen = 2 líneas (`prog → ejec km (%) · prom/sem · adh` + semanas).
+  Propuestas cortas: Tipo tipo "Específica precompetitiva (+ 4K race)"; Ritmo meta 3 líneas cortas; Volumen objetivo
+  `80 · 90 · 90 · 70 (4K)`; Microciclo = un día por renglón (`Lu Umbral A 3×10' Z3`) + fuente corta entre []. Las columnas de
+  mes reparten todo el ancho de la pantalla (máx 3 visibles).
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
   para leer por bloques/sesión. Aplica también a las propuestas que escribe el asistente y a cualquier texto en la planificación.

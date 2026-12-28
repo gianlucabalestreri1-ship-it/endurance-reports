@@ -114,53 +114,48 @@ function buildFor(d, plan, form, props) {
   const C = {}; // rowKey -> text
   const alerts = [];
 
-  // ---- Volumen ejecutado por semana
-  const vol = []; let tp = 0, te = 0, ts = 0, td = 0; let anyManual = false;
+  // ---- Volumen ejecutado (COMPACTO, coach 2026-12-28: "con pocas palabras entender qué estoy viendo")
+  const wk = []; let tp = 0, te = 0, ts = 0, td = 0;
   for (const m of win) {
-    const prog = km(m.progVol); let dev = km(m.realVol); let man = 0;
-    for (const s of m.sessions) if (s.executed && !s.hasFit && !s.strength) { const v = km(s.realDist); if (v) { man += v; anyManual = true; } }
-    const ej = dev + man; tp += prog; te += ej; ts += m.progSessions; td += m.doneSessions;
-    const ejTxt = ej ? ej.toFixed(1) : (m.doneSessions ? 's/d' : '0');
-    vol.push(dm(m.start) + ': ' + (prog ? prog.toFixed(1) : '0') + ' → ' + ejTxt + ' km (' + m.doneSessions + '/' + m.progSessions + ' ses.)');
+    const prog = km(m.progVol); let man = 0;
+    for (const s of m.sessions) if (s.executed && !s.hasFit && !s.strength) man += km(s.realDist);
+    const ej = km(m.realVol) + man; tp += prog; te += ej; ts += m.progSessions; td += m.doneSessions;
+    wk.push(ej ? Math.round(ej) : (m.doneSessions ? 's/d' : '0'));
   }
   const adh = ts ? Math.round(100 * td / ts) : null;
-  C.volEjec = (byTime ? '(plan por tiempo: km orientativos)' + SEP : '') + vol.join(SEP) + SEP + 'Mes: ' + tp.toFixed(0) + ' → ' + (te ? te.toFixed(0) : 's/d') + ' km · prom ' + (te ? (te / win.length).toFixed(1) : 's/d') + ' km/sem · adherencia ' + (adh == null ? 's/d' : adh + '% (' + td + '/' + ts + ')')
-    + (anyManual ? SEP + '(incluye km cargados a mano sin reloj)' : '');
-  if (adh != null && adh < 60) alerts.push('Adherencia ' + adh + '% — confirmar si es falta de REGISTRO antes de leerlo como "no entrenó"');
+  C.volEjec = (te ? Math.round(tp) + ' → ' + Math.round(te) + ' km (' + Math.round(100 * te / (tp || te)) + '%) · ' + (te / win.length).toFixed(0) + '/sem' : Math.round(tp) + ' km prog · ejec s/d')
+    + ' · adh ' + (adh == null ? 's/d' : adh + '%') + (byTime ? ' (plan por tiempo)' : '') + '\nSemanas: ' + wk.join(' · ');
+  if (adh != null && adh < 60) alerts.push('Adherencia ' + adh + '% — ¿falta de registro?');
 
-  // ---- Sesiones de referencia
+  // ---- Sesiones de referencia: UNA línea por sesión · ⚠ = advertencia (la app la pinta en rojo)
   const qual = sess.filter((s) => s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT' || s.key || QUAL_TITLE.test(s.title || ''));
-  const rank = (s) => (s.key ? 0 : 1) + (s.cat === 'HIT' ? 0 : s.cat === 'LIT' ? 2 : 1);
-  const lines = []; const inRefs = new Set();
+  const lines = []; const inRefs = new Set(); const noEx = [];
+  const PT = { 'se aceleró': 'acelera', 'cayó': 'cae', 'se mantuvo': 'parejo' }, HT = { ascendente: 'FC deriva', estable: 'FC estable', descendente: 'FC baja' };
   qual.sort((a, b) => (a.execDate || a.date).localeCompare(b.execDate || b.date));
   for (const s of qual) {
-    const head = dm(s.execDate || s.date) + ' ' + (s.key ? '★ ' : '') + s.title;
-    if (!s.executed) { lines.push(head + ' — no ejecutada'); continue; }
-    const t = workTarget(s); const w = workReps(s, t); const bits = []; const warn = [];
-    if (t) bits.push('Z' + t.zone + ' ' + t.range.replace(/'/g, ':'));
-    if (w) {
-      const med = w.paces.slice().sort((a, b) => a - b)[Math.floor(w.paces.length / 2)];
-      let dose = '';
-      if (t.reps && t.reps > 1) dose = w.n > t.reps * 1.3 ? t.reps + ' reps prog · ' + w.n + ' vueltas de trabajo (autolap) · ' : t.reps + ' prog → ' + w.n + ' ejec · ';
-      if (t.reps && w.n <= t.reps * 0.8) warn.push(w.n + '/' + t.reps + ' reps: no completó (no progresar la dosis)');
-      const pl = w.paces.length > 12 ? w.paces.slice(0, 4).map(fmtP).join(' ') + ' … ' + w.paces.slice(-4).map(fmtP).join(' ') + ' (media ' + fmtP(avg(w.paces)) + ')' : w.paces.map(fmtP).join(' ');
-      bits.push(dose + pl + (w.src !== 'FIT' ? ' (' + w.src + ')' : ''));
-      const pt = trend(w.paces, 'pace'); if (pt) bits.push('ritmo ' + pt);
-      const hv = (w.hrs || []).filter(Boolean); if (hv.length >= 3) bits.push('FC ' + hv[0] + '→' + hv[hv.length - 1] + ' ' + trend(hv, 'hr'));
-      if (t.fast && med < t.fast - 5) warn.push('corrió POR ENCIMA de la zona (mediana ' + fmtP(med) + ')');
-    } else if (s.hasFit && (s.laps || []).length <= 1) { bits.push('FIT de 1 vuelta (sin splits)'); warn.push('la media NO refleja los bloques: leer estructura + sRPE'); }
-    else if (s.hasFit && t) { const L = (s.laps || []).map((l) => ({ p: paceSec(l.pace), d: l.distKm || 0 })).filter((l) => l.p && l.p < 480 && l.d > 0); const dd = L.reduce((x, l) => x + l.d, 0); const mp = dd ? L.reduce((x, l) => x + l.p * l.d, 0) / dd : null;
-      bits.push('ninguna vuelta en Z' + t.zone + (mp ? ' (' + dd.toFixed(1) + ' km a ' + fmtP(mp) + ' medio)' : '')); warn.push('¿FIT mal vinculado (rodaje) o no hizo el estímulo? revisar en ET'); }
-    else if (!s.hasFit) { bits.push(s.realPace ? 'medio ' + s.realPace : 'sin datos de ritmo'); if (!s.realPace) warn.push('sin FIT ni ritmos en el feedback'); }
-    else if (s.realPace) bits.push('medio ' + s.realPace);
-    if (s.sRPE != null) bits.push('sRPE ' + s.sRPE + (s.progRpe != null ? '/' + s.progRpe + ' prog' : ''));
-    if (s.painClass === 'active') warn.push('DOLOR');
-    const cm = snippet(s.comment, 90); if (cm && !/^[\d\s.,:'"\/-]+$/.test(cm)) bits.push('"' + cm + '"');
-    if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) warn.push('sRPE muy por debajo de lo programado → margen para progresar (quedó corto)');
-    lines.push((warn.length ? '⚠ ' : '') + head + ' · ' + bits.join(' · ') + (warn.length ? ' → ' + warn.join(' · ') : ''));
+    const head = dm(s.execDate || s.date) + ' ' + (s.key ? '★ ' : '') + String(s.title || '').replace(/\s+/g, ' ').trim();
+    if (!s.executed) { noEx.push(dm(s.date) + ' ' + s.title); continue; }
     inRefs.add(s);
+    const t = workTarget(s); const w = workReps(s, t); const bits = []; const warn = [];
+    if (w) {
+      const med = w.paces.slice().sort((x, y) => x - y)[Math.floor(w.paces.length / 2)];
+      if (t.reps && t.reps > 1 && w.n <= t.reps) bits.push(w.n + '/' + t.reps);
+      if (t.reps && w.n <= t.reps * 0.8) warn.push('no completó');
+      bits.push(fmtP(med) + (w.src !== 'FIT' ? ' (coment.)' : ''));
+      const pt = trend(w.paces, 'pace'); if (pt) bits.push(PT[pt] || pt);
+      const hv = (w.hrs || []).filter(Boolean); if (hv.length >= 3) bits.push(HT[trend(hv, 'hr')] || '');
+      if (t.fast && med < t.fast - 5) warn.push('por encima de Z' + t.zone + ' (' + fmtP(t.fast) + ')');
+    } else if (s.hasFit && (s.laps || []).length <= 1) { bits.push('FIT de 1 vuelta'); warn.push('la media no refleja los bloques'); }
+    else if (s.hasFit && t) warn.push('sin vueltas en Z' + t.zone + ' (¿FIT mal vinculado?)');
+    else if (!s.hasFit) { if (s.realPace) bits.push('medio ' + s.realPace); else warn.push('sin datos de ritmo'); }
+    { const pk = km(s.progDist), fk = km(s.realDist); if (s.hasFit && pk > 3 && fk && fk < 0.4 * pk) warn.push('FIT parcial (' + fk.toFixed(1) + ' de ' + Math.round(pk) + ' km)'); }
+    if (s.sRPE != null) bits.push('sRPE ' + s.sRPE + (s.progRpe != null ? '/' + s.progRpe : ''));
+    if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) warn.push('quedó corto');
+    if (s.painClass === 'active') warn.push('DOLOR');
+    lines.push((warn.length ? '⚠ ' : '') + head + (bits.filter(Boolean).length ? ' · ' + bits.filter(Boolean).join(' · ') : '') + (warn.length ? ' — ' + warn.join(', ') : ''));
   }
-  C.refs = lines.length ? lines.join(SEP) : 'Sin sesiones de calidad registradas en el mes';
+  if (noEx.length) lines.push('No ejecutadas: ' + noEx.join(' · '));
+  C.refs = lines.length ? lines.join(SEP) : 'Sin sesiones de calidad en el mes';
 
   // ---- Esfuerzos a tope no programados → referencia (alerta + sesiones de referencia + valoraciones)
   let mMax = 0; for (const s of sess) for (const l of s.laps || []) if (l.hrM > mMax) mMax = l.hrM;
@@ -168,28 +163,26 @@ function buildFor(d, plan, form, props) {
   let z4fast = null; for (const s of sess) for (const t of s.targets || []) if (t.zone === 4 && t.range) { const f = paceSec(String(t.range).split(/[–-]/)[1]); if (f && (z4fast == null || f < z4fast)) z4fast = f; }
   for (const s of sess) { const e = allOutSegment(s, mMax, z4fast); if (!e) continue;
     const V = vdotOf(e.dist * 1000, e.sec); const p5 = predSec(V, 5000), p10 = predSec(V, 10000);
-    const txt = dm(s.execDate || s.date) + ' ESFUERZO A TOPE no programado (en "' + s.title + '"): ' + e.dist.toFixed(1) + ' km en ' + fmtT(e.sec) + ' a ' + fmtP(e.pace) + '/km · vueltas ' + e.paces.map(fmtP).join(' ') + (e.hm ? ' · FC máx ' + e.hm : '')
-      + ' → equivale (VDOT ' + V.toFixed(1) + ', Daniels) a 5K ' + fmtT(p5) + ' (' + fmtP(p5 / 5) + ') · 10K ' + fmtT(p10) + ' (' + fmtP(p10 / 10) + ')';
-    tops.push(txt + ' — MARCA DE REFERENCIA: confirmar si fue carrera/test y cargarla en la ficha'); }
+    tops.push({ hm: e.hm, txt: dm(s.execDate || s.date) + ' ' + e.dist.toFixed(1) + 'K a tope: ' + fmtT(e.sec) + ' (' + fmtP(e.pace) + ')' + (e.hm ? ' · FC ' + e.hm + (e.hm >= mMax ? ' (máx del mes: ¿FCmáx de zonas al día?)' : '') : '') + ' → VDOT ' + V.toFixed(1).replace('.', ',') + ' ≈ 5K ' + fmtP(p5 / 5) + ' · 10K ' + fmtP(p10 / 10) + ' [Daniels]' }); }
 
   // ---- Dolor
-  for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s)) alerts.push('Dolor ' + dm(s.date) + ' ' + s.title + ': "' + snippet(s.comment, 80) + '"');
+  for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s)) alerts.push('Dolor ' + dm(s.date) + ': ' + snippet(s.comment, 50));
 
   // ---- Valoraciones + FC máx registrada
   const val = [];
   for (const s of sess.filter((x) => TEST_TITLE.test(x.title || ''))) {
-    if (!s.executed) { val.push(dm(s.date) + ' ' + s.title + ' — no ejecutado'); continue; }
+    if (!s.executed) { val.push(dm(s.date) + ' ' + s.title + ': no ejecutado'); continue; }
     const laps = (s.laps || []).map((l) => ({ d: l.distKm, p: paceSec(l.pace), hm: l.hrM })).filter((l) => l.p && l.p < 480 && l.d >= 0.3);
     if (laps.length) { const best = laps.slice().sort((a, b) => a.p - b.p).slice(0, 3);
-      val.push(dm(s.date) + ' ' + s.title + ' → laps más rápidas: ' + best.map((l) => l.d.toFixed(2) + 'km ' + fmtP(l.p) + (l.hm ? ' (FCmáx ' + l.hm + ')' : '')).join(' · ') + ' — confirmar cuál es el test'); }
-    else val.push(dm(s.date) + ' ' + s.title + ' — sin splits (resultado a cargar)');
+      val.push(dm(s.date) + ' ' + s.title + ': mejores vueltas ' + best.map((l) => l.d.toFixed(1) + 'K ' + fmtP(l.p)).join(' · ') + ' (confirmar)'); }
+    else val.push(dm(s.date) + ' ' + s.title + ': sin splits (cargar)');
   }
   let hmax = null;
   for (const s of sess) for (const l of s.laps || []) if (l.hrM && (!hmax || l.hrM > hmax.v)) hmax = { v: l.hrM, d: s.execDate || s.date, t: s.title };
-  if (hmax) val.push('FC máx registrada en el mes: ' + hmax.v + ' (' + dm(hmax.d) + ' ' + hmax.t + ') → comparar con la FCmáx de sus zonas');
+  if (hmax && !tops.some((x) => x.hm === hmax.v)) val.push('FC máx del mes: ' + hmax.v + ' (' + dm(hmax.d) + ') → ¿FCmáx de zonas al día?');
   const lastTest = ((plan && plan.tests) || []).filter((t) => t.resultado).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
-  if (lastTest) val.push('Último test con resultado: ' + lastTest.tipo + ' ' + lastTest.resultado + ' (' + lastTest.fecha + ')');
-  if (tops.length) val.unshift(...tops.map((x) => '★ ' + x));
+  if (lastTest) val.push('Último test: ' + lastTest.tipo + ' ' + lastTest.resultado + ' (' + String(lastTest.fecha).slice(5, 7) + '/' + String(lastTest.fecha).slice(0, 4) + ')');
+  if (tops.length) val.unshift(...tops.map((x) => '★ ' + x.txt + ' (confirmar)'));
   C.valoraciones = val.join(SEP);
 
   // ---- Formulario: estado + comentarios
@@ -199,24 +192,24 @@ function buildFor(d, plan, form, props) {
     if (k === 'Sueño') return /mal|poco|regular/.test(s) ? (/regular/.test(s) ? '🟡' : '🔴') : '🟢';
     if (isFinite(n)) return n <= 5 ? '🔴' : n <= 7 ? '🟡' : '🟢'; return ''; };
   if (fr) {
-    C.estado = ['Energía', 'Motivación', 'Sueño', 'Estrés'].filter((k) => qa[k]).map((k) => sem(k, qa[k]) + ' ' + k + ' ' + snippet(qa[k], 30)).join(' · ') + '\n(form ' + dm(fr.date) + ')';
-    if (/🔴/.test(C.estado)) alerts.push('Carga alostática / estado en rojo en el formulario → no sumar densidad');
+    C.estado = ['Energía', 'Motivación', 'Sueño', 'Estrés'].filter((k) => qa[k]).map((k) => sem(k, qa[k]) + ' ' + k + ' ' + snippet(qa[k], 14).replace(/\.$/, '')).join(' · ') + ' (' + dm(fr.date) + ')';
+    if (/🔴/.test(C.estado)) alerts.push('Estado en rojo (form) → no sumar densidad');
     const triv = (v) => !v || /^(no|nada|ninguno|ninguna|sin|-|ok)\b\.?$/i.test(String(v).trim());
     const cm = [['Cambios', 'Cambios'], ['Molestia', 'Molestias'], ['Carreras', 'Carreras'], ['Motivación', 'Motivación'], ['Sensación', 'Sensación'], ['Nota', 'Nota']]
-      .filter(([k]) => qa[k] && !(k !== 'Motivación' && triv(qa[k]))).map(([k, l]) => l + ': ' + snippet(qa[k], 160));
+      .filter(([k]) => qa[k] && !(k !== 'Motivación' && triv(qa[k]))).map(([k, l]) => l + ': ' + snippet(qa[k], 70));
     C.comentarios = cm.join(SEP);
-    if (qa.Molestia && !triv(qa.Molestia) && !/^(no|nada|ning|sin)/i.test(String(qa.Molestia).trim())) alerts.push('Formulario — molestia: "' + snippet(qa.Molestia, 80) + '"');
+    if (qa.Molestia && !triv(qa.Molestia) && !/^(no|nada|ning|sin)/i.test(String(qa.Molestia).trim())) alerts.push('Molestia (form): ' + snippet(qa.Molestia, 50));
   } else {
-    C.estado = 'Sin formulario de renovación en la ventana';
+    C.estado = 'Sin formulario';
   }
   const sc = sess.filter((s) => s.executed && s.comment && snippet(s.comment, 400).length > 40 && !QUAL_TITLE.test(s.title) && s.cat === 'LIT').slice(-2);
-  if (sc.length) C.comentarios = (C.comentarios ? C.comentarios + SEP : '') + sc.map((s) => dm(s.date) + ' ' + s.title + ': "' + snippet(s.comment, 110) + '"').join(SEP);
+  if (sc.length) C.comentarios = (C.comentarios ? C.comentarios + SEP : '') + sc.map((s) => dm(s.date) + ': "' + snippet(s.comment, 70) + '"').join(SEP);
 
   C.alertas = [...new Set(alerts)].map((a) => '• ' + a).join(SEP); // '' si no hay → se borra la celda auto anterior
 
   // ---- Plantilla de librería en curso (dato) — la de próximo mes la propone el asistente
   const lib = d.libMeso;
-  if (lib && lib.name) C.plantilla = 'Venía: ' + lib.name + (lib.next ? SEP + 'Siguiente en la carpeta: ' + lib.next : '');
+  if (lib && lib.name) C.plantilla = 'Venía: ' + lib.name;
   return { ym, cells: C };
 }
 
