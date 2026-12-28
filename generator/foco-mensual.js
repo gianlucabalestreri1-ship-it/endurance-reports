@@ -180,8 +180,8 @@ function buildFor(d, plan, form, props) {
       const V = vdotOf(e.dist * 1000, e.sec); items.push({ sc: 20, d: s.execDate || s.date, title: s.title, txt: '★ ' + Math.round(e.dist) + 'K a tope ' + fmtP(e.pace) + (e.hm ? ' · FC ' + e.hm : '') + ' (VDOT ' + Math.round(V) + ' ≈ 10K ' + fmtP(predSec(V, 10000) / 10) + ') [en ' + s.title + ']' }); }
     const keep = items.filter((x) => x.sc >= 5).sort((a, b) => b.sc - a.sc).slice(0, 3).sort((a, b) => a.d.localeCompare(b.d));
     for (const x of items) if (!keep.includes(x)) ok.push(x.title);
-    const L = ['SEMANA ' + (weeks.length + 1) + ' · ' + dm(m.start)];
-    keep.forEach((x, i) => L.push(String.fromCharCode(65 + i) + ') ' + x.txt));
+    const L = ['Semana ' + (weeks.length + 1) + ' (' + dm(m.start) + '):'];
+    keep.forEach((x, i) => L.push('Sesión ' + String.fromCharCode(65 + i) + ') ' + x.txt));
     if (ok.length) L.push('✓ OK: ' + [...new Set(ok)].join(' · '));
     if (no.length) L.push('✗ No hizo: ' + no.join(' · '));
     if (L.length === 1) L.push('—');

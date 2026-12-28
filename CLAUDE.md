@@ -943,12 +943,15 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   clave; demasiado detalle = demasiado esfuerzo cognitivo. Ej.: Tipo = `ESPECÍFICO`, no "período específico pre 10K con carrera
   de 4K, entonces…". Objetivo = `VO2/3K + umbral · meta 10K 3:52 (hoy 3:58)`. Observaciones = 2-4 líneas cortas (lectura +
   decisión + dato clave tipo "umbral a 15-19"/km del ritmo meta"), sin repetir lo que ya está en otra fila.
-- **Sesiones de referencia POR SEMANA (coach 2026-12-28):** `SEMANA N · dd/mm` + máx 3 sesiones `A) Título (dosis) (8/8 · 4:11 ·
+- **Sesiones de referencia POR SEMANA (coach 2026-12-28):** `Semana N (dd/mm):` + máx 3 sesiones `Sesión A) Título (dosis) (8/8 · 4:11 ·
   acelera · FC estable)`, elegidas por lo que vale analizar (★ esfuerzo a tope, ⚠, test/carrera, intensidad específica:
   umbral/HIIT/ritmo de carrera); lo que salió bien sin más → `✓ OK: …`; lo no hecho → `✗ No hizo: …`. Al final FC máx y último test.
 - **SUGERENCIAS = UNA fila (coach 2026-12-28):** en MESOCICLO SIGUIENTE, la fila SUGERENCIAS junta OBJETIVO · VOLUMEN · MICROCICLO ·
   PROGRESIONES · PLANTILLA ET (reemplaza al "Historial de renovaciones", que ya no se muestra). Las filas Objetivo / Volúmenes /
   Microciclo / Tipos / Plantilla quedan VACÍAS para el coach (nada de texto gris adentro: evita borrar y sobrescribir).
+- **Ficha abierta se actualiza sola (2026-12-28):** si los datos cambian afuera (el asistente carga la renovación) y el coach no
+  está escribiendo, la ficha se refresca (onSnapshot compara con lo que hay en pantalla). Evita que una pestaña vieja muestre o
+  guarde encima datos viejos. Igual conviene avisar "recargá".
 - **Tabla:** anchos FIJOS (rótulos 190 px, meses 320 px), rótulos y encabezados en NEGRO y MAYÚSCULA; el único color es el rojo de ⚠.
 - **FORMATO APROBADO de sesión de referencia (coach 2026-12-28, "este está mejor, bien" — ESTÁNDAR):** `⚠ 04/12 HIIT Corto 30/30 · 15 de 20 reps en zona · ritmo 5:14 · más rápido al final · FC sube — faltan 5 reps en zona (¿no las hizo o salieron fuera de ritmo?)`. Se condensa la CANTIDAD de líneas (máx 6: ★ + ⚠ + claves/HIT; el resto "+N sesiones más sin observaciones"), NO esta línea.
 - **Sesiones de referencia en palabras (coach 2026-12-28):** "15 de 20 reps en zona" (no "15/20"), "ritmo 5:14", "más rápido al final /
