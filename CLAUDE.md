@@ -958,6 +958,7 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   ritmo parejo / más lento al final" (tendencia del ritmo entre reps), "FC sube / estable / baja", y el ⚠ dice qué falta ("faltan 5
   reps en zona (¿no las hizo o salieron fuera de ritmo?)"). Las reps se cuentan por vueltas DENTRO del rango de la zona: una rep
   que no aparece puede ser no hecha, fuera de ritmo o no marcada en el reloj → por eso va como pregunta, no como afirmación.
+- **GUARDADO — la base entrega los documentos CONGELADOS (bug 2026-12-28, grave):** desde que existe el Foco, la app modificaba la copia superficial de `foco.cells[mes]` (objeto congelado) → TODO guardado de esas fichas fallaba en silencio ("Sin guardar") y las ediciones del coach se perdían; también Pagos y agregar corredor. Fix: `thawDB` envuelve la base y toda lectura sale como copia profunda editable (`deepCopy`). REGLA: nunca mutar `snap.data()`; antes de cambiar algo de la app, probar headless con datos CONGELADOS (Object.freeze profundo) que la edición llegue a `set`.
 - **Inicio → ficha en un clic:** en "Renovaciones — agenda de la semana" y "Sin señal" el nombre del atleta abre su ficha.
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
