@@ -859,6 +859,14 @@ Reyes `1PU3bQ_t75m5gjOZ3AdGZa_TSgVFhwzT8`, Martin Sueta `1RFdIHPn1L5OXrXiT65FAaE
 El perfil de cada atleta en la app de Planificación (artifact `Mmivm5LaqsA6HZ7yjv7TEg`) se trabaja en **Foco mensual**
 (meses en columnas, filas = foco) en vez de la grilla semanal (que queda como toggle "Grilla semanal", por navegador).
 Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 renovaciones en 2 h).
+- **CADA COLUMNA = UNA RENOVACIÓN COMPLETA (coach 2026-12-28):** la columna es el mesociclo que se PLANIFICA; adentro va la
+  ejecución del mes ANTERIOR + el análisis + la propuesta. Ej.: renovando a fin de diciembre → columna **Ene 2027** = ejecución de
+  diciembre + Observaciones (análisis del asistente) + objetivo/volúmenes/microciclo/progresiones de enero. La app resalta
+  "· a renovar" (mes de hoy+10 días), abre en esa columna y siempre deja ≥2 columnas a la vista. Todo centrado y al medio;
+  rótulos y secciones más grandes que los datos.
+- **Qué escribe el asistente (prop, razonado y con fuente §0.1):** Tipo · **Observaciones = SU ANÁLISIS del mes ejecutado**
+  (corto, ⚠ lo que hay que mirar) · Objetivo prioritario · Volúmenes · Microciclo típico · Tipos de entrenamiento (progresiones) ·
+  Plantilla ET. **Comentarios del atleta** = solo lo que vale remarcar del form o del feedback (sensaciones, fatiga, contexto).
 - **Estructura (definida por el coach 2026-12-28; la columna = el MESOCICLO, rotulado con el mes):**
   **OBJETIVOS Y ORGANIZACIÓN MACRO** → Competencias · Tipo de mesociclo (ej. "Específica precompetitiva (+ 4K race)").
   **EJECUCIÓN ANTERIOR** → Volumen semanal ejecutado vs programado · Sesiones de referencia · Comentarios del atleta · Observaciones (coach).

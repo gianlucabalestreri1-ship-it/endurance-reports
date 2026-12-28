@@ -187,13 +187,15 @@ function buildFor(d, plan, form, props) {
     if (qa.Molestia && !triv(qa.Molestia) && !/^(no|nada|ning|sin)/i.test(String(qa.Molestia).trim())) cw.push('⚠ Molestia: ' + snippet(qa.Molestia, 60));
     for (const [k, l] of [['Cambios', 'Cambios'], ['Carreras', 'Carreras'], ['Sensación', 'Sensación'], ['Nota', 'Nota']]) if (qa[k] && !triv(qa[k])) com.push(l + ': ' + snippet(qa[k], 70));
   } else com.push('Sin formulario');
-  const sc = sess.filter((s) => s.executed && s.comment && snippet(s.comment, 400).length > 40 && !QUAL_TITLE.test(s.title) && s.cat === 'LIT').slice(-2);
-  for (const s of sc) com.push(dm(s.date) + ': "' + snippet(s.comment, 70) + '"');
+  // feedback que vale la pena remarcar: sensaciones, fatiga, contexto (no volcados de vueltas)
+  const NOTE = /cansad|pesad|fatig|agotad|dur[oa]|cost[oó]|fácil|facil|bien|excelente|mal\b|sueñ|estr[eé]s|viaj|trabaj|enferm|resfr|calor|ánimo|animo|motiv|molest|dolor|pierna|gemel|rodill|tobill/i;
+  const sc = sess.filter((s) => s.executed && s.comment && NOTE.test(s.comment) && snippet(s.comment, 400).length > 25).slice(-3);
+  for (const s of sc) com.push(dm(s.execDate || s.date) + ' ' + s.title + ': "' + snippet(s.comment, 80) + '"');
   C.comentarios = [...cw, ...com].join(SEP);
 
   // ---- Plantilla de librería en curso (dato) — la de próximo mes la propone el asistente
   const lib = d.libMeso;
-  if (lib && lib.name) C.plantilla = 'Venía: ' + lib.name;
+  // (la plantilla que venía la menciona el análisis en Observaciones; Plantilla ET a cargar es solo la propuesta)
   return { ym, cells: C };
 }
 
@@ -234,7 +236,11 @@ for (const f of files) {
   const put = (ym, k, v, flag) => { const cur = (pCells[ym] || {})[k]; if (cur && !pAuto[ym + '|' + k]) return; // celda del coach: nunca se toca
     if (!v) { if (cur && pAuto[ym + '|' + k]) { (cells[ym] = cells[ym] || {})[k] = { __delete__: true }; auto[ym + '|' + k] = { __delete__: true }; } return; } // dato que ya no aplica
     (cells[ym] = cells[ym] || {})[k] = v; auto[ym + '|' + k] = flag; };
-  for (const [k, v] of Object.entries(r.cells)) put(r.ym, k, v, 'auto');
+  // Cada COLUMNA = una renovación completa (coach 2026-12-28): en la columna del mesociclo que se planifica (mes siguiente al
+  // ejecutado) va la EJECUCIÓN ANTERIOR + el análisis + la propuesta. Las celdas viejas en la columna del mes ejecutado se borran.
+  const tgt = ymAdd(r.ym, 1);
+  for (const [k, v] of Object.entries(r.cells)) { put(tgt, k, v, 'auto'); put(r.ym, k, '', null); }
+  put(r.ym, 'plantilla', '', null);
   const OBSOLETE = ['alertas', 'estado', 'valoraciones', 'meso', 'ritmo', 'intensidad', 'taper'];
   for (const ym of Object.keys(pCells)) for (const k of OBSOLETE) put(ym, k, '', null);
   const next = ymAdd(r.ym, 1);
@@ -242,7 +248,10 @@ for (const f of files) {
   const pr = Object.entries(props).map(([k, v]) => ({ v, s: tokMatch(k, name) })).sort((x, y) => y.s - x.s)[0];
   const P = pr && pr.s >= 2 ? pr.v : null;
   const propMonths = P ? (P.meses ? Object.keys(P.meses) : [P.ym || next]) : [];
-  const meses = [...new Set([...(prev.meses || []), r.ym, next, ...propMonths, ...Object.keys(cbm).filter((k) => k <= ymAdd(r.ym, 3))])].sort();
+  let meses = [...new Set([...(prev.meses || []), next, ...propMonths, ...Object.keys(cbm).filter((k) => k <= ymAdd(r.ym, 3))])].sort();
+  // la columna del mes ejecutado queda vacía si todo lo que tenía era del asistente → se quita
+  { const own = Object.entries(pCells[r.ym] || {}).filter(([k, v]) => v && !pAuto[r.ym + '|' + k]); const hasProp = P && (P.meses || {})[r.ym];
+    if (!own.length && !hasProp && !cbm[r.ym]) meses = meses.filter((m) => m !== r.ym); }
   for (const ym of meses) if (cbm[ym]) put(ym, 'competencias', cbm[ym].join(SEP), 'auto');
   if (P) { const list = P.meses || { [P.ym || next]: P.cells || {} }; for (const [ym, cs] of Object.entries(list)) for (const [k, v] of Object.entries(cs)) put(ym, k, v, 'prop'); }
   const body = { foco: { meses, cells, auto, updated: new Date().toISOString() } };
