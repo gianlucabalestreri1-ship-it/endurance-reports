@@ -900,6 +900,9 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   distintos el mismo día; ET pega UNO solo. Antes, el resto se descartaba como "ya representado" y se perdía el esfuerzo clave.
   Ahora solo se descarta si la distancia coincide (±25%) con el FIT ya pegado; si no, sigue al emparejamiento cross-day o queda
   como fila "(actividad sin sesión programada)".
+- **Mesociclo/mes y Tipo (coach 2026-12-27):** "Mesociclo / mes" es del COACH (solo rotula a qué mes/meso corresponde) → el
+  asistente NO la propone. "Tipo (período)" = rótulo CORTO en mayúsculas, sin explicación: ej. `ESPECÍFICO PRECOMP / CARRERA 4K`,
+  `ESPECÍFICO / TAPER 10K`, `PREPARATORIO → ESPECÍFICO`.
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
   para leer por bloques/sesión. Aplica también a las propuestas que escribe el asistente y a cualquier texto en la planificación.
