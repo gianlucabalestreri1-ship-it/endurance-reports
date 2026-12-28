@@ -126,9 +126,10 @@ function buildFor(d, plan, form, props) {
     wk.push(dm(m.start) + ' ' + Math.round(prog) + '→' + (ej ? Math.round(ej) : (m.doneSessions ? 's/d' : '0')));
   }
   const adh = ts ? Math.round(100 * td / ts) : null;
-  // SEMANAL prog → ejec (lo que se lee como 'volumen semanal'); el total del mes va aparte y rotulado
-  C.volEjec = (byTime ? 'Plan por tiempo (km orientativos)\n' : '') + 'Por semana (prog → ejec km): ' + wk.join(' · ')
-    + '\nTotal mes: ' + (tp ? Math.round(tp) + ' → ' : '') + (te ? Math.round(te) + ' km' + (tp ? ' (' + Math.round(100 * te / tp) + '%)' : '') : 's/d km') + ' · sesiones ' + td + '/' + ts + ' (' + (adh == null ? 's/d' : adh + '%') + ')';
+  // COMPACTO (estilo planilla del coach): promedio semanal ejecutado vs programado + las semanas
+  const n = win.length || 1;
+  C.volEjec = (te ? Math.round(te / n) + ' k/sem' : 's/d') + ' (prog ' + Math.round(tp / n) + ')' + (tp && te ? ' · ' + Math.round(100 * te / tp) + '%' : '') + (byTime ? ' · plan por tiempo' : '')
+    + '\nSem: ' + wk.map((x) => x.split('→')[1]).join(' · ');
 
   // ---- Sesiones de referencia: UNA línea por sesión · ⚠ = advertencia (la app la pinta en rojo)
   const qual = sess.filter((s) => s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT' || s.key || QUAL_TITLE.test(s.title || ''));
@@ -142,22 +143,23 @@ function buildFor(d, plan, form, props) {
     const t = workTarget(s); const w = workReps(s, t); const bits = []; const warn = [];
     if (w) {
       const med = w.paces.slice().sort((x, y) => x - y)[Math.floor(w.paces.length / 2)];
+      // FORMATO APROBADO por el coach (2026-12-28): '15 de 20 reps en zona · ritmo 5:14 · más rápido al final · FC sube — faltan 5…'
       if (t.reps && t.reps > 1 && w.n <= t.reps) bits.push(w.n + ' de ' + t.reps + ' reps en zona');
       if (t.reps && w.n <= t.reps * 0.8) warn.push('faltan ' + (t.reps - w.n) + ' reps en zona (¿no las hizo o salieron fuera de ritmo?)');
       bits.push('ritmo ' + fmtP(med) + (w.src !== 'FIT' ? ' (del comentario)' : ''));
       const pt = trend(w.paces, 'pace'); if (pt) bits.push(PT[pt] || pt);
       const hv = (w.hrs || []).filter(Boolean); if (hv.length >= 3) bits.push(HT[trend(hv, 'hr')] || '');
       if (t.fast && med < t.fast - 5) warn.push('más rápido que Z' + t.zone + ' (techo ' + fmtP(t.fast) + ')');
-    } else if (s.hasFit && (s.laps || []).length <= 1) { bits.push('FIT de 1 vuelta'); warn.push('la media no refleja los bloques'); }
-    else if (s.hasFit && t) warn.push('sin vueltas en Z' + t.zone + ' (¿FIT mal vinculado?)');
+    } else if (s.hasFit && (s.laps || []).length <= 1) { warn.push('FIT de 1 vuelta'); }
+    else if (s.hasFit && t) warn.push('FIT sin vueltas en Z' + t.zone + ' (¿mal vinculado?)');
     else if (!s.hasFit) { if (s.realPace) bits.push('medio ' + s.realPace); else if (!byTime) warn.push('sin datos de ritmo'); }
     { const pk = km(s.progDist), fk = km(s.realDist); if (s.hasFit && pk > 3 && fk && fk < 0.4 * pk) warn.push('FIT parcial (' + fk.toFixed(1) + ' de ' + Math.round(pk) + ' km)'); }
     if (s.sRPE != null) bits.push('sRPE ' + s.sRPE + (s.progRpe != null ? '/' + s.progRpe : ''));
     if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) warn.push('sRPE bajo: margen para progresar');
     if (s.painClass === 'active') warn.push('DOLOR');
     if (TEST_TITLE.test(s.title || '')) { const L = (s.laps || []).map((l) => ({ d: l.distKm, p: paceSec(l.pace) })).filter((l) => l.p && l.p < 480 && l.d >= 0.3);
-      if (L.length) bits.push('mejores ' + L.sort((a, b) => a.p - b.p).slice(0, 3).map((l) => l.d.toFixed(1) + 'K ' + fmtP(l.p)).join(' · ') + ' (confirmar)'); else if (!w) bits.push('sin splits (cargar)'); }
-    lines.push((warn.length ? '⚠ ' : '') + head + (bits.filter(Boolean).length ? ' · ' + bits.filter(Boolean).join(' · ') : '') + (warn.length ? ' — ' + warn.join(', ') : ''));
+      if (L.length) bits.push('mejor ' + ((l) => l.d.toFixed(1) + 'K ' + fmtP(l.p))(L.sort((a, b) => a.p - b.p)[0]) + ' (confirmar)'); else if (!w) bits.push('sin splits (cargar)'); }
+    lines.push({ w: warn.length, k: s.key || TEST_TITLE.test(s.title || ''), q: s.cat === 'HIT' ? 2 : 1, txt: (warn.length ? '⚠ ' : '') + head + (bits.filter(Boolean).length ? ' · ' + bits.filter(Boolean).join(' · ') : '') + (warn.length ? ' — ' + warn.join(', ') : '') });
   }
   // ---- Esfuerzos a tope no programados (★) — van en Sesiones de referencia, arriba
   let mMax = 0; for (const s of sess) for (const l of s.laps || []) if (l.hrM > mMax) mMax = l.hrM;
@@ -165,20 +167,22 @@ function buildFor(d, plan, form, props) {
   let z4fast = null; for (const s of sess) for (const t of s.targets || []) if (t.zone === 4 && t.range) { const f = paceSec(String(t.range).split(/[–-]/)[1]); if (f && (z4fast == null || f < z4fast)) z4fast = f; }
   for (const s of sess) { const e = allOutSegment(s, mMax, z4fast); if (!e) continue;
     const V = vdotOf(e.dist * 1000, e.sec); const p5 = predSec(V, 5000), p10 = predSec(V, 10000);
-    tops.push({ hm: e.hm, txt: '★ ' + dm(s.execDate || s.date) + ' ' + e.dist.toFixed(1) + 'K a tope: ' + fmtT(e.sec) + ' (' + fmtP(e.pace) + ')' + (e.hm ? ' · FC ' + e.hm + (e.hm >= mMax ? ' (máx del mes: ¿FCmáx de zonas al día?)' : '') : '') + ' → VDOT ' + V.toFixed(1).replace('.', ',') + ' ≈ 5K ' + fmtP(p5 / 5) + ' · 10K ' + fmtP(p10 / 10) + ' [Daniels] (confirmar)' }); }
+    tops.push({ hm: e.hm, txt: '★ ' + dm(s.execDate || s.date) + ' ' + Math.round(e.dist) + 'K a tope ' + fmtP(e.pace) + (e.hm ? ' · FC ' + e.hm : '') + ' (VDOT ' + Math.round(V) + ' ≈ 10K ' + fmtP(p10 / 10) + ')' }); }
   let hmax = null; for (const s of sess) for (const l of s.laps || []) if (l.hrM && (!hmax || l.hrM > hmax.v)) hmax = { v: l.hrM, d: s.execDate || s.date };
   const lastTest = ((plan && plan.tests) || []).filter((t) => t.resultado).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
-  const refs = [...tops.map((x) => x.txt), ...lines];
+  const pick = lines.map((l, i) => Object.assign({ i }, l)).sort((x, y) => (y.w - x.w) || (y.k - x.k) || (y.q - x.q) || (x.i - y.i)).slice(0, 6).sort((x, y) => x.i - y.i);
+  const refs = [...tops.map((x) => x.txt), ...pick.map((l) => l.txt)];
+  if (lines.length > pick.length) refs.push('+' + (lines.length - pick.length) + ' sesiones más sin observaciones');
   if (noEx.length) refs.push('No ejecutadas: ' + noEx.join(' · '));
-  if (hmax && !tops.some((x) => x.hm === hmax.v)) refs.push('FC máx del mes: ' + hmax.v + ' (' + dm(hmax.d) + ') → ¿FCmáx de zonas al día?');
-  if (lastTest) refs.push('Último test: ' + lastTest.tipo + ' ' + lastTest.resultado + ' (' + String(lastTest.fecha).slice(5, 7) + '/' + String(lastTest.fecha).slice(0, 4) + ')');
+  if (hmax) refs.push('FC máx ' + hmax.v + ' → ¿FCmáx de zonas al día?');
+  if (lastTest) refs.push('Último test: ' + lastTest.tipo.replace(/^Test\s*/i, '') + ' ' + lastTest.resultado + ' (' + String(lastTest.fecha).slice(5, 7) + '/' + String(lastTest.fecha).slice(2, 4) + ')');
   C.refs = refs.length ? refs.join(SEP) : 'Sin sesiones de calidad en el mes';
   // adherencia baja → arriba del volumen (no hay fila de alertas aparte: cada aviso vive en la fila de su dato)
-  if (adh != null && adh < 60) C.volEjec = '⚠ Adherencia ' + adh + '% — ¿falta de registro?' + SEP + C.volEjec;
+  if (adh != null && adh < 60) C.volEjec = '⚠ ' + td + '/' + ts + ' sesiones: ¿no cargó?' + SEP + C.volEjec;
 
   // ---- Comentarios del atleta: estado del form (semáforo) + sus comentarios + ⚠ molestia/dolor
   const cw = [];
-  const painS = new Set(); for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s) && painS.add(s)) cw.push('⚠ Dolor ' + dm(s.date) + ': ' + painSnippet(s.comment, 70));
+  const painS = new Set(); for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s) && painS.add(s)) cw.push('⚠ ' + dm(s.date) + ' "' + painSnippet(s.comment, 70) + '"');
   const fr = form; const qa = fr ? Object.fromEntries(fr.qa || []) : {};
   const sem = (k, v) => { const n = parseFloat(v); const s = String(v || '').toLowerCase();
     if (k === 'Estrés') return /alto|much/.test(s) ? '🔴' : /medio|moder/.test(s) ? '🟡' : '🟢';
@@ -195,8 +199,9 @@ function buildFor(d, plan, form, props) {
   // feedback que vale la pena remarcar: sensaciones, fatiga, contexto (no volcados de vueltas)
   const NOTE = /cansad|pesad|fatig|agotad|dur[oa]|cost[oó]|fácil|facil|bien|excelente|mal\b|sueñ|estr[eé]s|viaj|trabaj|enferm|resfr|calor|ánimo|animo|motiv|molest|dolor|pierna|gemel|rodill|tobill/i;
   const sc = sess.filter((s) => !painS.has(s) && s.executed && s.comment && NOTE.test(s.comment) && snippet(s.comment, 400).length > 25).slice(-2);
-  for (const s of sc) com.push(dm(s.execDate || s.date) + ' ' + s.title + ': "' + snippet(s.comment, 80) + '"');
-  C.comentarios = [...cw, ...com].join(SEP);
+  for (const s of sc) com.push(dm(s.execDate || s.date) + ' "' + snippet(s.comment, 80) + '"');
+  const comAll = [...cw, ...com.filter((x) => x !== 'Sin formulario' || (!cw.length && com.length === 1))];
+  C.comentarios = comAll.join(SEP);
 
   // ---- Plantilla de librería en curso (dato) — la de próximo mes la propone el asistente
   const lib = d.libMeso;
@@ -258,8 +263,14 @@ for (const f of files) {
   { const own = Object.entries(pCells[r.ym] || {}).filter(([k, v]) => v && !pAuto[r.ym + '|' + k]); const hasProp = P && (P.meses || {})[r.ym];
     if (!own.length && !hasProp && !cbm[r.ym]) meses = meses.filter((m) => m !== r.ym); }
   for (const ym of meses) if (cbm[ym]) put(ym, 'competencias', cbm[ym].join(SEP), 'auto');
-  if (P) { const list = P.meses || { [P.ym || next]: P.cells || {} }; for (const [ym, cs] of Object.entries(list)) for (const [k, v] of Object.entries(cs)) put(ym, k, v, 'prop'); }
-  const body = { foco: { meses, cells, auto, updated: new Date().toISOString() } };
+  // Mesociclo siguiente = lo diseña el COACH (2026-12-28): mis propuestas van a foco.rec (se ven en gris dentro de la celda vacía,
+  // con botón 'usar'); solo Observaciones (mi análisis) va como celda. Tipo de mesociclo = del coach, sin sugerencia.
+  const DEC = ['objetivo', 'volObj', 'micro', 'tipos', 'plantilla'];
+  const rec = {};
+  for (const ym of Object.keys(pCells)) for (const k of [...DEC, 'tipo']) put(ym, k, '', null); // borra mis celdas viejas (prop) de esas filas
+  if (P) { const list = P.meses || { [P.ym || next]: P.cells || {} }; for (const [ym, cs] of Object.entries(list)) for (const [k, v] of Object.entries(cs)) {
+    if (!v) continue; if (DEC.includes(k)) (rec[ym] = rec[ym] || {})[k] = v; else if (k === 'obs') put(ym, k, v, 'prop'); } }
+  const body = { foco: { meses, cells, auto, rec, updated: new Date().toISOString() } };
   const out = path.join(REPORT, 'foco-' + key + '.json'); fs.writeFileSync(out, JSON.stringify(body, null, 1));
   console.log(name, '→', key, '· mes ejecutado', r.ym, '· meses', meses.join(','), '· celdas', Object.values(cells).reduce((a, o) => a + Object.keys(o).length, 0), '→', path.relative(ROOT, out));
   n++;

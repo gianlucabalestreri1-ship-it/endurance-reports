@@ -864,9 +864,20 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   diciembre + Observaciones (análisis del asistente) + objetivo/volúmenes/microciclo/progresiones de enero. La app resalta
   "· a renovar" (mes de hoy+10 días), abre en esa columna y siempre deja ≥2 columnas a la vista. Todo centrado y al medio;
   rótulos y secciones más grandes que los datos.
-- **Qué escribe el asistente (prop, razonado y con fuente §0.1):** Tipo · **Observaciones = SU ANÁLISIS del mes ejecutado**
-  (corto, ⚠ lo que hay que mirar) · Objetivo prioritario · Volúmenes · Microciclo típico · Tipos de entrenamiento (progresiones) ·
-  Plantilla ET. **Comentarios del atleta** = solo lo que vale remarcar del form o del feedback (sensaciones, fatiga, contexto).
+- **QUIÉN COMPLETA QUÉ (coach 2026-12-28 — "la planificación para adelante la hago yo"):**
+  · **Automático (script):** Competencias (también las nuevas que detecte) + toda EJECUCIÓN ANTERIOR (Volumen · Sesiones de
+    referencia · Comentarios del atleta). **Observaciones = el análisis del asistente** (prop, corto, sin repetir lo que ya está
+    en Sesiones de referencia: solo la LECTURA y la decisión, con fuente).
+  · **Coach:** Tipo de mesociclo + TODO el MESOCICLO SIGUIENTE. Esas celdas quedan VACÍAS.
+  · **Sugerencias del asistente** para Objetivo · Volúmenes · Microciclo · Tipos (progresiones) · Plantilla ET van en
+    `plans/<key>.foco.rec = {ym:{fila:texto}}` (NO en cells): la app las muestra EN GRIS dentro de la celda vacía con un botón
+    **"usar"** que la copia; cuando el coach escribe algo, la sugerencia desaparece. En `foco-propuestas.json` esas claves se
+    escriben igual; el script las manda a `rec` (y borra mis celdas viejas de esas filas).
+- **Estilo (coach 2026-12-28, Newport + su planilla):** minimalista: sin fondos de color en rótulos ni celdas, UN acento (rojo,
+  `--flab`) para rótulos y encabezados en mayúscula (ENERO, FEBRERO…), secciones en una banda gris tenue, ⚠ en el mismo acento.
+  Letra: encabezados y columna 1 a 15 px, datos a 14 px, sugerencias 13 px gris. Contenido corto como sus casilleros
+  ("30-40k", "PRIORIZAR UMBRAL Y LARGO Z2", "8K SANFORD"); Volumen = `66 k/sem (prog 74) · 89%` + `Sem: 70 · 68 · 50 · 78`;
+  Sesiones de referencia = máx 6 líneas (★ + ⚠ + claves/HIT) + "+N sesiones más sin observaciones".
 - **Estructura (definida por el coach 2026-12-28; la columna = el MESOCICLO, rotulado con el mes):**
   **OBJETIVOS Y ORGANIZACIÓN MACRO** → Competencias · Tipo de mesociclo (ej. "Específica precompetitiva (+ 4K race)").
   **EJECUCIÓN ANTERIOR** → Volumen semanal ejecutado vs programado · Sesiones de referencia · Comentarios del atleta · Observaciones (coach).
@@ -928,6 +939,7 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   form del 25/11 aparecían como actuales). El script lo aplica solo (`buildFor`); el asistente tampoco cita forms viejos en sus análisis.
 - **Volumen = POR SEMANA (coach 2026-12-28):** "Por semana (prog → ejec km): 30/11 20→18 · 07/12 20→14 …" + "Total mes: 79 → 60 km
   (76%) · sesiones 11/13 (85%)". Antes el total del mes aparecía primero y se leía como volumen semanal (Selva "79 km/sem" = falso).
+- **FORMATO APROBADO de sesión de referencia (coach 2026-12-28, "este está mejor, bien" — ESTÁNDAR):** `⚠ 04/12 HIIT Corto 30/30 · 15 de 20 reps en zona · ritmo 5:14 · más rápido al final · FC sube — faltan 5 reps en zona (¿no las hizo o salieron fuera de ritmo?)`. Se condensa la CANTIDAD de líneas (máx 6: ★ + ⚠ + claves/HIT; el resto "+N sesiones más sin observaciones"), NO esta línea.
 - **Sesiones de referencia en palabras (coach 2026-12-28):** "15 de 20 reps en zona" (no "15/20"), "ritmo 5:14", "más rápido al final /
   ritmo parejo / más lento al final" (tendencia del ritmo entre reps), "FC sube / estable / baja", y el ⚠ dice qué falta ("faltan 5
   reps en zona (¿no las hizo o salieron fuera de ritmo?)"). Las reps se cuentan por vueltas DENTRO del rango de la zona: una rep
