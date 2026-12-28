@@ -238,7 +238,7 @@ function classifyType(sessionType) {
 // that is NOT negated. Negation is checked PER CLAUSE: we look back to the last
 // clause boundary before the pain word, so "No presento molestias en mi pie",
 // "sin dolor", "no me molestó" are negated, while "me duele y mucho" is not.
-const PAIN_G = /(dolor|molest|duele|duelen|lesi[oó]n|pinchazo|contractur|sobrecarg|tir[oó]n|calambr|inflama|resent|pincha|hinch|adolor)/gi;
+const PAIN_G = /(dolor|doler|doli[oóe]|dol[ií]a|molest|duele|duelen|lesi[oó]n|pinchazo|contractur|sobrecarg|tir[oó]n|calambr|inflama|resent|pincha|hinch|adolor)/gi;
 // body parts + progression words → context that makes a negated pain mention a "good news" signal
 const PAIN_CTX = /(pie|rodilla|tobillo|cadera|gemelo|isquio|cu[aá]driceps|cuadriceps|espalda|tend[oó]n|planta|tal[oó]n|talon|pantorrilla|aductor|psoas|lumbar|r[oó]tula|rotula|fascia|fascitis|empeine|tibial|mejor|recuper|progres|cada vez|menos|molest[oó] menos)/i;
 const NEG_W = /\b(sin|no|ni|ning\w*|cero|nunca|tampoco|niego|niega)\b/;
