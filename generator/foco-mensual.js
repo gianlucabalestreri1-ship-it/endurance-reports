@@ -118,8 +118,11 @@ function buildFor(d, plan, form, props) {
   const C = {}; // rowKey -> text
 
   // ---- Volumen ejecutado (COMPACTO, coach 2026-12-28: "con pocas palabras entender qué estoy viendo")
+  // ADHERENCIA/VOLUMEN = solo semanas CERRADAS antes de la fecha de renovación (regla coach 2026-12-29): si se renueva
+  // antes de que venza el plan, la semana en curso todavía no se pudo completar y contarla infla el "no ejecutado".
+  const winC = win.filter((m) => m.end < TODAY).length ? win.filter((m) => m.end < TODAY) : win;
   const wk = []; let tp = 0, te = 0, ts = 0, td = 0;
-  for (const m of win) {
+  for (const m of winC) {
     const prog = km(m.progVol); let man = 0;
     for (const s of m.sessions) if (s.executed && !s.hasFit && !s.strength) man += km(s.realDist);
     const ej = km(m.realVol) + man; tp += prog; te += ej; ts += m.progSessions; td += m.doneSessions;
@@ -127,7 +130,7 @@ function buildFor(d, plan, form, props) {
   }
   const adh = ts ? Math.round(100 * td / ts) : null;
   // COMPACTO (estilo planilla del coach): promedio semanal ejecutado vs programado + las semanas
-  const n = win.length || 1;
+  const n = winC.length || 1;
   C.volEjec = (te ? Math.round(te / n) + ' k/sem' : 's/d') + ' (prog ' + Math.round(tp / n) + ')' + (tp && te ? ' · ' + Math.round(100 * te / tp) + '%' : '') + (byTime ? ' · plan por tiempo' : '')
     + '\nSem: ' + wk.map((x) => x.split('→')[1]).join(' · ');
 
@@ -149,7 +152,7 @@ function buildFor(d, plan, form, props) {
     const items = []; const ok = []; const no = [];
     for (const s of qual.filter(inWk)) {
       const title = String(s.title || '').replace(/\s+/g, ' ').trim();
-      if (!s.executed) { no.push(title); continue; }
+      if (!s.executed) { if (String(s.date || '') < TODAY) no.push(title); continue; } // lo que todavía no venció no es "no hizo"
       inRefs.add(s);
       const t = workTarget(s); const w = workReps(s, t); const bits = []; const warn = [];
       if (w) {
