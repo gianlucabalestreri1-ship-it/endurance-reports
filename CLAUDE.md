@@ -961,6 +961,16 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
 - **GUARDADO — la base entrega los documentos CONGELADOS (bug 2026-12-28, grave):** desde que existe el Foco, la app modificaba la copia superficial de `foco.cells[mes]` (objeto congelado) → TODO guardado de esas fichas fallaba en silencio ("Sin guardar") y las ediciones del coach se perdían; también Pagos y agregar corredor. Fix: `thawDB` envuelve la base y toda lectura sale como copia profunda editable (`deepCopy`). REGLA: nunca mutar `snap.data()`; antes de cambiar algo de la app, probar headless con datos CONGELADOS (Object.freeze profundo) que la edición llegue a `set`.
 - **GUARDADO COMBINADO (fix 2026-12-28):** con la ficha abierta y editando, la app no se refresca sola; antes, al guardar escribía su copia vieja y PISABA lo que el asistente cargó afuera (caso Agustina, Sugerencias de Enero). Ahora `mergeFoco` combina 3 vías al guardar: celda que el coach no tocó y que cambió afuera → se toma la de afuera (y se actualiza en pantalla). Igual: después de escribir en una ficha, pedir al coach que recargue si tenía una pestaña vieja.
 - **ADHERENCIA = HASTA LA FECHA DE RENOVACIÓN (regla fija, coach 2026-12-29):** si se renueva antes de que venza el plan, la semana en curso todavía no se pudo completar → NO se cuenta. Volumen y adherencia salen solo de las semanas CERRADAS antes de la fecha de renovación (`winC` en `foco-mensual.js`), y una sesión cuya fecha todavía no pasó nunca figura como "✗ No hizo". Aplica a toda renovación/informe.
+- **PANEL DE SESIÓN (coach 2026-12-29):** en el Foco, cada `Sesión X)` / ítem de `✓ OK:` / `★ a tope` de "Sesiones de referencia"
+  es un botón que abre un panel modal de esa sesión: Distancia·Duración·Ritmo/Potencia·FC·sRPE (prog vs real) · anillos PEDIDO VS
+  REALIZADO (series en zona, tiempo, TSS, sRPE) · barras por vuelta (verde = en zona, ámbar = más rápido, gris = calor/pausa/fuera;
+  ritmo en running, potencia o km/h en ciclismo) · CÓMO LLEGÓ (sueño, estrés y FC de reposo del día, de `get_micro.metrics_micro`
+  = la carga diaria de Garmin a ET; **VFC NO la entrega ET**; FC reposo fuera de 30-100 = "dato dudoso") · SU SEMANA (TSS hecho/
+  programado por día) + comentario del atleta. Generador: `node generator/session-panels.js <planIds> --roster <roster.json>
+  [--account bike]` → `report/panels-<key>.json` → ArtifactData `set panels/<key>` (batch ≤50). MISMAS reglas de reps que
+  foco-mensual (workTarget/workReps) para que el panel y la línea digan lo mismo. Correr DESPUÉS de foco-mensual (lee
+  `report/foco-<key>.json` para los ★ a tope en sesiones de base y confirma cuál sesión por el tramo rápido). La app empareja por
+  semana (dd/mm) + prefijo del título. Cobertura 1ª corrida: 106/106 sesiones.
 - **Inicio → ficha en un clic:** en "Renovaciones — agenda de la semana" y "Sin señal" el nombre del atleta abre su ficha.
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
