@@ -971,6 +971,14 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   foco-mensual (workTarget/workReps) para que el panel y la línea digan lo mismo. Correr DESPUÉS de foco-mensual (lee
   `report/foco-<key>.json` para los ★ a tope en sesiones de base y confirma cuál sesión por el tramo rápido). La app empareja por
   semana (dd/mm) + prefijo del título. Cobertura 1ª corrida: 106/106 sesiones.
+- **CICLISTAS EN EL FOCO + PANEL (coach 2026-12-30):** `renewal.js <ids> --account bike` (ET_EMAIL2/ET_PASSWORD2 por env) →
+  `foco-mensual.js` (detecta plan de bici por disciplina MTB/ruta/xco/xcm o bloques `bike`) → `session-panels.js --account bike`.
+  Reglas bici: **volumen en HORAS** prog → ejec (+ km/sem como dato secundario), no en km; **reps = vueltas de la duración del
+  bloque de reps de mayor zona** (tolerancia −30%/+50%: el tiempo total de la vuelta puede incluir pausa) con potencia ≥60% de la
+  mayor (deja afuera calor/vuelta a la calma de duración parecida) → "4 de 4 reps · 171W · potencia pareja/sube/cae · FC …"
+  (triangulación potencia+FC+sRPE, §0.1); FIT de 1 vuelta (Strava/iGPSPORT) → "duración · W med · FC" sin ⚠ por sesión + UNA nota
+  al pie; ⚠ sRPE ≥ prog+3 = "más duro de lo pautado". En el panel, las reps van en verde y el resto en gris. Docs nuevos: el
+  `foco-<key>.json` trae marcas `__delete__` → sacarlas antes de un `set` (solo valen en `update`).
 - **Inicio → ficha en un clic:** en "Renovaciones — agenda de la semana" y "Sin señal" el nombre del atleta abre su ficha.
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),

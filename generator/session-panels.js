@@ -155,10 +155,20 @@ async function main() {
           const fit = cands.find((x) => x.session && String(x.session.id || x.session) === String(e.id)) || cands[0];
           if (fit) { try { const rs = await call('session_resume', { resume_id: String(fit.id) }); const R = rs.resume || rs;
             const L = R.laps || []; const pow = L.some((l) => l.avg_power); let tw = 0, th = 0, hmx = 0;
-            for (const l of L) { const sec = l.total_elapsed_time || 0; const v = pow ? l.avg_power : (l.avg_speed && l.avg_speed.magnitude); if (!v) continue;
-              p.bars.push({ v, lab: pow ? Math.round(v) + ' W' : (+v).toFixed(1) + ' km/h', u: l.total_timer_time || '', z: '', hr: l.avg_heart_rate || null, zi: -1 });
+            const tsec = (x) => { if (typeof x === 'number') return x; const m = String(x || '').match(/(?:(\d+)h\s*)?(\d+)'(\d+)"/); return m ? (+(m[1] || 0)) * 3600 + +m[2] * 60 + +m[3] : 0; };
+            for (const l of L) { const sec = tsec(l.total_timer_time) || l.total_elapsed_time || 0; const v = pow ? l.avg_power : (l.avg_speed && l.avg_speed.magnitude); if (!v) continue;
+              p.bars.push({ v, lab: pow ? Math.round(v) + ' W' : (+v).toFixed(1) + ' km/h', u: l.total_timer_time || '', z: '', hr: l.avg_heart_rate || null, zi: -1, sec });
               if (l.avg_heart_rate) { tw += sec; th += l.avg_heart_rate * sec; } if (l.max_heart_rate > hmx) hmx = l.max_heart_rate; }
             if (tw) p.real.hrA = Math.round(th / tw); if (hmx) p.real.hrM = hmx; p.bikeUnit = pow ? 'W' : 'km/h';
+            // MISMA lectura que foco-mensual: bloque de reps de mayor zona ("6x15\"", "4x8'") → las vueltas de esa duración con
+            // más potencia son las reps (verde); el resto (calor, pausas, rodaje) en gris
+            const rb = (s.blocks || []).filter((b) => /^\d+\s*x\s*\d+\s*['"]/i.test(b.label || '')).sort((x, y) => (y.zone || 0) - (x.zone || 0))[0];
+            if (rb && pow && p.bars.length > 1) { const mm = rb.label.match(/^(\d+)\s*x\s*(\d+)\s*(['"])/); const n = +mm[1], dur = +mm[2] * (mm[3] === "'" ? 60 : 1);
+              const c0 = p.bars.map((b, i) => ({ b, i })).filter((x) => (x.b.sec || 0) >= dur - Math.max(5, 0.3 * dur) && (x.b.sec || 0) <= dur + Math.max(5, 0.5 * dur) /* vuelta con pausa adentro: el tiempo total puede superar la dosis */);
+              const cmx = Math.max(0, ...c0.map((x) => x.b.v)); const c = c0.filter((x) => x.b.v >= 0.6 * cmx).sort((x, y) => y.b.v - x.b.v).slice(0, n); // fuera calor/vuelta a la calma de duración parecida
+              if (c.length >= 2) { p.bars.forEach((b) => { b.z = 'out'; }); c.forEach((x) => { x.b.z = 'in'; }); progReps = n; inReps = c.length;
+                p.zones.push(rb.label + ' Z' + rb.zone + (rb.range ? ' (' + rb.range + ')' : '')); p.bikeReps = rb.label; } }
+            p.bars.forEach((b) => { delete b.sec; });
             if (R.normalized_power) p.real.np = Math.round(R.normalized_power); if (R.training_stress_score) p.real.tss = p.real.tss || Math.round(R.training_stress_score);
             if (!p.real.dist && R.total_distance) p.real.dist = (R.total_distance / 1000).toFixed(1) + ' km'; p.src = 'FIT';
           } catch (err) { /* sin laps */ } }

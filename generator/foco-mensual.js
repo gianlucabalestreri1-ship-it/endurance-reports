@@ -44,6 +44,10 @@ const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 function paceSec(p) { if (p == null) return null; const m = String(p).match(/(\d{1,2})\s*[:'´.]\s*(\d{2})/); if (!m) return null; const h = String(p).match(/(\d+)h/); return (h ? +h[1] * 3600 : 0) + (+m[1]) * 60 + (+m[2]); }
 const fmtP = (s) => s == null ? '' : Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+// duración "2h 0'00\"" / "107'48\"" / "45'" → minutos
+const durMin = (t) => { const x = String(t || ''); if (!x.trim()) return 0; const h = x.match(/(\d+)\s*h/); const mm = x.match(/(\d+)\s*'/); const ss = x.match(/'(\d+)"/);
+  return (h ? +h[1] * 60 : 0) + (mm ? +mm[1] : 0) + (ss ? +ss[1] / 60 : 0); };
+const hFmt = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return m === 60 ? (h + 1) + 'h' : h + 'h' + (m ? String(m).padStart(2, '0') : ''); };
 const km = (m) => { const v = parseFloat(String(m || '').replace(',', '.')); if (!isFinite(v)) return 0; return /km/i.test(String(m)) ? v : v / 1000; };
 
 function trend(vals, kind) { // kind 'pace' (seg/km, menor = más rápido) | 'hr'
@@ -131,12 +135,23 @@ function buildFor(d, plan, form, props) {
   const adh = ts ? Math.round(100 * td / ts) : null;
   // COMPACTO (estilo planilla del coach): promedio semanal ejecutado vs programado + las semanas
   const n = winC.length || 1;
+  // CICLISMO (MTB/ruta): el plan se programa por TIEMPO → volumen en horas prog → ejec (los km de bici no se comparan con nada)
+  const isBikePlan = /bike|cicl|mtb|ruta|xco|xcm|gravel/i.test(d.discipline || '') || sess.some((s) => (s.blocks || []).some((b) => b.bike));
+  if (isBikePlan) {
+    const hw = []; let hp = 0, he = 0;
+    for (const m of winC) { let p = 0, e = 0; for (const s of m.sessions) { if (s.strength) continue; p += durMin(s.progDur);
+      if (s.executed) e += (s.laps || []).reduce((a, l) => a + (l.timeSec || 0) / 60, 0) || durMin(s.realDur); }
+      hp += p; he += e; hw.push(dm(m.start) + ' ' + hFmt(p) + '→' + (e ? hFmt(e) : (m.doneSessions ? 's/d' : '0'))); }
+    C.volEjec = (he ? hFmt(he / n) + '/sem' : 's/d') + ' (prog ' + hFmt(hp / n) + ')' + (hp && he ? ' · ' + Math.round(100 * he / hp) + '%' : '')
+      + (te ? ' · ' + Math.round(te / n) + ' km/sem' : '') + '\nSem: ' + hw.map((x) => x.split(' ').slice(1).join(' ')).join(' · ');
+  } else
   C.volEjec = (te ? Math.round(te / n) + ' k/sem' : 's/d') + ' (prog ' + Math.round(tp / n) + ')' + (tp && te ? ' · ' + Math.round(100 * te / tp) + '%' : '') + (byTime ? ' · plan por tiempo' : '')
     + '\nSem: ' + wk.map((x) => x.split('→')[1]).join(' · ');
 
   // ---- Sesiones de referencia POR SEMANA (coach 2026-12-28): máx 3 por semana, las que valen la pena analizar
   // (★ esfuerzo a tope, ⚠, test/carrera, intensidad específica: umbral/HIIT/ritmo de carrera). Lo que salió bien sin más
   // → una línea "✓ OK: …"; lo no hecho → "✗ No hizo: …". Formato de sesión del coach: "A) Umbral corto (8×3') (8/8 · 4:11 · acelera · FC estable)".
+  let oneLap = 0; // bici: sesiones de calidad con FIT de 1 vuelta (nota única al pie)
   const qual = sess.filter((s) => s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT' || s.key || QUAL_TITLE.test(s.title || ''));
   const inRefs = new Set();
   const PT = { 'se aceleró': 'acelera', 'cayó': 'cae', 'se mantuvo': 'parejo' }, HT = { ascendente: 'FC deriva', estable: 'FC estable', descendente: 'FC baja' };
@@ -163,12 +178,33 @@ function buildFor(d, plan, form, props) {
         const pt = trend(w.paces, 'pace'); if (pt) bits.push(PT[pt] || pt);
         const hv = (w.hrs || []).filter(Boolean); if (hv.length >= 3) bits.push(HT[trend(hv, 'hr')] || '');
         if (t.fast && med < t.fast - 5) warn.push('más rápido que Z' + t.zone + ' (techo ' + fmtP(t.fast) + ')');
+      } else if (isBikePlan && s.hasFit) { // BICI — triangular potencia + FC + sRPE (CLAUDE.md §0.1)
+        const L = s.laps || []; const Wf = (s.blocks || []).flatMap((b) => b.exec || []).map((x) => parseInt(x, 10));
+        const LW = L.map((l, i) => ({ i, sec: l.timeSec || 0, w: Wf.length === L.length ? Wf[i] : null, hr: l.hrA || null }));
+        const min = LW.reduce((a, l) => a + l.sec / 60, 0) || durMin(s.realDur);
+        const wSec = LW.filter((l) => l.w > 0 && l.sec); const wAvg = wSec.length ? Math.round(wSec.reduce((a, l) => a + l.w * l.sec, 0) / wSec.reduce((a, l) => a + l.sec, 0)) : null;
+        // bloque de reps de mayor zona ("6x15\"", "4x8'") → las vueltas de esa duración con más potencia = las reps
+        const rb = (s.blocks || []).filter((b) => /^\d+\s*x\s*\d+\s*['"]/i.test(b.label || '')).sort((x, y) => (y.zone || 0) - (x.zone || 0))[0];
+        let done = false;
+        if (rb && L.length > 1 && wSec.length) { const mm = rb.label.match(/^(\d+)\s*x\s*(\d+)\s*(['"])/); const n = +mm[1], dur = +mm[2] * (mm[3] === "'" ? 60 : 1);
+          const c0 = LW.filter((l) => l.w > 0 && l.sec >= dur - Math.max(5, 0.3 * dur) && l.sec <= dur + Math.max(5, 0.5 * dur) /* vuelta con pausa adentro: el tiempo total puede superar la dosis */);
+          const cmx = Math.max(0, ...c0.map((l) => l.w)); const c = c0.filter((l) => l.w >= 0.6 * cmx).sort((x, y) => y.w - x.w).slice(0, n).sort((x, y) => x.i - y.i);
+          if (c.length >= 2) { done = true; const ws = c.map((l) => l.w); const med = ws.slice().sort((x, y) => x - y)[Math.floor(ws.length / 2)];
+            bits.push(c.length + ' de ' + n + ' reps'); bits.push(med + 'W');
+            const h = Math.ceil(ws.length / 2), a1 = ws.slice(0, h).reduce((a, b) => a + b, 0) / h, a2 = ws.slice(ws.length - h).reduce((a, b) => a + b, 0) / h;
+            bits.push(a2 > a1 * 1.04 ? 'potencia sube' : a2 < a1 * 0.96 ? 'potencia cae' : 'potencia pareja');
+            const hv = c.map((l) => l.hr).filter(Boolean); if (hv.length >= 3) bits.push(HT[trend(hv, 'hr')] || '');
+            if (c.length < n * 0.8) warn.push('faltan ' + (n - c.length) + ' reps de ' + rb.label.replace(/^\d+\s*x\s*/i, '')); } }
+        if (!done) { if (min) bits.push(Math.round(min) + "'"); if (wAvg) bits.push(wAvg + 'W med');
+          const hs = LW.filter((l) => l.hr && l.sec); if (hs.length) bits.push('FC ' + Math.round(hs.reduce((a, l) => a + l.hr * l.sec, 0) / hs.reduce((a, l) => a + l.sec, 0)));
+          if (L.length <= 1) oneLap++; }
       } else if (s.hasFit && (s.laps || []).length <= 1) warn.push('FIT de 1 vuelta');
       else if (s.hasFit && t) warn.push('FIT sin vueltas en Z' + t.zone + ' (¿mal vinculado?)');
       else if (!s.hasFit) { if (s.realPace) bits.push('medio ' + s.realPace); else if (!byTime) warn.push('sin datos de ritmo'); }
       { const pk = km(s.progDist), fk = km(s.realDist); if (s.hasFit && pk > 3 && fk && fk < 0.4 * pk) warn.push('FIT parcial (' + fk.toFixed(1) + ' de ' + Math.round(pk) + ' km)'); }
       if (s.sRPE != null && s.progRpe != null && s.sRPE !== s.progRpe) bits.push('sRPE ' + s.sRPE + '/' + s.progRpe);
       if (s.sRPE != null && s.progRpe != null && s.sRPE <= s.progRpe - 2 && (s.cat === 'HIT' || s.cat === 'THT' || s.cat === 'ThT')) warn.push('sRPE bajo: margen para progresar');
+      if (isBikePlan && s.sRPE != null && s.progRpe != null && s.sRPE >= s.progRpe + 3) warn.push('sRPE alto: más duro de lo pautado');
       if (s.painClass === 'active') warn.push('DOLOR');
       if (TEST_TITLE.test(s.title || '')) { const L = (s.laps || []).map((l) => ({ d: l.distKm, p: paceSec(l.pace) })).filter((l) => l.p && l.p < 480 && l.d >= 0.3);
         if (L.length) bits.push('mejor ' + ((l) => l.d.toFixed(1) + 'K ' + fmtP(l.p))(L.sort((a, b) => a.p - b.p)[0]) + ' (confirmar)'); else if (!w) bits.push('sin splits (cargar)'); }
@@ -193,6 +229,7 @@ function buildFor(d, plan, form, props) {
   let hmax = null; for (const s of sess) for (const l of s.laps || []) if (l.hrM && (!hmax || l.hrM > hmax.v)) hmax = { v: l.hrM, d: s.execDate || s.date };
   const lastTest = ((plan && plan.tests) || []).filter((t) => t.resultado).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
   const tail = [];
+  if (oneLap) tail.push(oneLap + ' sesión(es) con FIT de 1 vuelta: la media no muestra los bloques → leer estructura + sRPE');
   if (hmax) tail.push('FC máx ' + hmax.v + ' → ¿FCmáx de zonas al día?');
   if (lastTest) tail.push('Último test: ' + lastTest.tipo.replace(/^Test\s*/i, '') + ' ' + lastTest.resultado + ' (' + String(lastTest.fecha).slice(5, 7) + '/' + String(lastTest.fecha).slice(2, 4) + ')');
   C.refs = [...weeks, ...(tail.length ? [tail.join('\n')] : [])].join(SEP);

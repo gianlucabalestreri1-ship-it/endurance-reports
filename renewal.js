@@ -423,9 +423,12 @@ function parseNameList(raw) {
 }
 
 async function main() {
-  const email = process.env.ET_EMAIL, password = process.env.ET_PASSWORD;
-  const { session } = await ET.login(email, password);
   const argv = process.argv.slice(2);
+  // --account bike → cuenta de ciclismo (ET_EMAIL2/ET_PASSWORD2 por env; nunca hardcodear)
+  const BIKE = argv[argv.indexOf('--account') + 1] === 'bike' && argv.includes('--account');
+  const email = BIKE ? process.env.ET_EMAIL2 : process.env.ET_EMAIL, password = BIKE ? process.env.ET_PASSWORD2 : process.env.ET_PASSWORD;
+  if (!email || !password) throw new Error(BIKE ? 'faltan ET_EMAIL2/ET_PASSWORD2' : 'faltan ET_EMAIL/ET_PASSWORD');
+  const { session } = await ET.login(email, password);
 
   const ids = argv.filter((a) => /^\d+$/.test(a));
   let names = [];
