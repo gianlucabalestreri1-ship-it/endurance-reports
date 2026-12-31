@@ -47,7 +47,7 @@ const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 // duración "2h 0'00\"" / "107'48\"" / "45'" → minutos
 const durMin = (t) => { const x = String(t || ''); if (!x.trim()) return 0; const h = x.match(/(\d+)\s*h/); const mm = x.match(/(\d+)\s*'/); const ss = x.match(/'(\d+)"/);
   return (h ? +h[1] * 60 : 0) + (mm ? +mm[1] : 0) + (ss ? +ss[1] / 60 : 0); };
-const hFmt = (min) => { const h = Math.floor(min / 60), m = Math.round(min % 60); return m === 60 ? (h + 1) + 'h' : h + 'h' + (m ? String(m).padStart(2, '0') : ''); };
+const hFmt = (min) => { if (min < 59.5) return Math.round(min) + "'"; const h = Math.floor(min / 60), m = Math.round(min % 60); return m === 60 ? (h + 1) + 'h' : h + 'h' + (m ? String(m).padStart(2, '0') : ''); };
 const km = (m) => { const v = parseFloat(String(m || '').replace(',', '.')); if (!isFinite(v)) return 0; return /km/i.test(String(m)) ? v : v / 1000; };
 
 function trend(vals, kind) { // kind 'pace' (seg/km, menor = más rápido) | 'hr'
@@ -62,13 +62,34 @@ const TEST_TITLE = /test|valoraci|evaluaci/i;
 
 function workTarget(s) { // el bloque de mayor zona con rango de ritmo
   const t = (s.targets || []).filter((x) => x.range && /\d/.test(x.range) && x.zone != null && x.zone <= 6).sort((a, b) => b.zone - a.zone)[0]; // Z7-Z8 = strides: no se leen por vueltas
-  if (!t) return null; const [slow, fast] = String(t.range).split(/[–-]/).map(paceSec);
+  if (!t) return noRangeTarget(s); const [slow, fast] = String(t.range).split(/[–-]/).map(paceSec);
   const lm = String(t.label || '').match(/(\d+)\s*x\s*(\d+)/i); const reps = lm ? (+lm[1]) * (+lm[2]) : null;
   return { zone: t.zone, zoneName: t.zoneName, range: t.range, slow, fast, reps, dist: t.dist, dur: t.dur };
 }
+function noRangeTarget(s) {
+  // sin rango de ritmo (zona por RPE/FC, típico de CaCo): los bloques de TROTE (zona ≥2, ≤6) con sus reps; los ritmos salen
+  // del comentario (casos Bautista Pellegrino 2×10', Paola Sacramone 4×3'+4×2', piramidal). Sin rango no se filtra por zona.
+  const wb0 = (s.blocks || []).filter((x) => x.kind === 'work' && x.zone != null && x.zone >= 2 && x.zone <= 6);
+  if (!wb0.length) return null;
+  // bloque principal = zona máxima (y la inmediata inferior si es ≥Z2: piramidal Z4+Z3, CaCo Z3+Z3); los previos más suaves
+  // (2×1' progresivos en Z2 antes de un 4×1K Z4) quedan afuera; un bloque sin ritmos reportados cuenta solo si es el de zona máxima
+  const zMax = Math.max(...wb0.map((b) => b.zone)), zThr = Math.max(2, zMax - 1);
+  let wb = wb0.filter((b) => b.zone >= zThr && ((b.exec || []).length || b.zone === zMax));
+  // si reportó ritmos, los bloques sin ritmos de su MISMA zona o menor no cuentan (CaCo 3: 2×1' previo + 8×3' → 8 de 8)
+  const zEx = Math.max(0, ...wb.filter((b) => (b.exec || []).length).map((b) => b.zone));
+  if (zEx) wb = wb.filter((b) => (b.exec || []).length || b.zone > zEx);
+  const repsOf = (b) => { const m = String(b.label || '').match(/^\s*(\d+)\s*x/i); return m ? +m[1] : 1; };
+  const lm = String(wb[0].label || '').match(/^\s*\d+\s*x\s*(\d+)\s*(['"])/);
+  return { zone: Math.max(...wb.map((b) => b.zone)), zoneName: wb[0].zoneName, range: wb[0].range, slow: null, fast: null, noRange: true,
+    reps: wb.reduce((a, b) => a + repsOf(b), 0), blocks: wb, dur: wb.length === 1 && lm ? (lm[2] === "'" ? +lm[1] : +lm[1] / 60) : null };
+}
 
 function workReps(s, t) { // laps de trabajo del bloque principal (sin pausas/recuperos/entrada en calor)
-  if (!t || t.slow == null || t.fast == null) return null;
+  if (!t) return null;
+  if (t.noRange) { const ex = t.blocks.flatMap((b) => b.exec || []).filter((x) => { const p = paceSec(x); return p && p < 480; });
+    const ps = ex.map(paceSec); const lbl = ex.map((x) => (String(x).match(/\(([^)]+)\)/) || [])[1] || ''); // "(1,61K)" = distancia de la rep
+    return ps.length ? { src: s.hasFit ? 'FIT' : 'comentario', paces: ps, lbl, hrs: t.blocks.flatMap((b) => b.hrSeq || []), n: ps.length } : null; }
+  if (t.slow == null || t.fast == null) return null;
   let laps = (s.laps || []).map((l) => ({ p: paceSec(l.pace), hr: l.hrA || null, d: l.distKm || 0, hm: l.hrM || null }))
     .filter((l) => l.p && l.p < 480 && l.d >= 0.08);
   if (laps.length >= 2) {
@@ -112,7 +133,7 @@ function snippet(c, n) { c = String(c || '').replace(/\s+/g, ' ').replace(/(\s*-
 
 function buildFor(d, plan, form, props) {
   if (form && (!form.date || daysBetween(String(form.date).slice(0, 10), TODAY) > 7)) form = null; // form viejo (>7 días) = se descarta (regla coach 2026-12-28)
-  const micros = (d.micros || []).filter((m) => m.end <= TODAY || (m.start <= TODAY && !m.future));
+  const micros = (d.micros || []).filter((m) => m.start <= TODAY); // la semana EN CURSO entra a Sesiones de referencia (lo ya hecho); volumen/adherencia solo usan semanas cerradas (winC)
   const win = micros.filter((m) => daysBetween(m.start, TODAY) <= 31); // ~4 microciclos = el mes que se renueva
   if (!win.length) return null;
   const mid = new Date((new Date(win[0].start).getTime() + new Date(win[win.length - 1].end).getTime()) / 2).toISOString().slice(0, 10);
@@ -137,7 +158,7 @@ function buildFor(d, plan, form, props) {
   const n = winC.length || 1;
   // CICLISMO (MTB/ruta): el plan se programa por TIEMPO → volumen en horas prog → ejec (los km de bici no se comparan con nada)
   const isBikePlan = /bike|cicl|mtb|ruta|xco|xcm|gravel/i.test(d.discipline || '') || sess.some((s) => (s.blocks || []).some((b) => b.bike));
-  if (isBikePlan) {
+  if (isBikePlan || byTime) { // bici y planes POR TIEMPO (CaCo): volumen en tiempo prog → ejec, no en km
     const hw = []; let hp = 0, he = 0;
     for (const m of winC) { let p = 0, e = 0; for (const s of m.sessions) { if (s.strength) continue; p += durMin(s.progDur);
       if (s.executed) e += (s.laps || []).reduce((a, l) => a + (l.timeSec || 0) / 60, 0) || durMin(s.realDur); }
@@ -174,7 +195,8 @@ function buildFor(d, plan, form, props) {
         const med = w.paces.slice().sort((x, y) => x - y)[Math.floor(w.paces.length / 2)];
         if (t.reps && t.reps > 1 && w.n <= t.reps) bits.push(w.n + '/' + t.reps);
         if (t.reps && w.n <= t.reps * 0.8) warn.push('faltan ' + (t.reps - w.n) + ' reps en zona (¿no las hizo o salieron fuera de ritmo?)');
-        bits.push(fmtP(med) + (w.src !== 'FIT' ? ' (coment.)' : ''));
+        // ≤4 reps → cada ritmo en orden (lo que el coach lee: "6:14 / 6:02"); más → la mediana
+        bits.push((w.paces.length <= 4 ? w.paces.map(fmtP).join(' / ') : fmtP(med)) + (w.src !== 'FIT' ? ' (coment.)' : ''));
         const pt = trend(w.paces, 'pace'); if (pt) bits.push(PT[pt] || pt);
         const hv = (w.hrs || []).filter(Boolean); if (hv.length >= 3) bits.push(HT[trend(hv, 'hr')] || '');
         if (t.fast && med < t.fast - 5) warn.push('más rápido que Z' + t.zone + ' (techo ' + fmtP(t.fast) + ')');
@@ -199,7 +221,7 @@ function buildFor(d, plan, form, props) {
           const hs = LW.filter((l) => l.hr && l.sec); if (hs.length) bits.push('FC ' + Math.round(hs.reduce((a, l) => a + l.hr * l.sec, 0) / hs.reduce((a, l) => a + l.sec, 0)));
           if (L.length <= 1) oneLap++; }
       } else if (s.hasFit && (s.laps || []).length <= 1) warn.push('FIT de 1 vuelta');
-      else if (s.hasFit && t) warn.push('FIT sin vueltas en Z' + t.zone + ' (¿mal vinculado?)');
+      else if (s.hasFit && t && !t.noRange) warn.push('FIT sin vueltas en Z' + t.zone + ' (¿mal vinculado?)');
       else if (!s.hasFit) { if (s.realPace) bits.push('medio ' + s.realPace); else if (!byTime) warn.push('sin datos de ritmo'); }
       { const pk = km(s.progDist), fk = km(s.realDist); if (s.hasFit && pk > 3 && fk && fk < 0.4 * pk) warn.push('FIT parcial (' + fk.toFixed(1) + ' de ' + Math.round(pk) + ' km)'); }
       if (s.sRPE != null && s.progRpe != null && s.sRPE !== s.progRpe) bits.push('sRPE ' + s.sRPE + '/' + s.progRpe);
@@ -218,10 +240,11 @@ function buildFor(d, plan, form, props) {
     for (const s of sess.filter((x) => inWk(x) && !inRefs.has(x))) { const e = allOutSegment(s, mMax, z4fast); if (!e) continue; inRefs.add(s);
       const V = vdotOf(e.dist * 1000, e.sec); items.push({ sc: 20, d: s.execDate || s.date, title: s.title, txt: '★ ' + Math.round(e.dist) + 'K a tope ' + fmtP(e.pace) + (e.hm ? ' · FC ' + e.hm : '') + ' (VDOT ' + Math.round(V) + ' ≈ 10K ' + fmtP(predSec(V, 10000) / 10) + ') [en ' + s.title + ']' }); }
     const keep = items.filter((x) => x.sc >= 5).sort((a, b) => b.sc - a.sc).slice(0, 3).sort((a, b) => a.d.localeCompare(b.d));
-    for (const x of items) if (!keep.includes(x)) ok.push(x.title);
+    for (const x of items) if (!keep.includes(x)) ok.push(x);
     const L = ['Semana ' + (weeks.length + 1) + ' (' + dm(m.start) + '):'];
     keep.forEach((x, i) => L.push('Sesión ' + String.fromCharCode(65 + i) + ') ' + x.txt));
-    if (ok.length) L.push('✓ OK: ' + [...new Set(ok)].join(' · '));
+    if (ok.length) { const cnt = {}; ok.forEach((x) => { cnt[x.title] = (cnt[x.title] || 0) + 1; });
+      L.push('✓ OK: ' + ok.sort((a, b) => a.d.localeCompare(b.d)).map((x) => cnt[x.title] > 1 ? x.title + ' ' + dm(x.d) : x.title).join(' · ')); }
     if (no.length) L.push('✗ No hizo: ' + no.join(' · '));
     if (L.length === 1) L.push('—');
     weeks.push(L.join('\n'));

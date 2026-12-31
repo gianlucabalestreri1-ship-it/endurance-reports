@@ -56,12 +56,33 @@ function repsOf(t, b) { const l = String((t && t.label) || ''); const m = l.matc
 
 function workTarget(s) { // el bloque de mayor zona con rango de ritmo (igual que foco-mensual)
   const t = (s.targets || []).filter((x) => x.range && /\d/.test(x.range) && x.zone != null && x.zone <= 6).sort((a, b) => b.zone - a.zone)[0];
-  if (!t) return null; const [slow, fast] = String(t.range).split(/[–-]/).map(paceSec);
+  if (!t) return noRangeTarget(s); const [slow, fast] = String(t.range).split(/[–-]/).map(paceSec);
   const lm = String(t.label || '').match(/(\d+)\s*x\s*(\d+)/i); const reps = lm ? (+lm[1]) * (+lm[2]) : null;
   return { zone: t.zone, zoneName: t.zoneName, range: t.range, slow, fast, reps };
 }
+function noRangeTarget(s) {
+  // sin rango de ritmo (zona por RPE/FC, típico de CaCo): los bloques de TROTE (zona ≥2, ≤6) con sus reps; los ritmos salen
+  // del comentario (casos Bautista Pellegrino 2×10', Paola Sacramone 4×3'+4×2', piramidal). Sin rango no se filtra por zona.
+  const wb0 = (s.blocks || []).filter((x) => x.kind === 'work' && x.zone != null && x.zone >= 2 && x.zone <= 6);
+  if (!wb0.length) return null;
+  // bloque principal = zona máxima (y la inmediata inferior si es ≥Z2: piramidal Z4+Z3, CaCo Z3+Z3); los previos más suaves
+  // (2×1' progresivos en Z2 antes de un 4×1K Z4) quedan afuera; un bloque sin ritmos reportados cuenta solo si es el de zona máxima
+  const zMax = Math.max(...wb0.map((b) => b.zone)), zThr = Math.max(2, zMax - 1);
+  let wb = wb0.filter((b) => b.zone >= zThr && ((b.exec || []).length || b.zone === zMax));
+  // si reportó ritmos, los bloques sin ritmos de su MISMA zona o menor no cuentan (CaCo 3: 2×1' previo + 8×3' → 8 de 8)
+  const zEx = Math.max(0, ...wb.filter((b) => (b.exec || []).length).map((b) => b.zone));
+  if (zEx) wb = wb.filter((b) => (b.exec || []).length || b.zone > zEx);
+  const repsOf = (b) => { const m = String(b.label || '').match(/^\s*(\d+)\s*x/i); return m ? +m[1] : 1; };
+  const lm = String(wb[0].label || '').match(/^\s*\d+\s*x\s*(\d+)\s*(['"])/);
+  return { zone: Math.max(...wb.map((b) => b.zone)), zoneName: wb[0].zoneName, range: wb[0].range, slow: null, fast: null, noRange: true,
+    reps: wb.reduce((a, b) => a + repsOf(b), 0), blocks: wb, dur: wb.length === 1 && lm ? (lm[2] === "'" ? +lm[1] : +lm[1] / 60) : null };
+}
 function workReps(s, t) { // igual que foco-mensual
-  if (!t || t.slow == null || t.fast == null) return null;
+  if (!t) return null;
+  if (t.noRange) { const ex = t.blocks.flatMap((b) => b.exec || []).filter((x) => { const p = paceSec(x); return p && p < 480; });
+    const ps = ex.map(paceSec); const lbl = ex.map((x) => (String(x).match(/\(([^)]+)\)/) || [])[1] || ''); // "(1,61K)" = distancia de la rep
+    return ps.length ? { src: s.hasFit ? 'FIT' : 'comentario', paces: ps, lbl, hrs: t.blocks.flatMap((b) => b.hrSeq || []), n: ps.length } : null; }
+  if (t.slow == null || t.fast == null) return null;
   const laps = (s.laps || []).map((l) => ({ p: paceSec(l.pace), hr: l.hrA || null, d: l.distKm || 0 })).filter((l) => l.p && l.p < 480 && l.d >= 0.08);
   if (laps.length >= 2) { const w = laps.filter((l) => l.p >= t.fast - 25 && l.p <= t.slow + 15); if (w.length) return { src: 'FIT', paces: w.map((l) => l.p), hrs: w.map((l) => l.hr), n: w.length }; }
   const b = (s.blocks || []).filter((x) => x.kind === 'work' && x.zone === t.zone && (x.exec || []).length)[0];
@@ -82,7 +103,7 @@ async function main() {
     if (!cand || cand.s < 2) { console.error('⚠ sin key en roster para', d.athlete); continue; }
     const key = cand.a.key;
     // ventana = la misma de foco-mensual (microciclos que arrancaron ≤31 días atrás) → columna = mes ejecutado + 1
-    const micros = (d.micros || []).filter((m) => m.end <= TODAY || (m.start <= TODAY && !m.future));
+    const micros = (d.micros || []).filter((m) => m.start <= TODAY); // la semana EN CURSO entra a Sesiones de referencia (lo ya hecho); volumen/adherencia solo usan semanas cerradas (winC)
     const win = micros.filter((m) => daysBetween(m.start, TODAY) <= 31); if (!win.length) { console.error('sin ventana', d.athlete); continue; }
     const mid = new Date((new Date(win[0].start).getTime() + new Date(win[win.length - 1].end).getTime()) / 2).toISOString().slice(0, 10);
     const ym = ymAdd(ymOf(mid), 1);
@@ -140,14 +161,15 @@ async function main() {
           // MISMAS reglas que foco-mensual (workTarget/workReps): bloque de mayor zona ≤Z6; una rep cuenta si la vuelta cae en
           // [techo−25", piso+15"]; pausas (>8'/km) y vueltas <80 m fuera. Así el panel y "Sesiones de referencia" dicen lo mismo.
           const t = workTarget(s); const w = workReps(s, t);
-          if (t) p.zones.push('Z' + t.zone + ' ' + String(t.range).replace(/–/g, '-') + (t.zoneName ? ' · ' + t.zoneName : ''));
+          if (t && t.noRange) p.noRange = true;
+          if (t) p.zones.push('Z' + t.zone + ' ' + String(t.range).replace(/–/g, '-') + (t.zoneName ? ' · ' + t.zoneName : '') + (t.noRange ? ' (zona por RPE: ritmos sin juzgar)' : ''));
           if (t && t.reps && t.reps > 1) { progReps = t.reps; inReps = w ? Math.min(w.n, t.reps) : 0; }
           const fl = laps.map((l, i) => ({ v: paceSec(l.pace), d: l.distKm || 0, hr: l.hrA || null, i })).filter((l) => l.v && l.v < 480 && l.d >= 0.08);
           if (fl.length >= 2) {
-            for (const l of fl) { const st = !t ? '' : l.v < t.fast - 25 ? 'fast' : l.v <= t.slow + 15 ? 'in' : 'out';
+            for (const l of fl) { const st = (!t || t.noRange) ? '' : l.v < t.fast - 25 ? 'fast' : l.v <= t.slow + 15 ? 'in' : 'out';
               p.bars.push({ v: l.v, lab: fmtP(l.v), u: l.d >= 0.95 && l.d <= 1.05 ? '1 km' : Math.round(l.d * 1000) + ' m', z: st, hr: l.hr }); }
           } else if (w) { // sin splits del reloj: ritmos del bloque (feedback/comentario)
-            w.paces.forEach((v, i) => p.bars.push({ v, lab: fmtP(v), u: 'rep ' + (i + 1), z: !t ? '' : v < t.fast - 25 ? 'fast' : v <= t.slow + 15 ? 'in' : 'out', hr: (w.hrs || [])[i] || null, c: w.src !== 'FIT' }));
+            w.paces.forEach((v, i) => p.bars.push({ v, lab: fmtP(v), u: 'rep ' + (i + 1) + (w.lbl && w.lbl[i] ? ' · ' + w.lbl[i] : ''), z: (!t || t.noRange) ? '' : v < t.fast - 25 ? 'fast' : v <= t.slow + 15 ? 'in' : 'out', hr: (w.hrs || [])[i] || null, c: w.src !== 'FIT' }));
           }
         } else {
           // ciclismo: vueltas del FIT (get_micro → session_resume): potencia si hay potenciómetro, si no velocidad
@@ -179,14 +201,18 @@ async function main() {
           tss: p.prog.tss && p.real.tss ? [p.real.tss, p.prog.tss] : null };
         p.night = nightOf(s.execDate || s.date);
         // semana (micro de la sesión): día por día, TSS si ET lo trae (si no, km)
-        const useTss = m.sessions.some((x) => { const ee = etOf(x); return ee && ee.prog_training_stress_score; });
+        // TSS si ET lo trae; si el atleta no tiene reloj (feedback manual = TSS ejecutado 0) → MINUTOS prog vs hechos
+        const useTss = m.sessions.some((x) => { const ee = etOf(x); return ee && ee.prog_training_stress_score; })
+          && m.sessions.some((x) => { const ee = etOf(x); return x.executed && ee && ee.athlete_training_stress_score; });
+        const useMin = !useTss && m.sessions.some((x) => x.progDur);
         p.week = []; let wp = 0, wr = 0, wPlan = 0;
         for (let i = 0; i < 7; i++) { const day = addDays(m.start, i); const ds = m.sessions.filter((x) => !x.strength && x.date === day);
           let pr = 0, re = 0, done = ds.length && ds.every((x) => x.executed);
-          for (const x of ds) { const ee = etOf(x) || {}; pr += useTss ? (ee.prog_training_stress_score || 0) : km(x.progDist); re += x.executed ? (useTss ? (ee.athlete_training_stress_score || 0) : km(x.realDist)) : 0; }
+          for (const x of ds) { const ee = etOf(x) || {}; pr += useTss ? (ee.prog_training_stress_score || 0) : useMin ? mins(x.progDur) : km(x.progDist);
+            re += x.executed ? (useTss ? (ee.athlete_training_stress_score || 0) : useMin ? mins(x.realDur) : km(x.realDist)) : 0; }
           wPlan += pr; if (day <= TODAY) { wp += pr; wr += re; }
           p.week.push({ d: day, pr: Math.round(pr), re: Math.round(re), st: !ds.length ? 'rest' : day > TODAY ? 'todo' : done ? 'done' : ds.some((x) => x.executed) ? 'part' : 'miss', cur: day === (s.execDate || s.date) }); }
-        p.wk = { unit: useTss ? 'TSS' : 'km', prog: Math.round(wp), real: Math.round(wr), plan: Math.round(wPlan) };
+        p.wk = { unit: useTss ? 'TSS' : useMin ? 'min' : 'km', prog: Math.round(wp), real: Math.round(wr), plan: Math.round(wPlan) };
         panels.push(p);
       }
     }
