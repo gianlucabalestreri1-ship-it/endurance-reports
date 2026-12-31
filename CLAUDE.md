@@ -979,6 +979,21 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   (triangulación potencia+FC+sRPE, §0.1); FIT de 1 vuelta (Strava/iGPSPORT) → "duración · W med · FC" sin ⚠ por sesión + UNA nota
   al pie; ⚠ sRPE ≥ prog+3 = "más duro de lo pautado". En el panel, las reps van en verde y el resto en gris. Docs nuevos: el
   `foco-<key>.json` trae marcas `__delete__` → sacarlas antes de un `set` (solo valen en `update`).
+- **RITMOS ESCRITOS EN EL FEEDBACK — cómo interpretarlos (coach 2026-12-31, casos Bautista / Sofía / Paola):**
+  (1) **"1.606m/6'14"** = 1.606 METROS (punto = separador de miles AR), no 1,6 m → `parseLapDump` lo lee bien y muestra la
+  distancia de la rep ("6:14 · 1,61K"). (2) **"Ritmo promedio 7'17"** = media de TODA la sesión (con caminatas/pausas) → NO es
+  una rep; se descarta si hay ≥2 ritmos más (si es el único dato, como "2,47 km ritmo prom 6'36" en un continuo, se usa).
+  (3) **Rótulos "Bloque N: …"** (Sofía: "Bloque 1: 1'T x 3'C x2 / 1- 6'17 / 2- 6'13 / Bloque 2: 1km x 2\" x4 / 1- …") y
+  **"Reps Bloque N: 5:33 - 5:23 - …"** en la misma línea (Paola) → cada grupo va al bloque programado con su MISMO nº de reps
+  (si no hay, en orden); la dosis del rótulo (1'30" de pausa) no es ritmo. (4) **Caminar-correr**: los bloques Z1 son la
+  caminata → si los ritmos alcanzan justo para los tramos de trote (zona ≥2), van solo a esos (piramidal 5-1-2-3-2-1 = 6 ritmos).
+  (5) **Zona por RPE** (CaCo sin rango de ritmo): igual se leen las reps y sus ritmos (sin juzgar "en zona"); el bloque principal =
+  zona máxima (+ la inmediata si es ≥Z2); los previos más suaves (2×1' progresivos) y los bloques sin ritmo reportado de igual o
+  menor zona no cuentan. (6) ≤4 reps → la línea muestra cada ritmo ("6:14 / 6:02"); más → la mediana. (7) Dos sesiones con el
+  MISMO nombre en la semana se listan ambas con fecha ("CaCo 2.10 22/12 · CaCo 2.10 26/12") y cada una abre su panel.
+  (8) La **semana EN CURSO** entra en Sesiones de referencia (lo ya hecho); volumen/adherencia siguen solo con semanas cerradas.
+  (9) Planes POR TIEMPO (CaCo) → volumen en minutos/horas. (10) `renewal.js` cubre siempre las últimas ~5 semanas (si el meso
+  actual arrancó hace menos, suma los anteriores).
 - **Inicio → ficha en un clic:** en "Renovaciones — agenda de la semana" y "Sin señal" el nombre del atleta abre su ficha.
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),
