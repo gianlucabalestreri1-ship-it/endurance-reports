@@ -169,6 +169,11 @@ function selectPeriod(mesos) {
   const sel = [mesos[idx]];
   const needPrev = ((mesos[idx].micros || []).length <= 2) || mesoExecuted(mesos[idx]) === 0;
   if (needPrev && idx >= 1) sel.unshift(mesos[idx - 1]);
+  // el Foco mensual lee las últimas ~5 semanas: si el meso actual arrancó hace menos, sumar los anteriores hasta cubrirlas
+  // (caso Iván 31/12: el meso de enero arrancaba el 14/12 y se perdían las semanas 30/11 y 07/12 ya analizadas)
+  const from = new Date(Date.parse(today + 'T00:00:00Z') - 35 * 86400000).toISOString().slice(0, 10);
+  let j = mesos.indexOf(sel[0]);
+  while (j >= 1 && sel[0].start_date && sel[0].start_date > from) { j--; sel.unshift(mesos[j]); }
   return sel;
 }
 
