@@ -994,6 +994,9 @@ Reparto: **app = decidir · ET = ejecutar** (flujo de 2 pantallas, meta 15-20 re
   (8) La **semana EN CURSO** entra en Sesiones de referencia (lo ya hecho); volumen/adherencia siguen solo con semanas cerradas.
   (9) Planes POR TIEMPO (CaCo) → volumen en minutos/horas. (10) `renewal.js` cubre siempre las últimas ~5 semanas (si el meso
   actual arrancó hace menos, suma los anteriores).
+- **COMENTARIOS DEL ATLETA = TEXTO COMPLETO (regla fija, coach 2026-12-31):** las respuestas del formulario (Cambios, Carreras,
+  Nota, Molestia, estado) y los comentarios de sesión van ENTEROS, nunca cortados con "…" ("Cambios: Es invierno… (mañan…" no se
+  entiende). `full()` en foco-mensual.js solo normaliza espacios. Lo compacto se logra eligiendo QUÉ mostrar, no cortando frases.
 - **Inicio → ficha en un clic:** en "Renovaciones — agenda de la semana" y "Sin señal" el nombre del atleta abre su ficha.
 - **RESPIRO VISUAL (regla fija, coach 2026-12-27, cognición Newport):** dentro de una celda, cada ítem (alerta, sesión, semana,
   test, comentario, párrafo de propuesta, sesión de librería) va separado por **una línea en blanco** (`SEP='\n\n'` en el script),

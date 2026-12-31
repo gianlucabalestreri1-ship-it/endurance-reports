@@ -129,6 +129,8 @@ function allOutSegment(s, monthMaxHr, z4fast) {
 // fragmento centrado en la palabra de dolor (no el arranque del comentario, que suele ser 'RPE: 5 Piernas: …')
 function painSnippet(c, n) { c = String(c || '').replace(/\s+/g, ' ').trim(); const m = c.match(/dolor|doler|dol[ií]|molest|duele|contractur|lesi[oó]n|sobrecarg|tir[oó]n|calambr|inflama|pincha/i);
   if (!m || m.index < n / 3) return snippet(c, n); const a = Math.max(0, m.index - Math.floor(n / 3)); const t = c.slice(a, a + n); return (a ? '…' : '') + t + (a + n < c.length ? '…' : ''); }
+// texto COMPLETO (coach 2026-12-31: las respuestas cortadas con '…' no se entienden) — solo normaliza espacios
+const full = (c) => String(c || '').replace(/\s+/g, ' ').replace(/(\s*-\s*){2,}/g, ' ').trim();
 function snippet(c, n) { c = String(c || '').replace(/\s+/g, ' ').replace(/(\s*-\s*){2,}/g, ' ').trim(); return c.length > n ? c.slice(0, n - 1) + '…' : c; }
 
 function buildFor(d, plan, form, props) {
@@ -261,7 +263,7 @@ function buildFor(d, plan, form, props) {
 
   // ---- Comentarios del atleta: estado del form (semáforo) + sus comentarios + ⚠ molestia/dolor
   const cw = [];
-  const painS = new Set(); for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s) && painS.add(s)) cw.push('⚠ ' + dm(s.date) + ' "' + painSnippet(s.comment, 70) + '"');
+  const painS = new Set(); for (const s of sess) if (s.painClass === 'active' && !inRefs.has(s) && painS.add(s)) cw.push('⚠ ' + dm(s.date) + ' "' + full(s.comment) + '"');
   const fr = form; const qa = fr ? Object.fromEntries(fr.qa || []) : {};
   const sem = (k, v) => { const n = parseFloat(v); const s = String(v || '').toLowerCase();
     if (k === 'Estrés') return /alto|much/.test(s) ? '🔴' : /medio|moder/.test(s) ? '🟡' : '🟢';
@@ -269,16 +271,16 @@ function buildFor(d, plan, form, props) {
     if (isFinite(n)) return n <= 5 ? '🔴' : n <= 7 ? '🟡' : '🟢'; return ''; };
   const com = [];
   if (fr) {
-    const est = ['Energía', 'Motivación', 'Sueño', 'Estrés'].filter((k) => qa[k]).map((k) => sem(k, qa[k]) + ' ' + k + ' ' + snippet(qa[k], 14).replace(/\.$/, '')).join(' · ') + ' (form ' + dm(fr.date) + ')';
+    const est = ['Energía', 'Motivación', 'Sueño', 'Estrés'].filter((k) => qa[k]).map((k) => sem(k, qa[k]) + ' ' + k + ' ' + full(qa[k]).replace(/\.$/, '')).join(' · ') + ' (form ' + dm(fr.date) + ')';
     com.push((/🔴/.test(est) ? '⚠ ' : '') + est + (/🔴/.test(est) ? ' — no sumar densidad' : ''));
     const triv = (v) => !v || /^(no|nada|ninguno|ninguna|sin|-|ok)\b\.?$/i.test(String(v).trim());
-    if (qa.Molestia && !triv(qa.Molestia) && !/^(no|nada|ning|sin)/i.test(String(qa.Molestia).trim())) cw.push('⚠ Molestia: ' + snippet(qa.Molestia, 60));
-    for (const [k, l] of [['Cambios', 'Cambios'], ['Carreras', 'Carreras'], ['Sensación', 'Sensación'], ['Nota', 'Nota']]) if (qa[k] && !triv(qa[k])) com.push(l + ': ' + snippet(qa[k], 70));
+    if (qa.Molestia && !triv(qa.Molestia) && !/^(no|nada|ning|sin)/i.test(String(qa.Molestia).trim())) cw.push('⚠ Molestia: ' + full(qa.Molestia));
+    for (const [k, l] of [['Cambios', 'Cambios'], ['Carreras', 'Carreras'], ['Sensación', 'Sensación'], ['Nota', 'Nota']]) if (qa[k] && !triv(qa[k])) com.push(l + ': ' + full(qa[k]));
   } else com.push('Sin formulario');
   // feedback que vale la pena remarcar: sensaciones, fatiga, contexto (no volcados de vueltas)
   const NOTE = /cansad|pesad|fatig|agotad|dur[oa]|cost[oó]|fácil|facil|bien|excelente|mal\b|sueñ|estr[eé]s|viaj|trabaj|enferm|resfr|calor|ánimo|animo|motiv|molest|dolor|pierna|gemel|rodill|tobill/i;
   const sc = sess.filter((s) => !painS.has(s) && s.executed && s.comment && NOTE.test(s.comment) && snippet(s.comment, 400).length > 25).slice(-2);
-  for (const s of sc) com.push(dm(s.execDate || s.date) + ' "' + snippet(s.comment, 80) + '"');
+  for (const s of sc) com.push(dm(s.execDate || s.date) + ' "' + full(s.comment) + '"');
   const comAll = [...cw, ...com.filter((x) => x !== 'Sin formulario' || (!cw.length && com.length === 1))];
   C.comentarios = comAll.join(SEP);
 
